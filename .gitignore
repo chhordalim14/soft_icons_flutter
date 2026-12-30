@@ -1,0 +1,26 @@
+# Dart / Flutter
+.dart_tool/
+.packages
+build/
+coverage/
+*.iml
+*.log
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Example app generated files
+example/.dart_tool/
+example/build/
+example/.flutter-plugins
+example/.flutter-plugins-dependencies
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local preview renders
+preview_flutter.png
+preview_weights.png
+preview_new.png
