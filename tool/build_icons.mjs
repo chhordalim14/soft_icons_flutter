@@ -1172,6 +1172,60 @@ function svgToDuotoneLayers(name, svgText, opts = {}) {
   return { primary: paint(strong), secondary: paint(faded.length ? faded : strong) };
 }
 
+/** Drawings whose meaning is in their small lines: faces, fronds and spines. */
+const CLEAN_KEEP = new Set([
+  'bayon_face', 'buddha_head', 'sugar_palm', 'rambutan', 'incense', 'durian', 'khmer_letter', 'riel', 'ox_plow', 'rice_field',
+]);
+
+/** Clean artwork: the outline plus the few inner lines that describe the object. */
+function cleanSvg(name, svg) {
+  if (!isDetailed(svg)) return svg;
+  const measure = (tag) => {
+    const { pts, closed } = parseSvgElements(`<svg stroke="currentColor" fill="none">${tag}</svg>`).elements[0].subpaths[0];
+    const length = pts.slice(1).reduce((sum, p, i) => sum + Math.hypot(p.x - pts[i].x, p.y - pts[i].y), 0);
+    return { length, window: closed && Math.abs(signedArea(pts)) > 7 };
+  };
+  const fine = /<(?:path|circle|rect|ellipse)\b[^>]*?data-scale="0\.52"[^>]*?\/>/g;
+  let least = 0;
+  if (!CLEAN_KEEP.has(name) && !svg.includes('data-clean')) {
+    const lengths = [...svg.matchAll(fine)].map(([tag]) => measure(tag)).filter((m) => !m.window).map((m) => m.length).sort((a, b) => b - a);
+    const fourth = lengths[3] ?? 0;
+    least = Math.max(3.4, fourth - 0.05);
+    // A long row of equal lines (planks, stripes) goes as a whole.
+    if (lengths.filter((l) => l >= least).length > 5) least = fourth + 0.06;
+  }
+  return svg
+    .replace(fine, (tag) => {
+      const { length, window } = measure(tag);
+      return window || length >= least ? tag : '';
+    })
+    .replace(/data-scale="0\.8"/g, 'data-scale="1"')
+    .replace(/data-scale="0\.52"/g, 'data-scale="0.8"');
+}
+
+/** The rounded square behind a Tile icon, in font units. */
+const TILE = Array.from({ length: 96 }, (_, i) => {
+  const a = (-i / 48) * Math.PI;
+  const bulge = (v) => 448 * Math.sign(v) * Math.abs(v) ** 0.4;
+  return { x: Math.round(UPEM / 2 + bulge(Math.cos(a))), y: Math.round((ASCENT + DESCENT) / 2 + bulge(Math.sin(a))) };
+});
+
+/** Tile: the solid icon, sized to the eye and cut out of a rounded square. */
+function cutFromTile(solid) {
+  const all = solid.flatMap((c) => c.pts);
+  const range = (k) => [Math.min(...all.map((p) => p[k])), Math.max(...all.map((p) => p[k]))];
+  const [x0, x1] = range('x');
+  const [y0, y1] = range('y');
+  const scale = Math.min(0.86, 590 / Math.max(x1 - x0, y1 - y0));
+  const place = (p) => ({
+    x: Math.round(UPEM / 2 + (p.x - (x0 + x1) / 2) * scale),
+    y: Math.round((ASCENT + DESCENT) / 2 + (p.y - (y0 + y1) / 2) * scale),
+  });
+  // Turned around, outlines become holes and holes become ink.
+  const cuts = solid.map((c) => dedupe(c.pts.map(place), true).reverse()).filter((pts) => pts.length >= 3);
+  return [{ pts: TILE }, ...cuts.map((pts) => ({ pts }))];
+}
+
 function contoursToOutlinedSvg(ttContours) {
   // Convert back to crisp 24x24 SVG path using fill-rule="evenodd"
   const parts = [];
@@ -1732,6 +1786,8 @@ const STYLES = [
   { key: 'slab_press', label: 'Slab Press', className: 'SoftIconsSlabPress', file: 'soft_icons_slab_press', glyph: { strokeWidthOverride: 1.15, corner: 0.3, capStyle: 'square', joinStyle: 'miter', press: { x: 0, y: 0.75 } }, description: 'Letterpress Slab icons: fine sides over a heavy pressed base.' },
   { key: 'pixel', label: 'Pixel', className: 'SoftIconsPixel', file: 'soft_icons_pixel', pixelGrid: 19, description: 'Retro pixel-art icons drawn with one-pixel lines on a 19x19 grid.' },
   { key: 'sketch', label: 'Sketch', className: 'SoftIconsSketch', file: 'soft_icons_sketch', glyph: { strokeWidthOverride: 1.3, sketchAmp: 0.24, secondLine: 0.55 }, description: 'Hand-drawn pencil icons with a loose second line.' },
+  { key: 'clean', label: 'Clean', className: 'SoftIconsClean', file: 'soft_icons_clean', clean: true, glyph: { strokeWidthOverride: 1.4 }, description: 'Modern minimal outlines (1.40px) without the small inner details.' },
+  { key: 'tile', label: 'Tile', className: 'SoftIconsTile', file: 'soft_icons_tile', clean: true, tile: true, description: 'App-icon tiles: the icon cut out of a filled rounded square.' },
   { key: 'duotone', label: 'Duotone', className: 'SoftIconsDuotone', file: 'soft_icons_duotone', duotone: true, description: 'Two-tone icons: a crisp line layer over a translucent body. Draw them with [SoftDuotoneIcon].' },
 ];
 
@@ -1763,16 +1819,20 @@ function drawIcons(style, names, curatedSolids) {
     const base = svg.match(/data-solid-of="(\w+)"/)?.[1];
     return base ? svgToSolidContours(base, svg, { label: opts.label }) : svgToGlyphContours(svg, opts);
   };
-  const readSvg = (name) => fs.readFileSync(path.join(SVG_DIR, `${name}.svg`), 'utf8');
+  const readSvg = (name) => {
+    const svg = fs.readFileSync(path.join(SVG_DIR, `${name}.svg`), 'utf8');
+    return style.clean ? cleanSvg(name.replace(/_solid$/, ''), svg) : svg;
+  };
   return names.map((name) => {
     const opts = { label: `${name} (${style.key})`, seed: name };
     let contours;
     let primary;
-    if (style.key === 'solid') {
+    if (style.key === 'solid' || style.tile) {
       // Hand-tuned solids win; everything else is derived from its outline.
       contours = curatedSolids.has(`${name}_solid`)
         ? plain(readSvg(`${name}_solid`), opts)
         : svgToSolidContours(name, readSvg(name), opts);
+      if (style.tile) contours = cutFromTile(contours);
     } else if (style.duotone) {
       ({ primary, secondary: contours } = svgToDuotoneLayers(name, readSvg(name), opts));
     } else if (style.pixelGrid) {

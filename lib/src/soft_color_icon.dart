@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import 'soft_duotone_icon.dart';
+import 'soft_icons_tile_data.dart';
 
 /// Paints an icon with a soft gradient made from one color.
 ///
@@ -12,7 +13,8 @@ import 'soft_duotone_icon.dart';
 /// )
 /// ```
 ///
-/// Works with every single-color style. Leave [back] out for line styles.
+/// Works with every single-color style. Leave [back] out for line styles and for
+/// `SoftIconsTile`, whose picture is filled with [backColor] by itself.
 class SoftColorIcon extends StatelessWidget {
   const SoftColorIcon(
     this.icon, {
@@ -62,6 +64,9 @@ class SoftColorIcon extends StatelessWidget {
   static Color backOf(Color color) =>
       Color.lerp(color, const Color(0xFFFFFFFF), 0.82)!;
 
+  /// The part of a tile that lies behind its picture, for an icon of 24 units.
+  static const Rect tileBack = Rect.fromLTRB(4.4, 4.4, 19.6, 19.6);
+
   @override
   Widget build(BuildContext context) {
     final theme = IconTheme.of(context);
@@ -97,7 +102,17 @@ class _ColorIconPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (back != null) _glyph(canvas, size, back!, Paint()..color = backColor);
+    if (back != null) {
+      _glyph(canvas, size, back!, Paint()..color = backColor);
+    } else if (icon.fontFamily == SoftIconsTile.fontFamily) {
+      final scale = size.width / 24;
+      final area = SoftColorIcon.tileBack;
+      canvas.drawRect(
+        Rect.fromLTRB(area.left * scale, area.top * scale, area.right * scale,
+            area.bottom * scale),
+        Paint()..color = backColor,
+      );
+    }
     final (top, bottom) = SoftColorIcon.gradientOf(color);
     _glyph(
       canvas,

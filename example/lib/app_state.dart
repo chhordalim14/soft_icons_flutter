@@ -32,8 +32,10 @@ class IconStyle {
   }
 
   /// The icon on a bright card: dark lines, white body.
-  Widget drawOnTint(String name, {required double size}) =>
-      draw(name, size: size, color: ink, accent: Colors.white);
+  Widget drawOnTint(String name, {required double size}) => isTile
+      ? SoftColorIcon(icons![name]!,
+          size: size, color: ink, backColor: Colors.white)
+      : draw(name, size: size, color: ink, accent: Colors.white);
 
   /// The icon in a color of its own: a gradient, or two layers for Duotone.
   /// [black] is flat.
@@ -52,6 +54,7 @@ class IconStyle {
   }
 
   bool get isSolid => className == 'SoftIconsSolid';
+  bool get isTile => className == 'SoftIconsTile';
 
   String snippet(String name, Color tint) {
     final dartName = name.replaceAllMapped(
@@ -83,6 +86,9 @@ class IconStyle {
 const iconStyles = <IconStyle>[
   IconStyle('Solid', 'SoftIconsSolid', 'Filled shapes', SoftIconsSolid.byName),
   IconStyle('Duotone', 'SoftIconsDuotone', 'Two colors', null),
+  IconStyle(
+      'Clean', 'SoftIconsClean', 'Simple outlines', SoftIconsClean.byName),
+  IconStyle('Tile', 'SoftIconsTile', 'App-icon tiles', SoftIconsTile.byName),
   IconStyle('Regular', 'SoftIcons', '1.85px line', SoftIcons.byName),
   IconStyle('Bold', 'SoftIconsBold', '2.40px line', SoftIconsBold.byName),
   IconStyle('Light', 'SoftIconsLight', '1.35px line', SoftIconsLight.byName),
@@ -178,6 +184,13 @@ const _categoryTints = {
   'gaming': _pink,
   'holidays': _lime,
   'media': _blue,
+  'animals': _orange,
+  'fruits': _pink,
+  'smart_home': _violet,
+  'finance': _mint,
+  'wellness': _sky,
+  'real_estate': _gold,
+  'creator': _blue,
 };
 
 /// The icon that stands for a category. The rest use their first icon.
@@ -205,6 +218,13 @@ const _categoryIcons = {
   'kitchen': 'blender',
   'holidays': 'santa_hat',
   'player': 'play_pause',
+  'animals': 'panda',
+  'fruits': 'strawberry',
+  'smart_home': 'smart_home',
+  'finance': 'money_bag',
+  'wellness': 'meditation',
+  'real_estate': 'house_key',
+  'creator': 'reels',
 };
 
 /// Outline icons only: Solid is a style of its own here.
@@ -221,11 +241,19 @@ final List<SoftIconInfo> _mixed = () {
   const first = [
     'camera',
     'lotus',
-    'truck',
+    'panda',
     'butterfly',
-    'pizza',
+    'croissant',
     'elephant',
     'guitar',
+    'strawberry',
+    'hot_air_balloon',
+    'bubble_tea',
+    'fox',
+    'smart_home',
+    'octopus',
+    'pizza',
+    'truck',
     'castle',
     'robot',
     'tuk_tuk',

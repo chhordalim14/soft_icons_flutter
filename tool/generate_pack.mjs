@@ -5,6 +5,7 @@ import { OUTLINE, REDRAWN, SOLIDS, solidBody } from './icons_extended.mjs';
 import { PRO_PLUS_OUTLINE, PRO_PLUS_SOLIDS } from './icons_pro_plus.mjs';
 import { MOVIE_OUTLINE } from './icons_movie.mjs';
 import { KHMER_OUTLINE } from './icons_khmer.mjs';
+import { MODERN_OUTLINE } from './icons_modern.mjs';
 import { REAL } from './icons_real.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -260,6 +261,14 @@ for (const [name, opts] of PRO_PLUS_SOLIDS) {
 for (const [category, name, body] of [...MOVIE_OUTLINE, ...KHMER_OUTLINE]) {
   if (byName.has(name)) throw new Error(`Duplicate icon "${name}"`);
   const svg = s(pretty(body));
+  ICONS.push([category, name, svg]);
+  byName.set(name, svg);
+}
+
+// Drawn with few inner lines from the start, so the Clean and Tile styles keep them all.
+for (const [category, name, body] of MODERN_OUTLINE) {
+  if (byName.has(name)) throw new Error(`Duplicate icon "${name}"`);
+  const svg = s(pretty(body)).replace('<svg ', '<svg data-clean="1" ');
   ICONS.push([category, name, svg]);
   byName.set(name, svg);
 }

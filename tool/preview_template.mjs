@@ -4,6 +4,7 @@
 const TINTS = ['#ffc53d', '#a78bff', '#45dda4', '#ff9a4d', '#58c7ff', '#ff8fc8', '#bfe84f', '#7d9bff'];
 const CATEGORY_TINTS = {
   khmer_icons: 0, movie: 1, food: 3, nature: 2, travel: 4, gaming: 5, holidays: 6, media: 7,
+  animals: 3, fruits: 5, smart_home: 1, finance: 2, wellness: 4, real_estate: 0, creator: 7,
 };
 
 // The same animations as SoftAnimatedIcon in lib/src/soft_animated_icon.dart.
@@ -148,6 +149,13 @@ export function generatePreviewHtml(stylesData, layers = []) {
     time: 'clock',
     arrows_pro: 'arrow_swap',
     player: 'play_circle',
+    animals: 'panda',
+    fruits: 'strawberry',
+    smart_home: 'smart_home',
+    finance: 'money_bag',
+    wellness: 'meditation',
+    real_estate: 'house_key',
+    creator: 'reels',
   };
 
   const fontFaces = [...stylesData, ...layers]
@@ -162,11 +170,13 @@ export function generatePreviewHtml(stylesData, layers = []) {
     .join('\n    ');
 
   // Font Awesome separation:
-  //   Top horizontal tabs = FAMILIES (Classic, Duotone, Sharp, Slab, Pixel, Sketch)
+  //   Top horizontal tabs = FAMILIES (Classic, Duotone, Clean, Tile, Sharp, Slab, Pixel, Sketch)
   //   Left sidebar        = WEIGHTS/STYLES (Solid, Regular, Light, Thin, Bold)
   const FAMILIES = [
     { key: 'classic', label: 'Classic', defaultStyle: 'regular', fontFamily: 'SoftIcons', isDuo: false },
     { key: 'duotone', label: 'Duotone', defaultStyle: 'duotone', fontFamily: 'SoftIconsDuotonePrimary', isDuo: true },
+    { key: 'clean', label: 'Clean', defaultStyle: 'clean', fontFamily: 'SoftIconsClean', isDuo: false },
+    { key: 'tile', label: 'Tile', defaultStyle: 'tile', fontFamily: 'SoftIconsTile', isDuo: false },
     { key: 'sharp', label: 'Sharp', defaultStyle: 'sharp', fontFamily: 'SoftIconsSharp', isDuo: false },
     { key: 'slab', label: 'Slab', defaultStyle: 'slab', fontFamily: 'SoftIconsSlab', isDuo: false },
     { key: 'pixel', label: 'Pixel', defaultStyle: 'pixel', fontFamily: 'SoftIconsPixel', isDuo: false },
@@ -193,6 +203,8 @@ export function generatePreviewHtml(stylesData, layers = []) {
     { key: 'thin', label: 'Thin', family: 'classic', sub: '0.90px' },
     { key: 'bold', label: 'Bold', family: 'classic', sub: '2.40px' },
     { key: 'duotone', label: 'Duotone', family: 'duotone', sub: '2-tone' },
+    { key: 'clean', label: 'Clean', family: 'clean', sub: '1.40px' },
+    { key: 'tile', label: 'Tile', family: 'tile', sub: 'App icon' },
     { key: 'sharp', label: 'Sharp', family: 'sharp', sub: '1.85px' },
     { key: 'slab', label: 'Slab', family: 'slab', sub: '1.40px' },
     { key: 'slab_press', label: 'Slab Press', family: 'slab', sub: 'Press' },
@@ -212,7 +224,8 @@ export function generatePreviewHtml(stylesData, layers = []) {
     .join('\n          ');
 
   // "Featured" opens with a mix of drawings from many categories.
-  const first = ['camera', 'lotus', 'truck', 'butterfly', 'pizza', 'elephant', 'guitar', 'castle', 'robot', 'tuk_tuk',
+  const first = ['camera', 'lotus', 'panda', 'butterfly', 'croissant', 'elephant', 'strawberry', 'hot_air_balloon',
+    'bubble_tea', 'fox', 'smart_home', 'octopus', 'pizza', 'truck', 'guitar', 'castle', 'robot', 'tuk_tuk',
     'cactus', 'helicopter', 'trophy', 'coffee', 'microscope', 'fish', 'piggy_bank', 'sofa', 'bayon_face', 'sneaker',
     'cat', 'burger', 'telescope', 'backpack', 'mango', 'car', 'santa_hat', 'planet', 'popcorn', 'angkor_wat', 'rocket', 'bicycle']
     .map((n) => byName.get(n)).filter(Boolean);
@@ -979,7 +992,7 @@ ${MOTION_CSS}
         <a class="brand" href="#">
           <span class="brand-flag"><span class="sf-ui">${glyphOf('sparkles')}</span></span>
           <span class="brand-word">SoftIcons</span>
-          <span class="brand-ver">v0.10</span>
+          <span class="brand-ver">v0.11</span>
         </a>
       </div>
       <nav class="nav-links" aria-label="Catalog views">
@@ -1287,6 +1300,8 @@ ${MOTION_CSS}
 
     const FAMILY_NOTES = {
       duotone: 'Two-tone icons: a crisp line layer over a translucent body.',
+      clean: 'Modern minimal outlines (1.40px) without the small inner details.',
+      tile: 'App-icon tiles: the icon cut out of a filled rounded square.',
       sharp: 'True square corners with flat line ends (1.85px).',
       slab: 'Airy Slab icons with tight corners (1.40px), plus letterpress Slab Press with a heavy base, and Duo variants.',
       pixel: 'Retro pixel art: one-pixel lines on a 19×19 grid.',

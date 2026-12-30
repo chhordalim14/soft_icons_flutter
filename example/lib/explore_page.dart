@@ -136,6 +136,10 @@ class _Collections extends StatelessWidget {
   }
 }
 
+/// 1000 as 1,000.
+String _thousands(int n) =>
+    '$n'.replaceAllMapped(RegExp(r'\B(?=(\d{3})+$)'), (_) => ',');
+
 class _Hero extends StatelessWidget {
   const _Hero({required this.roomy});
 
@@ -160,7 +164,7 @@ class _Hero extends StatelessWidget {
           alignment: Alignment.centerLeft,
           child: Row(
             children: [
-              Text('${catalog.length} icons. ', style: heading),
+              Text('${_thousands(catalog.length)} icons. ', style: heading),
               ShaderMask(
                 blendMode: BlendMode.srcIn,
                 shaderCallback: (r) => LinearGradient(

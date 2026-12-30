@@ -33,6 +33,8 @@ Icon(SoftIconsSlab.home, size: 24)      // airy, tight corners (1.40px)
 Icon(SoftIconsSlabPress.home, size: 24) // letterpress: fine sides, heavy base
 Icon(SoftIconsPixel.home, size: 24)     // pixel art on a 19x19 grid
 Icon(SoftIconsSketch.home, size: 24)    // hand-drawn pencil
+Icon(SoftIconsClean.home, size: 24)     // modern minimal outline (1.40px)
+Icon(SoftIconsTile.home, size: 48)      // app-icon tile; the picture is see-through
 
 // Duotone: two layers, two colors
 SoftDuotoneIcon(
@@ -104,21 +106,23 @@ All styles share the same codepoints, so `home` is the same character in every f
 
 | Class | Font | Look | Icons |
 | --- | --- | --- | --- |
-| `SoftIcons` | `soft_icons.ttf` | Regular outline, 1.85px | 1015 (851 outline + 164 `*Solid`) |
-| `SoftIconsSolid` | `soft_icons_solid.ttf` | Filled silhouettes with knocked-out details | 851 |
-| `SoftIconsLight` | `soft_icons_light.ttf` | Outline, 1.35px | 851 |
-| `SoftIconsThin` | `soft_icons_thin.ttf` | Outline, 0.90px | 851 |
-| `SoftIconsBold` | `soft_icons_bold.ttf` | Outline, 2.40px | 851 |
-| `SoftIconsSharp` | `soft_icons_sharp.ttf` | Square corners and flat ends, 1.85px | 851 |
-| `SoftIconsSlab` | `soft_icons_slab.ttf` | Tight corners, 1.40px | 851 |
-| `SoftIconsSlabPress` | `soft_icons_slab_press.ttf` | Fine sides over a heavy pressed base | 851 |
-| `SoftIconsPixel` | `soft_icons_pixel.ttf` | One-pixel lines on a 19x19 grid | 851 |
-| `SoftIconsSketch` | `soft_icons_sketch.ttf` | Pencil line with a loose second stroke | 851 |
-| `SoftIconsDuotone` | `soft_icons_duotone.ttf` + `soft_icons_duotone_primary.ttf` | Line layer over a translucent body, drawn with `SoftDuotoneIcon` | 851 |
+| `SoftIcons` | `soft_icons.ttf` | Regular outline, 1.85px | 1164 (1000 outline + 164 `*Solid`) |
+| `SoftIconsSolid` | `soft_icons_solid.ttf` | Filled silhouettes with knocked-out details | 1000 |
+| `SoftIconsLight` | `soft_icons_light.ttf` | Outline, 1.35px | 1000 |
+| `SoftIconsThin` | `soft_icons_thin.ttf` | Outline, 0.90px | 1000 |
+| `SoftIconsBold` | `soft_icons_bold.ttf` | Outline, 2.40px | 1000 |
+| `SoftIconsSharp` | `soft_icons_sharp.ttf` | Square corners and flat ends, 1.85px | 1000 |
+| `SoftIconsSlab` | `soft_icons_slab.ttf` | Tight corners, 1.40px | 1000 |
+| `SoftIconsSlabPress` | `soft_icons_slab_press.ttf` | Fine sides over a heavy pressed base | 1000 |
+| `SoftIconsPixel` | `soft_icons_pixel.ttf` | One-pixel lines on a 19x19 grid | 1000 |
+| `SoftIconsSketch` | `soft_icons_sketch.ttf` | Pencil line with a loose second stroke | 1000 |
+| `SoftIconsClean` | `soft_icons_clean.ttf` | Modern minimal outline, 1.40px, without small inner details | 1000 |
+| `SoftIconsTile` | `soft_icons_tile.ttf` | App-icon tile: the icon cut out of a rounded square | 1000 |
+| `SoftIconsDuotone` | `soft_icons_duotone.ttf` + `soft_icons_duotone_primary.ttf` | Line layer over a translucent body, drawn with `SoftDuotoneIcon` | 1000 |
 
-Release builds keep only the glyphs you use from each style. A style you never use is still bundled whole (0.1–0.5 MB each), so delete its `family` entry from this package's `pubspec.yaml` if app size matters.
+Release builds keep only the glyphs you use from each style. A style you never use is still bundled whole (0.2–1.1 MB each), so delete its `family` entry from this package's `pubspec.yaml` if app size matters.
 
-## Included Icons (1015 across 44 categories)
+## Included Icons (1164 across 51 categories)
 
 Plus **17 new Pro+-inspired categories**: `accessibility`, `hands`, `shapes`, `tools`, `science`, `clothing`, `transportation`, `sports`, `charts`, `files`, `kitchen`, `holidays`, `communication`, `energy`, `time`, `arrows_pro`, and `player`, along with 54 bonus solid variants (164 total solid icons).
 
@@ -150,6 +154,19 @@ Plus **17 new Pro+-inspired categories**: `accessibility`, `hands`, `shapes`, `t
 - **Security** (9): `fingerprint`, `face_id`, `scan`, `password`, `shield_alert`, `shield_off`, `shield_user`, `incognito`, `cctv`
 - **Gaming & Sport** (10): `gamepad`, `joystick`, `dice`, `ghost`, `sword`, `football`, `basketball`, `tennis_ball`, `spade`, `podium`
 
+New in 0.11.0 (149 icons):
+
+- **Animals** (27): `rabbit`, `panda`, `bear`, `fox`, `lion`, `tiger`, `koala`, `pig`, `cow`, `frog`, `owl`, `penguin`, `duck`, `chick`, `parrot`, `turtle`, `whale`, `shark`, `octopus`, `crab`, `jellyfish`, `snail`, `bee`, `ladybug`, `horse`, `sheep`, `deer`
+- **Fruits & Vegetables** (17): `watermelon`, `strawberry`, `grapes`, `lemon`, `orange`, `pineapple`, `avocado`, `pear`, `peach`, `kiwi`, `carrot`, `corn`, `broccoli`, `tomato`, `chili_pepper`, `eggplant`, `onion`
+- **More Food** (19): `sushi`, `sushi_roll`, `taco`, `croissant`, `bubble_tea`, `hot_dog`, `fries`, `sandwich`, `bread`, `cheese`, `salad_bowl`, `popsicle`, `lollipop`, `milk_carton`, `honey_jar`, `dumpling`, `cupcake`, `waffle`, `chocolate_bar`
+- **Smart Home** (12): `smart_home`, `smart_lock`, `smart_bulb`, `thermostat`, `robot_vacuum`, `video_doorbell`, `smart_plug`, `smart_speaker`, `curtains`, `garage`, `ceiling_lamp`, `humidifier`
+- **More Devices** (10): `vr_headset`, `drone`, `earbuds`, `power_bank`, `action_camera`, `e_reader`, `handheld_console`, `smart_ring`, `ring_light`, `tripod`
+- **Finance** (16): `bitcoin`, `receipt`, `atm`, `candlestick_chart`, `money_bag`, `contactless_pay`, `refund`, `currency_exchange`, `money_transfer`, `gold_bars`, `savings_jar`, `hand_coin`, `tax`, `investment`, `donation`, `coin_stack`
+- **Wellness** (12): `meditation`, `sleep`, `blood_drop`, `lungs`, `virus`, `hospital_bed`, `spa_stones`, `vitamins`, `kettlebell`, `water_glass`, `essential_oil`, `fitness_band`
+- **More Places** (11): `hot_air_balloon`, `plane_takeoff`, `plane_landing`, `boarding_pass`, `island`, `cable_car`, `lighthouse`, `ferris_wheel`, `windmill`, `fountain`, `campfire`
+- **Real Estate** (9): `apartment`, `house_key`, `house_heart`, `house_sale`, `floor_plan`, `swimming_pool`, `stairs`, `elevator`, `mailbox`
+- **Creator Tools** (16): `reels`, `story`, `verified`, `gift_card`, `flash_sale`, `coupon`, `package_open`, `package_check`, `video_call`, `screen_record`, `ai_voice`, `ai_write`, `color_wheel`, `sticker`, `gif`, `livestream`
+
 Open `preview.html` in any browser to search, filter by category, resize, and click-to-copy Dart usage.
 
 ## Color Icons
@@ -165,6 +182,7 @@ SoftColorIcon(
 )
 
 SoftColorIcon(SoftIconsLight.camera, color: Color(0xFF7D9BFF)) // line styles
+SoftColorIcon(SoftIconsTile.camera, size: 56, color: Color(0xFF7D9BFF)) // app-icon tile with a pale picture
 ```
 
 ## Downloading Icons

@@ -5974,6 +5974,1049 @@ class SoftIconsBold {
     fontPackage: fontPackage,
   );
 
+  /// `rabbit` icon (animals, U+ECF7).
+  static const IconData rabbit = IconData(
+    0xecf7,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `panda` icon (animals, U+ECF8).
+  static const IconData panda = IconData(
+    0xecf8,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `bear` icon (animals, U+ECF9).
+  static const IconData bear = IconData(
+    0xecf9,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `fox` icon (animals, U+ECFA).
+  static const IconData fox = IconData(
+    0xecfa,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `lion` icon (animals, U+ECFB).
+  static const IconData lion = IconData(
+    0xecfb,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `tiger` icon (animals, U+ECFC).
+  static const IconData tiger = IconData(
+    0xecfc,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `koala` icon (animals, U+ECFD).
+  static const IconData koala = IconData(
+    0xecfd,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `pig` icon (animals, U+ECFE).
+  static const IconData pig = IconData(
+    0xecfe,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `cow` icon (animals, U+ECFF).
+  static const IconData cow = IconData(
+    0xecff,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `frog` icon (animals, U+ED00).
+  static const IconData frog = IconData(
+    0xed00,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `owl` icon (animals, U+ED01).
+  static const IconData owl = IconData(
+    0xed01,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `penguin` icon (animals, U+ED02).
+  static const IconData penguin = IconData(
+    0xed02,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `duck` icon (animals, U+ED03).
+  static const IconData duck = IconData(
+    0xed03,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `chick` icon (animals, U+ED04).
+  static const IconData chick = IconData(
+    0xed04,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `parrot` icon (animals, U+ED05).
+  static const IconData parrot = IconData(
+    0xed05,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `turtle` icon (animals, U+ED06).
+  static const IconData turtle = IconData(
+    0xed06,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `whale` icon (animals, U+ED07).
+  static const IconData whale = IconData(
+    0xed07,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `shark` icon (animals, U+ED08).
+  static const IconData shark = IconData(
+    0xed08,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `octopus` icon (animals, U+ED09).
+  static const IconData octopus = IconData(
+    0xed09,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `crab` icon (animals, U+ED0A).
+  static const IconData crab = IconData(
+    0xed0a,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `jellyfish` icon (animals, U+ED0B).
+  static const IconData jellyfish = IconData(
+    0xed0b,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `snail` icon (animals, U+ED0C).
+  static const IconData snail = IconData(
+    0xed0c,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `bee` icon (animals, U+ED0D).
+  static const IconData bee = IconData(
+    0xed0d,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `ladybug` icon (animals, U+ED0E).
+  static const IconData ladybug = IconData(
+    0xed0e,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `horse` icon (animals, U+ED0F).
+  static const IconData horse = IconData(
+    0xed0f,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `sheep` icon (animals, U+ED10).
+  static const IconData sheep = IconData(
+    0xed10,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `deer` icon (animals, U+ED11).
+  static const IconData deer = IconData(
+    0xed11,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `watermelon` icon (fruits, U+ED12).
+  static const IconData watermelon = IconData(
+    0xed12,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `strawberry` icon (fruits, U+ED13).
+  static const IconData strawberry = IconData(
+    0xed13,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `grapes` icon (fruits, U+ED14).
+  static const IconData grapes = IconData(
+    0xed14,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `lemon` icon (fruits, U+ED15).
+  static const IconData lemon = IconData(
+    0xed15,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `orange` icon (fruits, U+ED16).
+  static const IconData orange = IconData(
+    0xed16,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `pineapple` icon (fruits, U+ED17).
+  static const IconData pineapple = IconData(
+    0xed17,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `avocado` icon (fruits, U+ED18).
+  static const IconData avocado = IconData(
+    0xed18,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `pear` icon (fruits, U+ED19).
+  static const IconData pear = IconData(
+    0xed19,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `peach` icon (fruits, U+ED1A).
+  static const IconData peach = IconData(
+    0xed1a,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `kiwi` icon (fruits, U+ED1B).
+  static const IconData kiwi = IconData(
+    0xed1b,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `carrot` icon (fruits, U+ED1C).
+  static const IconData carrot = IconData(
+    0xed1c,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `corn` icon (fruits, U+ED1D).
+  static const IconData corn = IconData(
+    0xed1d,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `broccoli` icon (fruits, U+ED1E).
+  static const IconData broccoli = IconData(
+    0xed1e,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `tomato` icon (fruits, U+ED1F).
+  static const IconData tomato = IconData(
+    0xed1f,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `chili_pepper` icon (fruits, U+ED20).
+  static const IconData chiliPepper = IconData(
+    0xed20,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `eggplant` icon (fruits, U+ED21).
+  static const IconData eggplant = IconData(
+    0xed21,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `onion` icon (fruits, U+ED22).
+  static const IconData onion = IconData(
+    0xed22,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `sushi` icon (food, U+ED23).
+  static const IconData sushi = IconData(
+    0xed23,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `sushi_roll` icon (food, U+ED24).
+  static const IconData sushiRoll = IconData(
+    0xed24,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `taco` icon (food, U+ED25).
+  static const IconData taco = IconData(
+    0xed25,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `croissant` icon (food, U+ED26).
+  static const IconData croissant = IconData(
+    0xed26,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `bubble_tea` icon (food, U+ED27).
+  static const IconData bubbleTea = IconData(
+    0xed27,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `hot_dog` icon (food, U+ED28).
+  static const IconData hotDog = IconData(
+    0xed28,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `fries` icon (food, U+ED29).
+  static const IconData fries = IconData(
+    0xed29,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `sandwich` icon (food, U+ED2A).
+  static const IconData sandwich = IconData(
+    0xed2a,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `bread` icon (food, U+ED2B).
+  static const IconData bread = IconData(
+    0xed2b,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `cheese` icon (food, U+ED2C).
+  static const IconData cheese = IconData(
+    0xed2c,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `salad_bowl` icon (food, U+ED2D).
+  static const IconData saladBowl = IconData(
+    0xed2d,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `popsicle` icon (food, U+ED2E).
+  static const IconData popsicle = IconData(
+    0xed2e,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `lollipop` icon (food, U+ED2F).
+  static const IconData lollipop = IconData(
+    0xed2f,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `milk_carton` icon (food, U+ED30).
+  static const IconData milkCarton = IconData(
+    0xed30,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `honey_jar` icon (food, U+ED31).
+  static const IconData honeyJar = IconData(
+    0xed31,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `dumpling` icon (food, U+ED32).
+  static const IconData dumpling = IconData(
+    0xed32,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `cupcake` icon (food, U+ED33).
+  static const IconData cupcake = IconData(
+    0xed33,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `waffle` icon (food, U+ED34).
+  static const IconData waffle = IconData(
+    0xed34,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `chocolate_bar` icon (food, U+ED35).
+  static const IconData chocolateBar = IconData(
+    0xed35,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `smart_home` icon (smart_home, U+ED36).
+  static const IconData smartHome = IconData(
+    0xed36,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `smart_lock` icon (smart_home, U+ED37).
+  static const IconData smartLock = IconData(
+    0xed37,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `smart_bulb` icon (smart_home, U+ED38).
+  static const IconData smartBulb = IconData(
+    0xed38,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `thermostat` icon (smart_home, U+ED39).
+  static const IconData thermostat = IconData(
+    0xed39,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `robot_vacuum` icon (smart_home, U+ED3A).
+  static const IconData robotVacuum = IconData(
+    0xed3a,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `video_doorbell` icon (smart_home, U+ED3B).
+  static const IconData videoDoorbell = IconData(
+    0xed3b,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `smart_plug` icon (smart_home, U+ED3C).
+  static const IconData smartPlug = IconData(
+    0xed3c,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `smart_speaker` icon (smart_home, U+ED3D).
+  static const IconData smartSpeaker = IconData(
+    0xed3d,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `curtains` icon (smart_home, U+ED3E).
+  static const IconData curtains = IconData(
+    0xed3e,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `garage` icon (smart_home, U+ED3F).
+  static const IconData garage = IconData(
+    0xed3f,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `ceiling_lamp` icon (smart_home, U+ED40).
+  static const IconData ceilingLamp = IconData(
+    0xed40,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `humidifier` icon (smart_home, U+ED41).
+  static const IconData humidifier = IconData(
+    0xed41,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `vr_headset` icon (devices, U+ED42).
+  static const IconData vrHeadset = IconData(
+    0xed42,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `drone` icon (devices, U+ED43).
+  static const IconData drone = IconData(
+    0xed43,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `earbuds` icon (devices, U+ED44).
+  static const IconData earbuds = IconData(
+    0xed44,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `power_bank` icon (devices, U+ED45).
+  static const IconData powerBank = IconData(
+    0xed45,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `action_camera` icon (devices, U+ED46).
+  static const IconData actionCamera = IconData(
+    0xed46,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `e_reader` icon (devices, U+ED47).
+  static const IconData eReader = IconData(
+    0xed47,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `handheld_console` icon (devices, U+ED48).
+  static const IconData handheldConsole = IconData(
+    0xed48,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `smart_ring` icon (devices, U+ED49).
+  static const IconData smartRing = IconData(
+    0xed49,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `ring_light` icon (devices, U+ED4A).
+  static const IconData ringLight = IconData(
+    0xed4a,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `tripod` icon (devices, U+ED4B).
+  static const IconData tripod = IconData(
+    0xed4b,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `bitcoin` icon (finance, U+ED4C).
+  static const IconData bitcoin = IconData(
+    0xed4c,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `receipt` icon (finance, U+ED4D).
+  static const IconData receipt = IconData(
+    0xed4d,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `atm` icon (finance, U+ED4E).
+  static const IconData atm = IconData(
+    0xed4e,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `candlestick_chart` icon (finance, U+ED4F).
+  static const IconData candlestickChart = IconData(
+    0xed4f,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `money_bag` icon (finance, U+ED50).
+  static const IconData moneyBag = IconData(
+    0xed50,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `contactless_pay` icon (finance, U+ED51).
+  static const IconData contactlessPay = IconData(
+    0xed51,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `refund` icon (finance, U+ED52).
+  static const IconData refund = IconData(
+    0xed52,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `currency_exchange` icon (finance, U+ED53).
+  static const IconData currencyExchange = IconData(
+    0xed53,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `money_transfer` icon (finance, U+ED54).
+  static const IconData moneyTransfer = IconData(
+    0xed54,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `gold_bars` icon (finance, U+ED55).
+  static const IconData goldBars = IconData(
+    0xed55,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `savings_jar` icon (finance, U+ED56).
+  static const IconData savingsJar = IconData(
+    0xed56,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `hand_coin` icon (finance, U+ED57).
+  static const IconData handCoin = IconData(
+    0xed57,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `tax` icon (finance, U+ED58).
+  static const IconData tax = IconData(
+    0xed58,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `investment` icon (finance, U+ED59).
+  static const IconData investment = IconData(
+    0xed59,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `donation` icon (finance, U+ED5A).
+  static const IconData donation = IconData(
+    0xed5a,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `coin_stack` icon (finance, U+ED5B).
+  static const IconData coinStack = IconData(
+    0xed5b,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `meditation` icon (wellness, U+ED5C).
+  static const IconData meditation = IconData(
+    0xed5c,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `sleep` icon (wellness, U+ED5D).
+  static const IconData sleep = IconData(
+    0xed5d,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `blood_drop` icon (wellness, U+ED5E).
+  static const IconData bloodDrop = IconData(
+    0xed5e,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `lungs` icon (wellness, U+ED5F).
+  static const IconData lungs = IconData(
+    0xed5f,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `virus` icon (wellness, U+ED60).
+  static const IconData virus = IconData(
+    0xed60,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `hospital_bed` icon (wellness, U+ED61).
+  static const IconData hospitalBed = IconData(
+    0xed61,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `spa_stones` icon (wellness, U+ED62).
+  static const IconData spaStones = IconData(
+    0xed62,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `vitamins` icon (wellness, U+ED63).
+  static const IconData vitamins = IconData(
+    0xed63,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `kettlebell` icon (wellness, U+ED64).
+  static const IconData kettlebell = IconData(
+    0xed64,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `water_glass` icon (wellness, U+ED65).
+  static const IconData waterGlass = IconData(
+    0xed65,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `essential_oil` icon (wellness, U+ED66).
+  static const IconData essentialOil = IconData(
+    0xed66,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `fitness_band` icon (wellness, U+ED67).
+  static const IconData fitnessBand = IconData(
+    0xed67,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `hot_air_balloon` icon (travel, U+ED68).
+  static const IconData hotAirBalloon = IconData(
+    0xed68,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `plane_takeoff` icon (travel, U+ED69).
+  static const IconData planeTakeoff = IconData(
+    0xed69,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `plane_landing` icon (travel, U+ED6A).
+  static const IconData planeLanding = IconData(
+    0xed6a,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `boarding_pass` icon (travel, U+ED6B).
+  static const IconData boardingPass = IconData(
+    0xed6b,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `island` icon (travel, U+ED6C).
+  static const IconData island = IconData(
+    0xed6c,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `cable_car` icon (travel, U+ED6D).
+  static const IconData cableCar = IconData(
+    0xed6d,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `lighthouse` icon (travel, U+ED6E).
+  static const IconData lighthouse = IconData(
+    0xed6e,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `ferris_wheel` icon (travel, U+ED6F).
+  static const IconData ferrisWheel = IconData(
+    0xed6f,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `windmill` icon (travel, U+ED70).
+  static const IconData windmill = IconData(
+    0xed70,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `fountain` icon (travel, U+ED71).
+  static const IconData fountain = IconData(
+    0xed71,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `campfire` icon (travel, U+ED72).
+  static const IconData campfire = IconData(
+    0xed72,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `apartment` icon (real_estate, U+ED73).
+  static const IconData apartment = IconData(
+    0xed73,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `house_key` icon (real_estate, U+ED74).
+  static const IconData houseKey = IconData(
+    0xed74,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `house_heart` icon (real_estate, U+ED75).
+  static const IconData houseHeart = IconData(
+    0xed75,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `house_sale` icon (real_estate, U+ED76).
+  static const IconData houseSale = IconData(
+    0xed76,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `floor_plan` icon (real_estate, U+ED77).
+  static const IconData floorPlan = IconData(
+    0xed77,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `swimming_pool` icon (real_estate, U+ED78).
+  static const IconData swimmingPool = IconData(
+    0xed78,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `stairs` icon (real_estate, U+ED79).
+  static const IconData stairs = IconData(
+    0xed79,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `elevator` icon (real_estate, U+ED7A).
+  static const IconData elevator = IconData(
+    0xed7a,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `mailbox` icon (real_estate, U+ED7B).
+  static const IconData mailbox = IconData(
+    0xed7b,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `reels` icon (creator, U+ED7C).
+  static const IconData reels = IconData(
+    0xed7c,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `story` icon (creator, U+ED7D).
+  static const IconData story = IconData(
+    0xed7d,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `verified` icon (creator, U+ED7E).
+  static const IconData verified = IconData(
+    0xed7e,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `gift_card` icon (creator, U+ED7F).
+  static const IconData giftCard = IconData(
+    0xed7f,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `flash_sale` icon (creator, U+ED80).
+  static const IconData flashSale = IconData(
+    0xed80,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `coupon` icon (creator, U+ED81).
+  static const IconData coupon = IconData(
+    0xed81,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `package_open` icon (creator, U+ED82).
+  static const IconData packageOpen = IconData(
+    0xed82,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `package_check` icon (creator, U+ED83).
+  static const IconData packageCheck = IconData(
+    0xed83,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `video_call` icon (creator, U+ED84).
+  static const IconData videoCall = IconData(
+    0xed84,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `screen_record` icon (creator, U+ED85).
+  static const IconData screenRecord = IconData(
+    0xed85,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `ai_voice` icon (creator, U+ED86).
+  static const IconData aiVoice = IconData(
+    0xed86,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `ai_write` icon (creator, U+ED87).
+  static const IconData aiWrite = IconData(
+    0xed87,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `color_wheel` icon (creator, U+ED88).
+  static const IconData colorWheel = IconData(
+    0xed88,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `sticker` icon (creator, U+ED89).
+  static const IconData sticker = IconData(
+    0xed89,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `gif` icon (creator, U+ED8A).
+  static const IconData gif = IconData(
+    0xed8a,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
+  /// `livestream` icon (creator, U+ED8B).
+  static const IconData livestream = IconData(
+    0xed8b,
+    fontFamily: fontFamily,
+    fontPackage: fontPackage,
+  );
+
   /// All available icons in display order.
   static const List<SoftIconInfo> all = <SoftIconInfo>[
     SoftIconInfo(name: 'home', category: 'navigation', icon: home, isSolid: false),
@@ -6827,10 +7870,159 @@ class SoftIconsBold {
     SoftIconInfo(name: 'oil_lamp', category: 'khmer_icons', icon: oilLamp, isSolid: false),
     SoftIconInfo(name: 'ox_plow', category: 'khmer_icons', icon: oxPlow, isSolid: false),
     SoftIconInfo(name: 'cambodia_map', category: 'khmer_icons', icon: cambodiaMap, isSolid: false),
+    SoftIconInfo(name: 'rabbit', category: 'animals', icon: rabbit, isSolid: false),
+    SoftIconInfo(name: 'panda', category: 'animals', icon: panda, isSolid: false),
+    SoftIconInfo(name: 'bear', category: 'animals', icon: bear, isSolid: false),
+    SoftIconInfo(name: 'fox', category: 'animals', icon: fox, isSolid: false),
+    SoftIconInfo(name: 'lion', category: 'animals', icon: lion, isSolid: false),
+    SoftIconInfo(name: 'tiger', category: 'animals', icon: tiger, isSolid: false),
+    SoftIconInfo(name: 'koala', category: 'animals', icon: koala, isSolid: false),
+    SoftIconInfo(name: 'pig', category: 'animals', icon: pig, isSolid: false),
+    SoftIconInfo(name: 'cow', category: 'animals', icon: cow, isSolid: false),
+    SoftIconInfo(name: 'frog', category: 'animals', icon: frog, isSolid: false),
+    SoftIconInfo(name: 'owl', category: 'animals', icon: owl, isSolid: false),
+    SoftIconInfo(name: 'penguin', category: 'animals', icon: penguin, isSolid: false),
+    SoftIconInfo(name: 'duck', category: 'animals', icon: duck, isSolid: false),
+    SoftIconInfo(name: 'chick', category: 'animals', icon: chick, isSolid: false),
+    SoftIconInfo(name: 'parrot', category: 'animals', icon: parrot, isSolid: false),
+    SoftIconInfo(name: 'turtle', category: 'animals', icon: turtle, isSolid: false),
+    SoftIconInfo(name: 'whale', category: 'animals', icon: whale, isSolid: false),
+    SoftIconInfo(name: 'shark', category: 'animals', icon: shark, isSolid: false),
+    SoftIconInfo(name: 'octopus', category: 'animals', icon: octopus, isSolid: false),
+    SoftIconInfo(name: 'crab', category: 'animals', icon: crab, isSolid: false),
+    SoftIconInfo(name: 'jellyfish', category: 'animals', icon: jellyfish, isSolid: false),
+    SoftIconInfo(name: 'snail', category: 'animals', icon: snail, isSolid: false),
+    SoftIconInfo(name: 'bee', category: 'animals', icon: bee, isSolid: false),
+    SoftIconInfo(name: 'ladybug', category: 'animals', icon: ladybug, isSolid: false),
+    SoftIconInfo(name: 'horse', category: 'animals', icon: horse, isSolid: false),
+    SoftIconInfo(name: 'sheep', category: 'animals', icon: sheep, isSolid: false),
+    SoftIconInfo(name: 'deer', category: 'animals', icon: deer, isSolid: false),
+    SoftIconInfo(name: 'watermelon', category: 'fruits', icon: watermelon, isSolid: false),
+    SoftIconInfo(name: 'strawberry', category: 'fruits', icon: strawberry, isSolid: false),
+    SoftIconInfo(name: 'grapes', category: 'fruits', icon: grapes, isSolid: false),
+    SoftIconInfo(name: 'lemon', category: 'fruits', icon: lemon, isSolid: false),
+    SoftIconInfo(name: 'orange', category: 'fruits', icon: orange, isSolid: false),
+    SoftIconInfo(name: 'pineapple', category: 'fruits', icon: pineapple, isSolid: false),
+    SoftIconInfo(name: 'avocado', category: 'fruits', icon: avocado, isSolid: false),
+    SoftIconInfo(name: 'pear', category: 'fruits', icon: pear, isSolid: false),
+    SoftIconInfo(name: 'peach', category: 'fruits', icon: peach, isSolid: false),
+    SoftIconInfo(name: 'kiwi', category: 'fruits', icon: kiwi, isSolid: false),
+    SoftIconInfo(name: 'carrot', category: 'fruits', icon: carrot, isSolid: false),
+    SoftIconInfo(name: 'corn', category: 'fruits', icon: corn, isSolid: false),
+    SoftIconInfo(name: 'broccoli', category: 'fruits', icon: broccoli, isSolid: false),
+    SoftIconInfo(name: 'tomato', category: 'fruits', icon: tomato, isSolid: false),
+    SoftIconInfo(name: 'chili_pepper', category: 'fruits', icon: chiliPepper, isSolid: false),
+    SoftIconInfo(name: 'eggplant', category: 'fruits', icon: eggplant, isSolid: false),
+    SoftIconInfo(name: 'onion', category: 'fruits', icon: onion, isSolid: false),
+    SoftIconInfo(name: 'sushi', category: 'food', icon: sushi, isSolid: false),
+    SoftIconInfo(name: 'sushi_roll', category: 'food', icon: sushiRoll, isSolid: false),
+    SoftIconInfo(name: 'taco', category: 'food', icon: taco, isSolid: false),
+    SoftIconInfo(name: 'croissant', category: 'food', icon: croissant, isSolid: false),
+    SoftIconInfo(name: 'bubble_tea', category: 'food', icon: bubbleTea, isSolid: false),
+    SoftIconInfo(name: 'hot_dog', category: 'food', icon: hotDog, isSolid: false),
+    SoftIconInfo(name: 'fries', category: 'food', icon: fries, isSolid: false),
+    SoftIconInfo(name: 'sandwich', category: 'food', icon: sandwich, isSolid: false),
+    SoftIconInfo(name: 'bread', category: 'food', icon: bread, isSolid: false),
+    SoftIconInfo(name: 'cheese', category: 'food', icon: cheese, isSolid: false),
+    SoftIconInfo(name: 'salad_bowl', category: 'food', icon: saladBowl, isSolid: false),
+    SoftIconInfo(name: 'popsicle', category: 'food', icon: popsicle, isSolid: false),
+    SoftIconInfo(name: 'lollipop', category: 'food', icon: lollipop, isSolid: false),
+    SoftIconInfo(name: 'milk_carton', category: 'food', icon: milkCarton, isSolid: false),
+    SoftIconInfo(name: 'honey_jar', category: 'food', icon: honeyJar, isSolid: false),
+    SoftIconInfo(name: 'dumpling', category: 'food', icon: dumpling, isSolid: false),
+    SoftIconInfo(name: 'cupcake', category: 'food', icon: cupcake, isSolid: false),
+    SoftIconInfo(name: 'waffle', category: 'food', icon: waffle, isSolid: false),
+    SoftIconInfo(name: 'chocolate_bar', category: 'food', icon: chocolateBar, isSolid: false),
+    SoftIconInfo(name: 'smart_home', category: 'smart_home', icon: smartHome, isSolid: false),
+    SoftIconInfo(name: 'smart_lock', category: 'smart_home', icon: smartLock, isSolid: false),
+    SoftIconInfo(name: 'smart_bulb', category: 'smart_home', icon: smartBulb, isSolid: false),
+    SoftIconInfo(name: 'thermostat', category: 'smart_home', icon: thermostat, isSolid: false),
+    SoftIconInfo(name: 'robot_vacuum', category: 'smart_home', icon: robotVacuum, isSolid: false),
+    SoftIconInfo(name: 'video_doorbell', category: 'smart_home', icon: videoDoorbell, isSolid: false),
+    SoftIconInfo(name: 'smart_plug', category: 'smart_home', icon: smartPlug, isSolid: false),
+    SoftIconInfo(name: 'smart_speaker', category: 'smart_home', icon: smartSpeaker, isSolid: false),
+    SoftIconInfo(name: 'curtains', category: 'smart_home', icon: curtains, isSolid: false),
+    SoftIconInfo(name: 'garage', category: 'smart_home', icon: garage, isSolid: false),
+    SoftIconInfo(name: 'ceiling_lamp', category: 'smart_home', icon: ceilingLamp, isSolid: false),
+    SoftIconInfo(name: 'humidifier', category: 'smart_home', icon: humidifier, isSolid: false),
+    SoftIconInfo(name: 'vr_headset', category: 'devices', icon: vrHeadset, isSolid: false),
+    SoftIconInfo(name: 'drone', category: 'devices', icon: drone, isSolid: false),
+    SoftIconInfo(name: 'earbuds', category: 'devices', icon: earbuds, isSolid: false),
+    SoftIconInfo(name: 'power_bank', category: 'devices', icon: powerBank, isSolid: false),
+    SoftIconInfo(name: 'action_camera', category: 'devices', icon: actionCamera, isSolid: false),
+    SoftIconInfo(name: 'e_reader', category: 'devices', icon: eReader, isSolid: false),
+    SoftIconInfo(name: 'handheld_console', category: 'devices', icon: handheldConsole, isSolid: false),
+    SoftIconInfo(name: 'smart_ring', category: 'devices', icon: smartRing, isSolid: false),
+    SoftIconInfo(name: 'ring_light', category: 'devices', icon: ringLight, isSolid: false),
+    SoftIconInfo(name: 'tripod', category: 'devices', icon: tripod, isSolid: false),
+    SoftIconInfo(name: 'bitcoin', category: 'finance', icon: bitcoin, isSolid: false),
+    SoftIconInfo(name: 'receipt', category: 'finance', icon: receipt, isSolid: false),
+    SoftIconInfo(name: 'atm', category: 'finance', icon: atm, isSolid: false),
+    SoftIconInfo(name: 'candlestick_chart', category: 'finance', icon: candlestickChart, isSolid: false),
+    SoftIconInfo(name: 'money_bag', category: 'finance', icon: moneyBag, isSolid: false),
+    SoftIconInfo(name: 'contactless_pay', category: 'finance', icon: contactlessPay, isSolid: false),
+    SoftIconInfo(name: 'refund', category: 'finance', icon: refund, isSolid: false),
+    SoftIconInfo(name: 'currency_exchange', category: 'finance', icon: currencyExchange, isSolid: false),
+    SoftIconInfo(name: 'money_transfer', category: 'finance', icon: moneyTransfer, isSolid: false),
+    SoftIconInfo(name: 'gold_bars', category: 'finance', icon: goldBars, isSolid: false),
+    SoftIconInfo(name: 'savings_jar', category: 'finance', icon: savingsJar, isSolid: false),
+    SoftIconInfo(name: 'hand_coin', category: 'finance', icon: handCoin, isSolid: false),
+    SoftIconInfo(name: 'tax', category: 'finance', icon: tax, isSolid: false),
+    SoftIconInfo(name: 'investment', category: 'finance', icon: investment, isSolid: false),
+    SoftIconInfo(name: 'donation', category: 'finance', icon: donation, isSolid: false),
+    SoftIconInfo(name: 'coin_stack', category: 'finance', icon: coinStack, isSolid: false),
+    SoftIconInfo(name: 'meditation', category: 'wellness', icon: meditation, isSolid: false),
+    SoftIconInfo(name: 'sleep', category: 'wellness', icon: sleep, isSolid: false),
+    SoftIconInfo(name: 'blood_drop', category: 'wellness', icon: bloodDrop, isSolid: false),
+    SoftIconInfo(name: 'lungs', category: 'wellness', icon: lungs, isSolid: false),
+    SoftIconInfo(name: 'virus', category: 'wellness', icon: virus, isSolid: false),
+    SoftIconInfo(name: 'hospital_bed', category: 'wellness', icon: hospitalBed, isSolid: false),
+    SoftIconInfo(name: 'spa_stones', category: 'wellness', icon: spaStones, isSolid: false),
+    SoftIconInfo(name: 'vitamins', category: 'wellness', icon: vitamins, isSolid: false),
+    SoftIconInfo(name: 'kettlebell', category: 'wellness', icon: kettlebell, isSolid: false),
+    SoftIconInfo(name: 'water_glass', category: 'wellness', icon: waterGlass, isSolid: false),
+    SoftIconInfo(name: 'essential_oil', category: 'wellness', icon: essentialOil, isSolid: false),
+    SoftIconInfo(name: 'fitness_band', category: 'wellness', icon: fitnessBand, isSolid: false),
+    SoftIconInfo(name: 'hot_air_balloon', category: 'travel', icon: hotAirBalloon, isSolid: false),
+    SoftIconInfo(name: 'plane_takeoff', category: 'travel', icon: planeTakeoff, isSolid: false),
+    SoftIconInfo(name: 'plane_landing', category: 'travel', icon: planeLanding, isSolid: false),
+    SoftIconInfo(name: 'boarding_pass', category: 'travel', icon: boardingPass, isSolid: false),
+    SoftIconInfo(name: 'island', category: 'travel', icon: island, isSolid: false),
+    SoftIconInfo(name: 'cable_car', category: 'travel', icon: cableCar, isSolid: false),
+    SoftIconInfo(name: 'lighthouse', category: 'travel', icon: lighthouse, isSolid: false),
+    SoftIconInfo(name: 'ferris_wheel', category: 'travel', icon: ferrisWheel, isSolid: false),
+    SoftIconInfo(name: 'windmill', category: 'travel', icon: windmill, isSolid: false),
+    SoftIconInfo(name: 'fountain', category: 'travel', icon: fountain, isSolid: false),
+    SoftIconInfo(name: 'campfire', category: 'travel', icon: campfire, isSolid: false),
+    SoftIconInfo(name: 'apartment', category: 'real_estate', icon: apartment, isSolid: false),
+    SoftIconInfo(name: 'house_key', category: 'real_estate', icon: houseKey, isSolid: false),
+    SoftIconInfo(name: 'house_heart', category: 'real_estate', icon: houseHeart, isSolid: false),
+    SoftIconInfo(name: 'house_sale', category: 'real_estate', icon: houseSale, isSolid: false),
+    SoftIconInfo(name: 'floor_plan', category: 'real_estate', icon: floorPlan, isSolid: false),
+    SoftIconInfo(name: 'swimming_pool', category: 'real_estate', icon: swimmingPool, isSolid: false),
+    SoftIconInfo(name: 'stairs', category: 'real_estate', icon: stairs, isSolid: false),
+    SoftIconInfo(name: 'elevator', category: 'real_estate', icon: elevator, isSolid: false),
+    SoftIconInfo(name: 'mailbox', category: 'real_estate', icon: mailbox, isSolid: false),
+    SoftIconInfo(name: 'reels', category: 'creator', icon: reels, isSolid: false),
+    SoftIconInfo(name: 'story', category: 'creator', icon: story, isSolid: false),
+    SoftIconInfo(name: 'verified', category: 'creator', icon: verified, isSolid: false),
+    SoftIconInfo(name: 'gift_card', category: 'creator', icon: giftCard, isSolid: false),
+    SoftIconInfo(name: 'flash_sale', category: 'creator', icon: flashSale, isSolid: false),
+    SoftIconInfo(name: 'coupon', category: 'creator', icon: coupon, isSolid: false),
+    SoftIconInfo(name: 'package_open', category: 'creator', icon: packageOpen, isSolid: false),
+    SoftIconInfo(name: 'package_check', category: 'creator', icon: packageCheck, isSolid: false),
+    SoftIconInfo(name: 'video_call', category: 'creator', icon: videoCall, isSolid: false),
+    SoftIconInfo(name: 'screen_record', category: 'creator', icon: screenRecord, isSolid: false),
+    SoftIconInfo(name: 'ai_voice', category: 'creator', icon: aiVoice, isSolid: false),
+    SoftIconInfo(name: 'ai_write', category: 'creator', icon: aiWrite, isSolid: false),
+    SoftIconInfo(name: 'color_wheel', category: 'creator', icon: colorWheel, isSolid: false),
+    SoftIconInfo(name: 'sticker', category: 'creator', icon: sticker, isSolid: false),
+    SoftIconInfo(name: 'gif', category: 'creator', icon: gif, isSolid: false),
+    SoftIconInfo(name: 'livestream', category: 'creator', icon: livestream, isSolid: false),
   ];
 
   /// Available icon categories.
-  static const List<String> categories = <String>['navigation', 'arrows', 'actions', 'commerce', 'social', 'media', 'location', 'system', 'movie', 'books', 'podcast', 'ai', 'developer', 'devices', 'health', 'food', 'travel', 'weather', 'nature', 'living', 'business', 'education', 'editing', 'security', 'gaming', 'accessibility', 'hands', 'shapes', 'tools', 'science', 'clothing', 'transportation', 'sports', 'charts', 'files', 'kitchen', 'holidays', 'communication', 'energy', 'time', 'arrows_pro', 'player', 'khmer_icons'];
+  static const List<String> categories = <String>['navigation', 'arrows', 'actions', 'commerce', 'social', 'media', 'location', 'system', 'movie', 'books', 'podcast', 'ai', 'developer', 'devices', 'health', 'food', 'travel', 'weather', 'nature', 'living', 'business', 'education', 'editing', 'security', 'gaming', 'accessibility', 'hands', 'shapes', 'tools', 'science', 'clothing', 'transportation', 'sports', 'charts', 'files', 'kitchen', 'holidays', 'communication', 'energy', 'time', 'arrows_pro', 'player', 'khmer_icons', 'animals', 'fruits', 'smart_home', 'finance', 'wellness', 'real_estate', 'creator'];
 
   /// Lookup an icon by its SVG file name.
   static const Map<String, IconData> byName = <String, IconData>{
@@ -7685,5 +8877,154 @@ class SoftIconsBold {
     'oil_lamp': oilLamp,
     'ox_plow': oxPlow,
     'cambodia_map': cambodiaMap,
+    'rabbit': rabbit,
+    'panda': panda,
+    'bear': bear,
+    'fox': fox,
+    'lion': lion,
+    'tiger': tiger,
+    'koala': koala,
+    'pig': pig,
+    'cow': cow,
+    'frog': frog,
+    'owl': owl,
+    'penguin': penguin,
+    'duck': duck,
+    'chick': chick,
+    'parrot': parrot,
+    'turtle': turtle,
+    'whale': whale,
+    'shark': shark,
+    'octopus': octopus,
+    'crab': crab,
+    'jellyfish': jellyfish,
+    'snail': snail,
+    'bee': bee,
+    'ladybug': ladybug,
+    'horse': horse,
+    'sheep': sheep,
+    'deer': deer,
+    'watermelon': watermelon,
+    'strawberry': strawberry,
+    'grapes': grapes,
+    'lemon': lemon,
+    'orange': orange,
+    'pineapple': pineapple,
+    'avocado': avocado,
+    'pear': pear,
+    'peach': peach,
+    'kiwi': kiwi,
+    'carrot': carrot,
+    'corn': corn,
+    'broccoli': broccoli,
+    'tomato': tomato,
+    'chili_pepper': chiliPepper,
+    'eggplant': eggplant,
+    'onion': onion,
+    'sushi': sushi,
+    'sushi_roll': sushiRoll,
+    'taco': taco,
+    'croissant': croissant,
+    'bubble_tea': bubbleTea,
+    'hot_dog': hotDog,
+    'fries': fries,
+    'sandwich': sandwich,
+    'bread': bread,
+    'cheese': cheese,
+    'salad_bowl': saladBowl,
+    'popsicle': popsicle,
+    'lollipop': lollipop,
+    'milk_carton': milkCarton,
+    'honey_jar': honeyJar,
+    'dumpling': dumpling,
+    'cupcake': cupcake,
+    'waffle': waffle,
+    'chocolate_bar': chocolateBar,
+    'smart_home': smartHome,
+    'smart_lock': smartLock,
+    'smart_bulb': smartBulb,
+    'thermostat': thermostat,
+    'robot_vacuum': robotVacuum,
+    'video_doorbell': videoDoorbell,
+    'smart_plug': smartPlug,
+    'smart_speaker': smartSpeaker,
+    'curtains': curtains,
+    'garage': garage,
+    'ceiling_lamp': ceilingLamp,
+    'humidifier': humidifier,
+    'vr_headset': vrHeadset,
+    'drone': drone,
+    'earbuds': earbuds,
+    'power_bank': powerBank,
+    'action_camera': actionCamera,
+    'e_reader': eReader,
+    'handheld_console': handheldConsole,
+    'smart_ring': smartRing,
+    'ring_light': ringLight,
+    'tripod': tripod,
+    'bitcoin': bitcoin,
+    'receipt': receipt,
+    'atm': atm,
+    'candlestick_chart': candlestickChart,
+    'money_bag': moneyBag,
+    'contactless_pay': contactlessPay,
+    'refund': refund,
+    'currency_exchange': currencyExchange,
+    'money_transfer': moneyTransfer,
+    'gold_bars': goldBars,
+    'savings_jar': savingsJar,
+    'hand_coin': handCoin,
+    'tax': tax,
+    'investment': investment,
+    'donation': donation,
+    'coin_stack': coinStack,
+    'meditation': meditation,
+    'sleep': sleep,
+    'blood_drop': bloodDrop,
+    'lungs': lungs,
+    'virus': virus,
+    'hospital_bed': hospitalBed,
+    'spa_stones': spaStones,
+    'vitamins': vitamins,
+    'kettlebell': kettlebell,
+    'water_glass': waterGlass,
+    'essential_oil': essentialOil,
+    'fitness_band': fitnessBand,
+    'hot_air_balloon': hotAirBalloon,
+    'plane_takeoff': planeTakeoff,
+    'plane_landing': planeLanding,
+    'boarding_pass': boardingPass,
+    'island': island,
+    'cable_car': cableCar,
+    'lighthouse': lighthouse,
+    'ferris_wheel': ferrisWheel,
+    'windmill': windmill,
+    'fountain': fountain,
+    'campfire': campfire,
+    'apartment': apartment,
+    'house_key': houseKey,
+    'house_heart': houseHeart,
+    'house_sale': houseSale,
+    'floor_plan': floorPlan,
+    'swimming_pool': swimmingPool,
+    'stairs': stairs,
+    'elevator': elevator,
+    'mailbox': mailbox,
+    'reels': reels,
+    'story': story,
+    'verified': verified,
+    'gift_card': giftCard,
+    'flash_sale': flashSale,
+    'coupon': coupon,
+    'package_open': packageOpen,
+    'package_check': packageCheck,
+    'video_call': videoCall,
+    'screen_record': screenRecord,
+    'ai_voice': aiVoice,
+    'ai_write': aiWrite,
+    'color_wheel': colorWheel,
+    'sticker': sticker,
+    'gif': gif,
+    'livestream': livestream,
   };
 }

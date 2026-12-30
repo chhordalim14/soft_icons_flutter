@@ -5123,6 +5123,900 @@ class SoftIconsDuotone {
     secondary: IconData(0xecf6, fontFamily: fontFamily, fontPackage: fontPackage),
   );
 
+  /// `rabbit` icon (animals, U+ECF7).
+  static const SoftDuotoneIconData rabbit = SoftDuotoneIconData(
+    primary: IconData(0xecf7, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xecf7, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `panda` icon (animals, U+ECF8).
+  static const SoftDuotoneIconData panda = SoftDuotoneIconData(
+    primary: IconData(0xecf8, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xecf8, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `bear` icon (animals, U+ECF9).
+  static const SoftDuotoneIconData bear = SoftDuotoneIconData(
+    primary: IconData(0xecf9, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xecf9, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `fox` icon (animals, U+ECFA).
+  static const SoftDuotoneIconData fox = SoftDuotoneIconData(
+    primary: IconData(0xecfa, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xecfa, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `lion` icon (animals, U+ECFB).
+  static const SoftDuotoneIconData lion = SoftDuotoneIconData(
+    primary: IconData(0xecfb, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xecfb, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `tiger` icon (animals, U+ECFC).
+  static const SoftDuotoneIconData tiger = SoftDuotoneIconData(
+    primary: IconData(0xecfc, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xecfc, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `koala` icon (animals, U+ECFD).
+  static const SoftDuotoneIconData koala = SoftDuotoneIconData(
+    primary: IconData(0xecfd, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xecfd, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `pig` icon (animals, U+ECFE).
+  static const SoftDuotoneIconData pig = SoftDuotoneIconData(
+    primary: IconData(0xecfe, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xecfe, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `cow` icon (animals, U+ECFF).
+  static const SoftDuotoneIconData cow = SoftDuotoneIconData(
+    primary: IconData(0xecff, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xecff, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `frog` icon (animals, U+ED00).
+  static const SoftDuotoneIconData frog = SoftDuotoneIconData(
+    primary: IconData(0xed00, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed00, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `owl` icon (animals, U+ED01).
+  static const SoftDuotoneIconData owl = SoftDuotoneIconData(
+    primary: IconData(0xed01, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed01, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `penguin` icon (animals, U+ED02).
+  static const SoftDuotoneIconData penguin = SoftDuotoneIconData(
+    primary: IconData(0xed02, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed02, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `duck` icon (animals, U+ED03).
+  static const SoftDuotoneIconData duck = SoftDuotoneIconData(
+    primary: IconData(0xed03, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed03, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `chick` icon (animals, U+ED04).
+  static const SoftDuotoneIconData chick = SoftDuotoneIconData(
+    primary: IconData(0xed04, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed04, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `parrot` icon (animals, U+ED05).
+  static const SoftDuotoneIconData parrot = SoftDuotoneIconData(
+    primary: IconData(0xed05, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed05, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `turtle` icon (animals, U+ED06).
+  static const SoftDuotoneIconData turtle = SoftDuotoneIconData(
+    primary: IconData(0xed06, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed06, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `whale` icon (animals, U+ED07).
+  static const SoftDuotoneIconData whale = SoftDuotoneIconData(
+    primary: IconData(0xed07, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed07, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `shark` icon (animals, U+ED08).
+  static const SoftDuotoneIconData shark = SoftDuotoneIconData(
+    primary: IconData(0xed08, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed08, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `octopus` icon (animals, U+ED09).
+  static const SoftDuotoneIconData octopus = SoftDuotoneIconData(
+    primary: IconData(0xed09, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed09, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `crab` icon (animals, U+ED0A).
+  static const SoftDuotoneIconData crab = SoftDuotoneIconData(
+    primary: IconData(0xed0a, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed0a, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `jellyfish` icon (animals, U+ED0B).
+  static const SoftDuotoneIconData jellyfish = SoftDuotoneIconData(
+    primary: IconData(0xed0b, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed0b, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `snail` icon (animals, U+ED0C).
+  static const SoftDuotoneIconData snail = SoftDuotoneIconData(
+    primary: IconData(0xed0c, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed0c, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `bee` icon (animals, U+ED0D).
+  static const SoftDuotoneIconData bee = SoftDuotoneIconData(
+    primary: IconData(0xed0d, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed0d, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `ladybug` icon (animals, U+ED0E).
+  static const SoftDuotoneIconData ladybug = SoftDuotoneIconData(
+    primary: IconData(0xed0e, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed0e, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `horse` icon (animals, U+ED0F).
+  static const SoftDuotoneIconData horse = SoftDuotoneIconData(
+    primary: IconData(0xed0f, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed0f, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `sheep` icon (animals, U+ED10).
+  static const SoftDuotoneIconData sheep = SoftDuotoneIconData(
+    primary: IconData(0xed10, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed10, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `deer` icon (animals, U+ED11).
+  static const SoftDuotoneIconData deer = SoftDuotoneIconData(
+    primary: IconData(0xed11, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed11, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `watermelon` icon (fruits, U+ED12).
+  static const SoftDuotoneIconData watermelon = SoftDuotoneIconData(
+    primary: IconData(0xed12, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed12, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `strawberry` icon (fruits, U+ED13).
+  static const SoftDuotoneIconData strawberry = SoftDuotoneIconData(
+    primary: IconData(0xed13, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed13, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `grapes` icon (fruits, U+ED14).
+  static const SoftDuotoneIconData grapes = SoftDuotoneIconData(
+    primary: IconData(0xed14, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed14, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `lemon` icon (fruits, U+ED15).
+  static const SoftDuotoneIconData lemon = SoftDuotoneIconData(
+    primary: IconData(0xed15, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed15, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `orange` icon (fruits, U+ED16).
+  static const SoftDuotoneIconData orange = SoftDuotoneIconData(
+    primary: IconData(0xed16, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed16, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `pineapple` icon (fruits, U+ED17).
+  static const SoftDuotoneIconData pineapple = SoftDuotoneIconData(
+    primary: IconData(0xed17, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed17, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `avocado` icon (fruits, U+ED18).
+  static const SoftDuotoneIconData avocado = SoftDuotoneIconData(
+    primary: IconData(0xed18, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed18, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `pear` icon (fruits, U+ED19).
+  static const SoftDuotoneIconData pear = SoftDuotoneIconData(
+    primary: IconData(0xed19, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed19, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `peach` icon (fruits, U+ED1A).
+  static const SoftDuotoneIconData peach = SoftDuotoneIconData(
+    primary: IconData(0xed1a, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed1a, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `kiwi` icon (fruits, U+ED1B).
+  static const SoftDuotoneIconData kiwi = SoftDuotoneIconData(
+    primary: IconData(0xed1b, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed1b, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `carrot` icon (fruits, U+ED1C).
+  static const SoftDuotoneIconData carrot = SoftDuotoneIconData(
+    primary: IconData(0xed1c, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed1c, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `corn` icon (fruits, U+ED1D).
+  static const SoftDuotoneIconData corn = SoftDuotoneIconData(
+    primary: IconData(0xed1d, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed1d, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `broccoli` icon (fruits, U+ED1E).
+  static const SoftDuotoneIconData broccoli = SoftDuotoneIconData(
+    primary: IconData(0xed1e, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed1e, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `tomato` icon (fruits, U+ED1F).
+  static const SoftDuotoneIconData tomato = SoftDuotoneIconData(
+    primary: IconData(0xed1f, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed1f, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `chili_pepper` icon (fruits, U+ED20).
+  static const SoftDuotoneIconData chiliPepper = SoftDuotoneIconData(
+    primary: IconData(0xed20, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed20, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `eggplant` icon (fruits, U+ED21).
+  static const SoftDuotoneIconData eggplant = SoftDuotoneIconData(
+    primary: IconData(0xed21, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed21, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `onion` icon (fruits, U+ED22).
+  static const SoftDuotoneIconData onion = SoftDuotoneIconData(
+    primary: IconData(0xed22, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed22, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `sushi` icon (food, U+ED23).
+  static const SoftDuotoneIconData sushi = SoftDuotoneIconData(
+    primary: IconData(0xed23, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed23, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `sushi_roll` icon (food, U+ED24).
+  static const SoftDuotoneIconData sushiRoll = SoftDuotoneIconData(
+    primary: IconData(0xed24, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed24, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `taco` icon (food, U+ED25).
+  static const SoftDuotoneIconData taco = SoftDuotoneIconData(
+    primary: IconData(0xed25, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed25, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `croissant` icon (food, U+ED26).
+  static const SoftDuotoneIconData croissant = SoftDuotoneIconData(
+    primary: IconData(0xed26, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed26, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `bubble_tea` icon (food, U+ED27).
+  static const SoftDuotoneIconData bubbleTea = SoftDuotoneIconData(
+    primary: IconData(0xed27, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed27, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `hot_dog` icon (food, U+ED28).
+  static const SoftDuotoneIconData hotDog = SoftDuotoneIconData(
+    primary: IconData(0xed28, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed28, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `fries` icon (food, U+ED29).
+  static const SoftDuotoneIconData fries = SoftDuotoneIconData(
+    primary: IconData(0xed29, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed29, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `sandwich` icon (food, U+ED2A).
+  static const SoftDuotoneIconData sandwich = SoftDuotoneIconData(
+    primary: IconData(0xed2a, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed2a, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `bread` icon (food, U+ED2B).
+  static const SoftDuotoneIconData bread = SoftDuotoneIconData(
+    primary: IconData(0xed2b, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed2b, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `cheese` icon (food, U+ED2C).
+  static const SoftDuotoneIconData cheese = SoftDuotoneIconData(
+    primary: IconData(0xed2c, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed2c, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `salad_bowl` icon (food, U+ED2D).
+  static const SoftDuotoneIconData saladBowl = SoftDuotoneIconData(
+    primary: IconData(0xed2d, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed2d, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `popsicle` icon (food, U+ED2E).
+  static const SoftDuotoneIconData popsicle = SoftDuotoneIconData(
+    primary: IconData(0xed2e, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed2e, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `lollipop` icon (food, U+ED2F).
+  static const SoftDuotoneIconData lollipop = SoftDuotoneIconData(
+    primary: IconData(0xed2f, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed2f, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `milk_carton` icon (food, U+ED30).
+  static const SoftDuotoneIconData milkCarton = SoftDuotoneIconData(
+    primary: IconData(0xed30, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed30, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `honey_jar` icon (food, U+ED31).
+  static const SoftDuotoneIconData honeyJar = SoftDuotoneIconData(
+    primary: IconData(0xed31, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed31, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `dumpling` icon (food, U+ED32).
+  static const SoftDuotoneIconData dumpling = SoftDuotoneIconData(
+    primary: IconData(0xed32, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed32, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `cupcake` icon (food, U+ED33).
+  static const SoftDuotoneIconData cupcake = SoftDuotoneIconData(
+    primary: IconData(0xed33, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed33, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `waffle` icon (food, U+ED34).
+  static const SoftDuotoneIconData waffle = SoftDuotoneIconData(
+    primary: IconData(0xed34, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed34, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `chocolate_bar` icon (food, U+ED35).
+  static const SoftDuotoneIconData chocolateBar = SoftDuotoneIconData(
+    primary: IconData(0xed35, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed35, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `smart_home` icon (smart_home, U+ED36).
+  static const SoftDuotoneIconData smartHome = SoftDuotoneIconData(
+    primary: IconData(0xed36, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed36, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `smart_lock` icon (smart_home, U+ED37).
+  static const SoftDuotoneIconData smartLock = SoftDuotoneIconData(
+    primary: IconData(0xed37, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed37, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `smart_bulb` icon (smart_home, U+ED38).
+  static const SoftDuotoneIconData smartBulb = SoftDuotoneIconData(
+    primary: IconData(0xed38, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed38, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `thermostat` icon (smart_home, U+ED39).
+  static const SoftDuotoneIconData thermostat = SoftDuotoneIconData(
+    primary: IconData(0xed39, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed39, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `robot_vacuum` icon (smart_home, U+ED3A).
+  static const SoftDuotoneIconData robotVacuum = SoftDuotoneIconData(
+    primary: IconData(0xed3a, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed3a, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `video_doorbell` icon (smart_home, U+ED3B).
+  static const SoftDuotoneIconData videoDoorbell = SoftDuotoneIconData(
+    primary: IconData(0xed3b, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed3b, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `smart_plug` icon (smart_home, U+ED3C).
+  static const SoftDuotoneIconData smartPlug = SoftDuotoneIconData(
+    primary: IconData(0xed3c, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed3c, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `smart_speaker` icon (smart_home, U+ED3D).
+  static const SoftDuotoneIconData smartSpeaker = SoftDuotoneIconData(
+    primary: IconData(0xed3d, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed3d, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `curtains` icon (smart_home, U+ED3E).
+  static const SoftDuotoneIconData curtains = SoftDuotoneIconData(
+    primary: IconData(0xed3e, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed3e, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `garage` icon (smart_home, U+ED3F).
+  static const SoftDuotoneIconData garage = SoftDuotoneIconData(
+    primary: IconData(0xed3f, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed3f, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `ceiling_lamp` icon (smart_home, U+ED40).
+  static const SoftDuotoneIconData ceilingLamp = SoftDuotoneIconData(
+    primary: IconData(0xed40, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed40, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `humidifier` icon (smart_home, U+ED41).
+  static const SoftDuotoneIconData humidifier = SoftDuotoneIconData(
+    primary: IconData(0xed41, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed41, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `vr_headset` icon (devices, U+ED42).
+  static const SoftDuotoneIconData vrHeadset = SoftDuotoneIconData(
+    primary: IconData(0xed42, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed42, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `drone` icon (devices, U+ED43).
+  static const SoftDuotoneIconData drone = SoftDuotoneIconData(
+    primary: IconData(0xed43, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed43, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `earbuds` icon (devices, U+ED44).
+  static const SoftDuotoneIconData earbuds = SoftDuotoneIconData(
+    primary: IconData(0xed44, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed44, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `power_bank` icon (devices, U+ED45).
+  static const SoftDuotoneIconData powerBank = SoftDuotoneIconData(
+    primary: IconData(0xed45, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed45, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `action_camera` icon (devices, U+ED46).
+  static const SoftDuotoneIconData actionCamera = SoftDuotoneIconData(
+    primary: IconData(0xed46, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed46, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `e_reader` icon (devices, U+ED47).
+  static const SoftDuotoneIconData eReader = SoftDuotoneIconData(
+    primary: IconData(0xed47, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed47, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `handheld_console` icon (devices, U+ED48).
+  static const SoftDuotoneIconData handheldConsole = SoftDuotoneIconData(
+    primary: IconData(0xed48, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed48, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `smart_ring` icon (devices, U+ED49).
+  static const SoftDuotoneIconData smartRing = SoftDuotoneIconData(
+    primary: IconData(0xed49, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed49, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `ring_light` icon (devices, U+ED4A).
+  static const SoftDuotoneIconData ringLight = SoftDuotoneIconData(
+    primary: IconData(0xed4a, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed4a, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `tripod` icon (devices, U+ED4B).
+  static const SoftDuotoneIconData tripod = SoftDuotoneIconData(
+    primary: IconData(0xed4b, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed4b, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `bitcoin` icon (finance, U+ED4C).
+  static const SoftDuotoneIconData bitcoin = SoftDuotoneIconData(
+    primary: IconData(0xed4c, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed4c, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `receipt` icon (finance, U+ED4D).
+  static const SoftDuotoneIconData receipt = SoftDuotoneIconData(
+    primary: IconData(0xed4d, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed4d, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `atm` icon (finance, U+ED4E).
+  static const SoftDuotoneIconData atm = SoftDuotoneIconData(
+    primary: IconData(0xed4e, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed4e, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `candlestick_chart` icon (finance, U+ED4F).
+  static const SoftDuotoneIconData candlestickChart = SoftDuotoneIconData(
+    primary: IconData(0xed4f, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed4f, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `money_bag` icon (finance, U+ED50).
+  static const SoftDuotoneIconData moneyBag = SoftDuotoneIconData(
+    primary: IconData(0xed50, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed50, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `contactless_pay` icon (finance, U+ED51).
+  static const SoftDuotoneIconData contactlessPay = SoftDuotoneIconData(
+    primary: IconData(0xed51, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed51, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `refund` icon (finance, U+ED52).
+  static const SoftDuotoneIconData refund = SoftDuotoneIconData(
+    primary: IconData(0xed52, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed52, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `currency_exchange` icon (finance, U+ED53).
+  static const SoftDuotoneIconData currencyExchange = SoftDuotoneIconData(
+    primary: IconData(0xed53, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed53, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `money_transfer` icon (finance, U+ED54).
+  static const SoftDuotoneIconData moneyTransfer = SoftDuotoneIconData(
+    primary: IconData(0xed54, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed54, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `gold_bars` icon (finance, U+ED55).
+  static const SoftDuotoneIconData goldBars = SoftDuotoneIconData(
+    primary: IconData(0xed55, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed55, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `savings_jar` icon (finance, U+ED56).
+  static const SoftDuotoneIconData savingsJar = SoftDuotoneIconData(
+    primary: IconData(0xed56, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed56, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `hand_coin` icon (finance, U+ED57).
+  static const SoftDuotoneIconData handCoin = SoftDuotoneIconData(
+    primary: IconData(0xed57, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed57, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `tax` icon (finance, U+ED58).
+  static const SoftDuotoneIconData tax = SoftDuotoneIconData(
+    primary: IconData(0xed58, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed58, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `investment` icon (finance, U+ED59).
+  static const SoftDuotoneIconData investment = SoftDuotoneIconData(
+    primary: IconData(0xed59, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed59, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `donation` icon (finance, U+ED5A).
+  static const SoftDuotoneIconData donation = SoftDuotoneIconData(
+    primary: IconData(0xed5a, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed5a, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `coin_stack` icon (finance, U+ED5B).
+  static const SoftDuotoneIconData coinStack = SoftDuotoneIconData(
+    primary: IconData(0xed5b, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed5b, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `meditation` icon (wellness, U+ED5C).
+  static const SoftDuotoneIconData meditation = SoftDuotoneIconData(
+    primary: IconData(0xed5c, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed5c, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `sleep` icon (wellness, U+ED5D).
+  static const SoftDuotoneIconData sleep = SoftDuotoneIconData(
+    primary: IconData(0xed5d, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed5d, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `blood_drop` icon (wellness, U+ED5E).
+  static const SoftDuotoneIconData bloodDrop = SoftDuotoneIconData(
+    primary: IconData(0xed5e, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed5e, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `lungs` icon (wellness, U+ED5F).
+  static const SoftDuotoneIconData lungs = SoftDuotoneIconData(
+    primary: IconData(0xed5f, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed5f, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `virus` icon (wellness, U+ED60).
+  static const SoftDuotoneIconData virus = SoftDuotoneIconData(
+    primary: IconData(0xed60, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed60, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `hospital_bed` icon (wellness, U+ED61).
+  static const SoftDuotoneIconData hospitalBed = SoftDuotoneIconData(
+    primary: IconData(0xed61, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed61, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `spa_stones` icon (wellness, U+ED62).
+  static const SoftDuotoneIconData spaStones = SoftDuotoneIconData(
+    primary: IconData(0xed62, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed62, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `vitamins` icon (wellness, U+ED63).
+  static const SoftDuotoneIconData vitamins = SoftDuotoneIconData(
+    primary: IconData(0xed63, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed63, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `kettlebell` icon (wellness, U+ED64).
+  static const SoftDuotoneIconData kettlebell = SoftDuotoneIconData(
+    primary: IconData(0xed64, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed64, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `water_glass` icon (wellness, U+ED65).
+  static const SoftDuotoneIconData waterGlass = SoftDuotoneIconData(
+    primary: IconData(0xed65, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed65, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `essential_oil` icon (wellness, U+ED66).
+  static const SoftDuotoneIconData essentialOil = SoftDuotoneIconData(
+    primary: IconData(0xed66, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed66, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `fitness_band` icon (wellness, U+ED67).
+  static const SoftDuotoneIconData fitnessBand = SoftDuotoneIconData(
+    primary: IconData(0xed67, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed67, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `hot_air_balloon` icon (travel, U+ED68).
+  static const SoftDuotoneIconData hotAirBalloon = SoftDuotoneIconData(
+    primary: IconData(0xed68, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed68, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `plane_takeoff` icon (travel, U+ED69).
+  static const SoftDuotoneIconData planeTakeoff = SoftDuotoneIconData(
+    primary: IconData(0xed69, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed69, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `plane_landing` icon (travel, U+ED6A).
+  static const SoftDuotoneIconData planeLanding = SoftDuotoneIconData(
+    primary: IconData(0xed6a, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed6a, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `boarding_pass` icon (travel, U+ED6B).
+  static const SoftDuotoneIconData boardingPass = SoftDuotoneIconData(
+    primary: IconData(0xed6b, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed6b, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `island` icon (travel, U+ED6C).
+  static const SoftDuotoneIconData island = SoftDuotoneIconData(
+    primary: IconData(0xed6c, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed6c, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `cable_car` icon (travel, U+ED6D).
+  static const SoftDuotoneIconData cableCar = SoftDuotoneIconData(
+    primary: IconData(0xed6d, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed6d, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `lighthouse` icon (travel, U+ED6E).
+  static const SoftDuotoneIconData lighthouse = SoftDuotoneIconData(
+    primary: IconData(0xed6e, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed6e, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `ferris_wheel` icon (travel, U+ED6F).
+  static const SoftDuotoneIconData ferrisWheel = SoftDuotoneIconData(
+    primary: IconData(0xed6f, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed6f, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `windmill` icon (travel, U+ED70).
+  static const SoftDuotoneIconData windmill = SoftDuotoneIconData(
+    primary: IconData(0xed70, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed70, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `fountain` icon (travel, U+ED71).
+  static const SoftDuotoneIconData fountain = SoftDuotoneIconData(
+    primary: IconData(0xed71, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed71, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `campfire` icon (travel, U+ED72).
+  static const SoftDuotoneIconData campfire = SoftDuotoneIconData(
+    primary: IconData(0xed72, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed72, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `apartment` icon (real_estate, U+ED73).
+  static const SoftDuotoneIconData apartment = SoftDuotoneIconData(
+    primary: IconData(0xed73, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed73, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `house_key` icon (real_estate, U+ED74).
+  static const SoftDuotoneIconData houseKey = SoftDuotoneIconData(
+    primary: IconData(0xed74, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed74, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `house_heart` icon (real_estate, U+ED75).
+  static const SoftDuotoneIconData houseHeart = SoftDuotoneIconData(
+    primary: IconData(0xed75, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed75, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `house_sale` icon (real_estate, U+ED76).
+  static const SoftDuotoneIconData houseSale = SoftDuotoneIconData(
+    primary: IconData(0xed76, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed76, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `floor_plan` icon (real_estate, U+ED77).
+  static const SoftDuotoneIconData floorPlan = SoftDuotoneIconData(
+    primary: IconData(0xed77, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed77, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `swimming_pool` icon (real_estate, U+ED78).
+  static const SoftDuotoneIconData swimmingPool = SoftDuotoneIconData(
+    primary: IconData(0xed78, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed78, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `stairs` icon (real_estate, U+ED79).
+  static const SoftDuotoneIconData stairs = SoftDuotoneIconData(
+    primary: IconData(0xed79, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed79, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `elevator` icon (real_estate, U+ED7A).
+  static const SoftDuotoneIconData elevator = SoftDuotoneIconData(
+    primary: IconData(0xed7a, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed7a, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `mailbox` icon (real_estate, U+ED7B).
+  static const SoftDuotoneIconData mailbox = SoftDuotoneIconData(
+    primary: IconData(0xed7b, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed7b, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `reels` icon (creator, U+ED7C).
+  static const SoftDuotoneIconData reels = SoftDuotoneIconData(
+    primary: IconData(0xed7c, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed7c, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `story` icon (creator, U+ED7D).
+  static const SoftDuotoneIconData story = SoftDuotoneIconData(
+    primary: IconData(0xed7d, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed7d, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `verified` icon (creator, U+ED7E).
+  static const SoftDuotoneIconData verified = SoftDuotoneIconData(
+    primary: IconData(0xed7e, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed7e, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `gift_card` icon (creator, U+ED7F).
+  static const SoftDuotoneIconData giftCard = SoftDuotoneIconData(
+    primary: IconData(0xed7f, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed7f, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `flash_sale` icon (creator, U+ED80).
+  static const SoftDuotoneIconData flashSale = SoftDuotoneIconData(
+    primary: IconData(0xed80, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed80, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `coupon` icon (creator, U+ED81).
+  static const SoftDuotoneIconData coupon = SoftDuotoneIconData(
+    primary: IconData(0xed81, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed81, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `package_open` icon (creator, U+ED82).
+  static const SoftDuotoneIconData packageOpen = SoftDuotoneIconData(
+    primary: IconData(0xed82, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed82, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `package_check` icon (creator, U+ED83).
+  static const SoftDuotoneIconData packageCheck = SoftDuotoneIconData(
+    primary: IconData(0xed83, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed83, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `video_call` icon (creator, U+ED84).
+  static const SoftDuotoneIconData videoCall = SoftDuotoneIconData(
+    primary: IconData(0xed84, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed84, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `screen_record` icon (creator, U+ED85).
+  static const SoftDuotoneIconData screenRecord = SoftDuotoneIconData(
+    primary: IconData(0xed85, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed85, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `ai_voice` icon (creator, U+ED86).
+  static const SoftDuotoneIconData aiVoice = SoftDuotoneIconData(
+    primary: IconData(0xed86, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed86, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `ai_write` icon (creator, U+ED87).
+  static const SoftDuotoneIconData aiWrite = SoftDuotoneIconData(
+    primary: IconData(0xed87, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed87, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `color_wheel` icon (creator, U+ED88).
+  static const SoftDuotoneIconData colorWheel = SoftDuotoneIconData(
+    primary: IconData(0xed88, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed88, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `sticker` icon (creator, U+ED89).
+  static const SoftDuotoneIconData sticker = SoftDuotoneIconData(
+    primary: IconData(0xed89, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed89, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `gif` icon (creator, U+ED8A).
+  static const SoftDuotoneIconData gif = SoftDuotoneIconData(
+    primary: IconData(0xed8a, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed8a, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
+  /// `livestream` icon (creator, U+ED8B).
+  static const SoftDuotoneIconData livestream = SoftDuotoneIconData(
+    primary: IconData(0xed8b, fontFamily: primaryFontFamily, fontPackage: fontPackage),
+    secondary: IconData(0xed8b, fontFamily: fontFamily, fontPackage: fontPackage),
+  );
+
   /// All available icons in display order.
   static const List<SoftDuotoneIconInfo> all = <SoftDuotoneIconInfo>[
     SoftDuotoneIconInfo(name: 'home', category: 'navigation', icon: home),
@@ -5976,10 +6870,159 @@ class SoftIconsDuotone {
     SoftDuotoneIconInfo(name: 'oil_lamp', category: 'khmer_icons', icon: oilLamp),
     SoftDuotoneIconInfo(name: 'ox_plow', category: 'khmer_icons', icon: oxPlow),
     SoftDuotoneIconInfo(name: 'cambodia_map', category: 'khmer_icons', icon: cambodiaMap),
+    SoftDuotoneIconInfo(name: 'rabbit', category: 'animals', icon: rabbit),
+    SoftDuotoneIconInfo(name: 'panda', category: 'animals', icon: panda),
+    SoftDuotoneIconInfo(name: 'bear', category: 'animals', icon: bear),
+    SoftDuotoneIconInfo(name: 'fox', category: 'animals', icon: fox),
+    SoftDuotoneIconInfo(name: 'lion', category: 'animals', icon: lion),
+    SoftDuotoneIconInfo(name: 'tiger', category: 'animals', icon: tiger),
+    SoftDuotoneIconInfo(name: 'koala', category: 'animals', icon: koala),
+    SoftDuotoneIconInfo(name: 'pig', category: 'animals', icon: pig),
+    SoftDuotoneIconInfo(name: 'cow', category: 'animals', icon: cow),
+    SoftDuotoneIconInfo(name: 'frog', category: 'animals', icon: frog),
+    SoftDuotoneIconInfo(name: 'owl', category: 'animals', icon: owl),
+    SoftDuotoneIconInfo(name: 'penguin', category: 'animals', icon: penguin),
+    SoftDuotoneIconInfo(name: 'duck', category: 'animals', icon: duck),
+    SoftDuotoneIconInfo(name: 'chick', category: 'animals', icon: chick),
+    SoftDuotoneIconInfo(name: 'parrot', category: 'animals', icon: parrot),
+    SoftDuotoneIconInfo(name: 'turtle', category: 'animals', icon: turtle),
+    SoftDuotoneIconInfo(name: 'whale', category: 'animals', icon: whale),
+    SoftDuotoneIconInfo(name: 'shark', category: 'animals', icon: shark),
+    SoftDuotoneIconInfo(name: 'octopus', category: 'animals', icon: octopus),
+    SoftDuotoneIconInfo(name: 'crab', category: 'animals', icon: crab),
+    SoftDuotoneIconInfo(name: 'jellyfish', category: 'animals', icon: jellyfish),
+    SoftDuotoneIconInfo(name: 'snail', category: 'animals', icon: snail),
+    SoftDuotoneIconInfo(name: 'bee', category: 'animals', icon: bee),
+    SoftDuotoneIconInfo(name: 'ladybug', category: 'animals', icon: ladybug),
+    SoftDuotoneIconInfo(name: 'horse', category: 'animals', icon: horse),
+    SoftDuotoneIconInfo(name: 'sheep', category: 'animals', icon: sheep),
+    SoftDuotoneIconInfo(name: 'deer', category: 'animals', icon: deer),
+    SoftDuotoneIconInfo(name: 'watermelon', category: 'fruits', icon: watermelon),
+    SoftDuotoneIconInfo(name: 'strawberry', category: 'fruits', icon: strawberry),
+    SoftDuotoneIconInfo(name: 'grapes', category: 'fruits', icon: grapes),
+    SoftDuotoneIconInfo(name: 'lemon', category: 'fruits', icon: lemon),
+    SoftDuotoneIconInfo(name: 'orange', category: 'fruits', icon: orange),
+    SoftDuotoneIconInfo(name: 'pineapple', category: 'fruits', icon: pineapple),
+    SoftDuotoneIconInfo(name: 'avocado', category: 'fruits', icon: avocado),
+    SoftDuotoneIconInfo(name: 'pear', category: 'fruits', icon: pear),
+    SoftDuotoneIconInfo(name: 'peach', category: 'fruits', icon: peach),
+    SoftDuotoneIconInfo(name: 'kiwi', category: 'fruits', icon: kiwi),
+    SoftDuotoneIconInfo(name: 'carrot', category: 'fruits', icon: carrot),
+    SoftDuotoneIconInfo(name: 'corn', category: 'fruits', icon: corn),
+    SoftDuotoneIconInfo(name: 'broccoli', category: 'fruits', icon: broccoli),
+    SoftDuotoneIconInfo(name: 'tomato', category: 'fruits', icon: tomato),
+    SoftDuotoneIconInfo(name: 'chili_pepper', category: 'fruits', icon: chiliPepper),
+    SoftDuotoneIconInfo(name: 'eggplant', category: 'fruits', icon: eggplant),
+    SoftDuotoneIconInfo(name: 'onion', category: 'fruits', icon: onion),
+    SoftDuotoneIconInfo(name: 'sushi', category: 'food', icon: sushi),
+    SoftDuotoneIconInfo(name: 'sushi_roll', category: 'food', icon: sushiRoll),
+    SoftDuotoneIconInfo(name: 'taco', category: 'food', icon: taco),
+    SoftDuotoneIconInfo(name: 'croissant', category: 'food', icon: croissant),
+    SoftDuotoneIconInfo(name: 'bubble_tea', category: 'food', icon: bubbleTea),
+    SoftDuotoneIconInfo(name: 'hot_dog', category: 'food', icon: hotDog),
+    SoftDuotoneIconInfo(name: 'fries', category: 'food', icon: fries),
+    SoftDuotoneIconInfo(name: 'sandwich', category: 'food', icon: sandwich),
+    SoftDuotoneIconInfo(name: 'bread', category: 'food', icon: bread),
+    SoftDuotoneIconInfo(name: 'cheese', category: 'food', icon: cheese),
+    SoftDuotoneIconInfo(name: 'salad_bowl', category: 'food', icon: saladBowl),
+    SoftDuotoneIconInfo(name: 'popsicle', category: 'food', icon: popsicle),
+    SoftDuotoneIconInfo(name: 'lollipop', category: 'food', icon: lollipop),
+    SoftDuotoneIconInfo(name: 'milk_carton', category: 'food', icon: milkCarton),
+    SoftDuotoneIconInfo(name: 'honey_jar', category: 'food', icon: honeyJar),
+    SoftDuotoneIconInfo(name: 'dumpling', category: 'food', icon: dumpling),
+    SoftDuotoneIconInfo(name: 'cupcake', category: 'food', icon: cupcake),
+    SoftDuotoneIconInfo(name: 'waffle', category: 'food', icon: waffle),
+    SoftDuotoneIconInfo(name: 'chocolate_bar', category: 'food', icon: chocolateBar),
+    SoftDuotoneIconInfo(name: 'smart_home', category: 'smart_home', icon: smartHome),
+    SoftDuotoneIconInfo(name: 'smart_lock', category: 'smart_home', icon: smartLock),
+    SoftDuotoneIconInfo(name: 'smart_bulb', category: 'smart_home', icon: smartBulb),
+    SoftDuotoneIconInfo(name: 'thermostat', category: 'smart_home', icon: thermostat),
+    SoftDuotoneIconInfo(name: 'robot_vacuum', category: 'smart_home', icon: robotVacuum),
+    SoftDuotoneIconInfo(name: 'video_doorbell', category: 'smart_home', icon: videoDoorbell),
+    SoftDuotoneIconInfo(name: 'smart_plug', category: 'smart_home', icon: smartPlug),
+    SoftDuotoneIconInfo(name: 'smart_speaker', category: 'smart_home', icon: smartSpeaker),
+    SoftDuotoneIconInfo(name: 'curtains', category: 'smart_home', icon: curtains),
+    SoftDuotoneIconInfo(name: 'garage', category: 'smart_home', icon: garage),
+    SoftDuotoneIconInfo(name: 'ceiling_lamp', category: 'smart_home', icon: ceilingLamp),
+    SoftDuotoneIconInfo(name: 'humidifier', category: 'smart_home', icon: humidifier),
+    SoftDuotoneIconInfo(name: 'vr_headset', category: 'devices', icon: vrHeadset),
+    SoftDuotoneIconInfo(name: 'drone', category: 'devices', icon: drone),
+    SoftDuotoneIconInfo(name: 'earbuds', category: 'devices', icon: earbuds),
+    SoftDuotoneIconInfo(name: 'power_bank', category: 'devices', icon: powerBank),
+    SoftDuotoneIconInfo(name: 'action_camera', category: 'devices', icon: actionCamera),
+    SoftDuotoneIconInfo(name: 'e_reader', category: 'devices', icon: eReader),
+    SoftDuotoneIconInfo(name: 'handheld_console', category: 'devices', icon: handheldConsole),
+    SoftDuotoneIconInfo(name: 'smart_ring', category: 'devices', icon: smartRing),
+    SoftDuotoneIconInfo(name: 'ring_light', category: 'devices', icon: ringLight),
+    SoftDuotoneIconInfo(name: 'tripod', category: 'devices', icon: tripod),
+    SoftDuotoneIconInfo(name: 'bitcoin', category: 'finance', icon: bitcoin),
+    SoftDuotoneIconInfo(name: 'receipt', category: 'finance', icon: receipt),
+    SoftDuotoneIconInfo(name: 'atm', category: 'finance', icon: atm),
+    SoftDuotoneIconInfo(name: 'candlestick_chart', category: 'finance', icon: candlestickChart),
+    SoftDuotoneIconInfo(name: 'money_bag', category: 'finance', icon: moneyBag),
+    SoftDuotoneIconInfo(name: 'contactless_pay', category: 'finance', icon: contactlessPay),
+    SoftDuotoneIconInfo(name: 'refund', category: 'finance', icon: refund),
+    SoftDuotoneIconInfo(name: 'currency_exchange', category: 'finance', icon: currencyExchange),
+    SoftDuotoneIconInfo(name: 'money_transfer', category: 'finance', icon: moneyTransfer),
+    SoftDuotoneIconInfo(name: 'gold_bars', category: 'finance', icon: goldBars),
+    SoftDuotoneIconInfo(name: 'savings_jar', category: 'finance', icon: savingsJar),
+    SoftDuotoneIconInfo(name: 'hand_coin', category: 'finance', icon: handCoin),
+    SoftDuotoneIconInfo(name: 'tax', category: 'finance', icon: tax),
+    SoftDuotoneIconInfo(name: 'investment', category: 'finance', icon: investment),
+    SoftDuotoneIconInfo(name: 'donation', category: 'finance', icon: donation),
+    SoftDuotoneIconInfo(name: 'coin_stack', category: 'finance', icon: coinStack),
+    SoftDuotoneIconInfo(name: 'meditation', category: 'wellness', icon: meditation),
+    SoftDuotoneIconInfo(name: 'sleep', category: 'wellness', icon: sleep),
+    SoftDuotoneIconInfo(name: 'blood_drop', category: 'wellness', icon: bloodDrop),
+    SoftDuotoneIconInfo(name: 'lungs', category: 'wellness', icon: lungs),
+    SoftDuotoneIconInfo(name: 'virus', category: 'wellness', icon: virus),
+    SoftDuotoneIconInfo(name: 'hospital_bed', category: 'wellness', icon: hospitalBed),
+    SoftDuotoneIconInfo(name: 'spa_stones', category: 'wellness', icon: spaStones),
+    SoftDuotoneIconInfo(name: 'vitamins', category: 'wellness', icon: vitamins),
+    SoftDuotoneIconInfo(name: 'kettlebell', category: 'wellness', icon: kettlebell),
+    SoftDuotoneIconInfo(name: 'water_glass', category: 'wellness', icon: waterGlass),
+    SoftDuotoneIconInfo(name: 'essential_oil', category: 'wellness', icon: essentialOil),
+    SoftDuotoneIconInfo(name: 'fitness_band', category: 'wellness', icon: fitnessBand),
+    SoftDuotoneIconInfo(name: 'hot_air_balloon', category: 'travel', icon: hotAirBalloon),
+    SoftDuotoneIconInfo(name: 'plane_takeoff', category: 'travel', icon: planeTakeoff),
+    SoftDuotoneIconInfo(name: 'plane_landing', category: 'travel', icon: planeLanding),
+    SoftDuotoneIconInfo(name: 'boarding_pass', category: 'travel', icon: boardingPass),
+    SoftDuotoneIconInfo(name: 'island', category: 'travel', icon: island),
+    SoftDuotoneIconInfo(name: 'cable_car', category: 'travel', icon: cableCar),
+    SoftDuotoneIconInfo(name: 'lighthouse', category: 'travel', icon: lighthouse),
+    SoftDuotoneIconInfo(name: 'ferris_wheel', category: 'travel', icon: ferrisWheel),
+    SoftDuotoneIconInfo(name: 'windmill', category: 'travel', icon: windmill),
+    SoftDuotoneIconInfo(name: 'fountain', category: 'travel', icon: fountain),
+    SoftDuotoneIconInfo(name: 'campfire', category: 'travel', icon: campfire),
+    SoftDuotoneIconInfo(name: 'apartment', category: 'real_estate', icon: apartment),
+    SoftDuotoneIconInfo(name: 'house_key', category: 'real_estate', icon: houseKey),
+    SoftDuotoneIconInfo(name: 'house_heart', category: 'real_estate', icon: houseHeart),
+    SoftDuotoneIconInfo(name: 'house_sale', category: 'real_estate', icon: houseSale),
+    SoftDuotoneIconInfo(name: 'floor_plan', category: 'real_estate', icon: floorPlan),
+    SoftDuotoneIconInfo(name: 'swimming_pool', category: 'real_estate', icon: swimmingPool),
+    SoftDuotoneIconInfo(name: 'stairs', category: 'real_estate', icon: stairs),
+    SoftDuotoneIconInfo(name: 'elevator', category: 'real_estate', icon: elevator),
+    SoftDuotoneIconInfo(name: 'mailbox', category: 'real_estate', icon: mailbox),
+    SoftDuotoneIconInfo(name: 'reels', category: 'creator', icon: reels),
+    SoftDuotoneIconInfo(name: 'story', category: 'creator', icon: story),
+    SoftDuotoneIconInfo(name: 'verified', category: 'creator', icon: verified),
+    SoftDuotoneIconInfo(name: 'gift_card', category: 'creator', icon: giftCard),
+    SoftDuotoneIconInfo(name: 'flash_sale', category: 'creator', icon: flashSale),
+    SoftDuotoneIconInfo(name: 'coupon', category: 'creator', icon: coupon),
+    SoftDuotoneIconInfo(name: 'package_open', category: 'creator', icon: packageOpen),
+    SoftDuotoneIconInfo(name: 'package_check', category: 'creator', icon: packageCheck),
+    SoftDuotoneIconInfo(name: 'video_call', category: 'creator', icon: videoCall),
+    SoftDuotoneIconInfo(name: 'screen_record', category: 'creator', icon: screenRecord),
+    SoftDuotoneIconInfo(name: 'ai_voice', category: 'creator', icon: aiVoice),
+    SoftDuotoneIconInfo(name: 'ai_write', category: 'creator', icon: aiWrite),
+    SoftDuotoneIconInfo(name: 'color_wheel', category: 'creator', icon: colorWheel),
+    SoftDuotoneIconInfo(name: 'sticker', category: 'creator', icon: sticker),
+    SoftDuotoneIconInfo(name: 'gif', category: 'creator', icon: gif),
+    SoftDuotoneIconInfo(name: 'livestream', category: 'creator', icon: livestream),
   ];
 
   /// Available icon categories.
-  static const List<String> categories = <String>['navigation', 'arrows', 'actions', 'commerce', 'social', 'media', 'location', 'system', 'movie', 'books', 'podcast', 'ai', 'developer', 'devices', 'health', 'food', 'travel', 'weather', 'nature', 'living', 'business', 'education', 'editing', 'security', 'gaming', 'accessibility', 'hands', 'shapes', 'tools', 'science', 'clothing', 'transportation', 'sports', 'charts', 'files', 'kitchen', 'holidays', 'communication', 'energy', 'time', 'arrows_pro', 'player', 'khmer_icons'];
+  static const List<String> categories = <String>['navigation', 'arrows', 'actions', 'commerce', 'social', 'media', 'location', 'system', 'movie', 'books', 'podcast', 'ai', 'developer', 'devices', 'health', 'food', 'travel', 'weather', 'nature', 'living', 'business', 'education', 'editing', 'security', 'gaming', 'accessibility', 'hands', 'shapes', 'tools', 'science', 'clothing', 'transportation', 'sports', 'charts', 'files', 'kitchen', 'holidays', 'communication', 'energy', 'time', 'arrows_pro', 'player', 'khmer_icons', 'animals', 'fruits', 'smart_home', 'finance', 'wellness', 'real_estate', 'creator'];
 
   /// Lookup an icon by its SVG file name.
   static const Map<String, SoftDuotoneIconData> byName = <String, SoftDuotoneIconData>{
@@ -6834,5 +7877,154 @@ class SoftIconsDuotone {
     'oil_lamp': oilLamp,
     'ox_plow': oxPlow,
     'cambodia_map': cambodiaMap,
+    'rabbit': rabbit,
+    'panda': panda,
+    'bear': bear,
+    'fox': fox,
+    'lion': lion,
+    'tiger': tiger,
+    'koala': koala,
+    'pig': pig,
+    'cow': cow,
+    'frog': frog,
+    'owl': owl,
+    'penguin': penguin,
+    'duck': duck,
+    'chick': chick,
+    'parrot': parrot,
+    'turtle': turtle,
+    'whale': whale,
+    'shark': shark,
+    'octopus': octopus,
+    'crab': crab,
+    'jellyfish': jellyfish,
+    'snail': snail,
+    'bee': bee,
+    'ladybug': ladybug,
+    'horse': horse,
+    'sheep': sheep,
+    'deer': deer,
+    'watermelon': watermelon,
+    'strawberry': strawberry,
+    'grapes': grapes,
+    'lemon': lemon,
+    'orange': orange,
+    'pineapple': pineapple,
+    'avocado': avocado,
+    'pear': pear,
+    'peach': peach,
+    'kiwi': kiwi,
+    'carrot': carrot,
+    'corn': corn,
+    'broccoli': broccoli,
+    'tomato': tomato,
+    'chili_pepper': chiliPepper,
+    'eggplant': eggplant,
+    'onion': onion,
+    'sushi': sushi,
+    'sushi_roll': sushiRoll,
+    'taco': taco,
+    'croissant': croissant,
+    'bubble_tea': bubbleTea,
+    'hot_dog': hotDog,
+    'fries': fries,
+    'sandwich': sandwich,
+    'bread': bread,
+    'cheese': cheese,
+    'salad_bowl': saladBowl,
+    'popsicle': popsicle,
+    'lollipop': lollipop,
+    'milk_carton': milkCarton,
+    'honey_jar': honeyJar,
+    'dumpling': dumpling,
+    'cupcake': cupcake,
+    'waffle': waffle,
+    'chocolate_bar': chocolateBar,
+    'smart_home': smartHome,
+    'smart_lock': smartLock,
+    'smart_bulb': smartBulb,
+    'thermostat': thermostat,
+    'robot_vacuum': robotVacuum,
+    'video_doorbell': videoDoorbell,
+    'smart_plug': smartPlug,
+    'smart_speaker': smartSpeaker,
+    'curtains': curtains,
+    'garage': garage,
+    'ceiling_lamp': ceilingLamp,
+    'humidifier': humidifier,
+    'vr_headset': vrHeadset,
+    'drone': drone,
+    'earbuds': earbuds,
+    'power_bank': powerBank,
+    'action_camera': actionCamera,
+    'e_reader': eReader,
+    'handheld_console': handheldConsole,
+    'smart_ring': smartRing,
+    'ring_light': ringLight,
+    'tripod': tripod,
+    'bitcoin': bitcoin,
+    'receipt': receipt,
+    'atm': atm,
+    'candlestick_chart': candlestickChart,
+    'money_bag': moneyBag,
+    'contactless_pay': contactlessPay,
+    'refund': refund,
+    'currency_exchange': currencyExchange,
+    'money_transfer': moneyTransfer,
+    'gold_bars': goldBars,
+    'savings_jar': savingsJar,
+    'hand_coin': handCoin,
+    'tax': tax,
+    'investment': investment,
+    'donation': donation,
+    'coin_stack': coinStack,
+    'meditation': meditation,
+    'sleep': sleep,
+    'blood_drop': bloodDrop,
+    'lungs': lungs,
+    'virus': virus,
+    'hospital_bed': hospitalBed,
+    'spa_stones': spaStones,
+    'vitamins': vitamins,
+    'kettlebell': kettlebell,
+    'water_glass': waterGlass,
+    'essential_oil': essentialOil,
+    'fitness_band': fitnessBand,
+    'hot_air_balloon': hotAirBalloon,
+    'plane_takeoff': planeTakeoff,
+    'plane_landing': planeLanding,
+    'boarding_pass': boardingPass,
+    'island': island,
+    'cable_car': cableCar,
+    'lighthouse': lighthouse,
+    'ferris_wheel': ferrisWheel,
+    'windmill': windmill,
+    'fountain': fountain,
+    'campfire': campfire,
+    'apartment': apartment,
+    'house_key': houseKey,
+    'house_heart': houseHeart,
+    'house_sale': houseSale,
+    'floor_plan': floorPlan,
+    'swimming_pool': swimmingPool,
+    'stairs': stairs,
+    'elevator': elevator,
+    'mailbox': mailbox,
+    'reels': reels,
+    'story': story,
+    'verified': verified,
+    'gift_card': giftCard,
+    'flash_sale': flashSale,
+    'coupon': coupon,
+    'package_open': packageOpen,
+    'package_check': packageCheck,
+    'video_call': videoCall,
+    'screen_record': screenRecord,
+    'ai_voice': aiVoice,
+    'ai_write': aiWrite,
+    'color_wheel': colorWheel,
+    'sticker': sticker,
+    'gif': gif,
+    'livestream': livestream,
   };
 }

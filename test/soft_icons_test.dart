@@ -5,7 +5,7 @@ import 'package:soft_icons_flutter/soft_icons_flutter.dart';
 void main() {
   test('All SoftIcons styles expose expected metadata and aligned codepoints',
       () {
-    expect(SoftIcons.all.length, greaterThanOrEqualTo(800));
+    expect(SoftIcons.all.length, greaterThanOrEqualTo(1164));
     final outlineCount = SoftIcons.all.where((e) => !e.isSolid).length;
 
     final styleLists = [
@@ -18,6 +18,8 @@ void main() {
       SoftIconsSlabPress.all,
       SoftIconsPixel.all,
       SoftIconsSketch.all,
+      SoftIconsClean.all,
+      SoftIconsTile.all,
     ];
     for (final list in styleLists) {
       expect(list.length, outlineCount);
@@ -51,6 +53,13 @@ void main() {
         'time',
         'arrows_pro',
         'player',
+        'animals',
+        'fruits',
+        'smart_home',
+        'finance',
+        'wellness',
+        'real_estate',
+        'creator',
       ]),
     );
 
@@ -64,6 +73,8 @@ void main() {
     expect(SoftIconsSlabPress.home.fontFamily, 'SoftIconsSlabPress');
     expect(SoftIconsPixel.home.fontFamily, 'SoftIconsPixel');
     expect(SoftIconsSketch.home.fontFamily, 'SoftIconsSketch');
+    expect(SoftIconsClean.home.fontFamily, 'SoftIconsClean');
+    expect(SoftIconsTile.home.fontFamily, 'SoftIconsTile');
     expect(SoftIconsDuotone.home.primary.fontFamily, 'SoftIconsDuotonePrimary');
     expect(SoftIconsDuotone.home.secondary.fontFamily, 'SoftIconsDuotone');
 
@@ -77,6 +88,8 @@ void main() {
       SoftIconsSlabPress.home,
       SoftIconsPixel.home,
       SoftIconsSketch.home,
+      SoftIconsClean.home,
+      SoftIconsTile.home,
       SoftIconsDuotone.home.primary,
       SoftIconsDuotone.home.secondary,
     ]) {
@@ -98,6 +111,8 @@ void main() {
         SoftIconsSlabPress.all,
         SoftIconsPixel.all,
         SoftIconsSketch.all,
+        SoftIconsClean.all,
+        SoftIconsTile.all,
       ])
         style.map((e) => e.icon.codePoint).toList(),
       SoftIconsDuotone.all.map((e) => e.icon.codePoint).toList(),
@@ -129,6 +144,8 @@ void main() {
     expect(SoftIcons.clapperboardOpen.codePoint, 0xE900 + 863);
     expect(SoftIcons.angkorWat.codePoint, 0xE900 + 901);
     expect(SoftIcons.banteaySrei.codePoint, 0xE900 + 934);
+    expect(SoftIcons.cambodiaMap.codePoint, 0xE900 + 1014);
+    expect(SoftIcons.rabbit.codePoint, 0xE900 + 1015);
   });
 
   test('Every solid icon has an outline counterpart to toggle with', () {
@@ -158,6 +175,8 @@ void main() {
             Icon(SoftIconsSlabPress.home),
             Icon(SoftIconsPixel.home),
             Icon(SoftIconsSketch.home),
+            Icon(SoftIconsClean.home),
+            Icon(SoftIconsTile.home),
             Icon(SoftIcons.homeSolid),
             SoftDuotoneIcon(SoftIconsDuotone.home),
           ],
@@ -165,7 +184,7 @@ void main() {
       ),
     );
     expect(find.byType(SoftDuotoneIcon), findsOneWidget);
-    expect(find.byType(Icon), findsNWidgets(13));
+    expect(find.byType(Icon), findsNWidgets(15));
   });
 
   testWidgets('SoftColorIcon paints every style at the given size',
@@ -180,6 +199,7 @@ void main() {
                 size: 48,
                 color: Color(0xFF7D9BFF),
                 semanticLabel: 'Camera'),
+            SoftColorIcon(SoftIconsTile.camera),
             SoftColorIcon(SoftIconsThin.camera),
           ],
         ),

@@ -10,6 +10,8 @@ export 'src/soft_icons_slab_data.dart';
 export 'src/soft_icons_slab_press_data.dart';
 export 'src/soft_icons_pixel_data.dart';
 export 'src/soft_icons_sketch_data.dart';
+export 'src/soft_icons_clean_data.dart';
+export 'src/soft_icons_tile_data.dart';
 export 'src/soft_icons_duotone_data.dart';
 export 'src/soft_duotone_icon.dart';
 export 'src/soft_animated_icon.dart';

@@ -144,6 +144,19 @@ Future<List<IconLayer>> iconLayers(
     return [
       if (style.isSolid)
         await layer(icon.secondary, color: SoftColorIcon.backOf(tint)),
+      if (style.isTile)
+        (
+          shapes: [
+            [
+              SoftColorIcon.tileBack.topLeft,
+              SoftColorIcon.tileBack.topRight,
+              SoftColorIcon.tileBack.bottomRight,
+              SoftColorIcon.tileBack.bottomLeft,
+            ]
+          ],
+          color: SoftColorIcon.backOf(tint),
+          gradient: null,
+        ),
       await layer(style.icons![name]!,
           gradient: SoftColorIcon.gradientOf(tint)),
     ];
