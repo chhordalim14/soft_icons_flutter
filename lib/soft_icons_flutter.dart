@@ -16,3 +16,5 @@ export 'src/soft_icons_duotone_data.dart';
 export 'src/soft_duotone_icon.dart';
 export 'src/soft_animated_icon.dart';
 export 'src/soft_color_icon.dart';
+export 'src/soft_lotties_data.dart';
+export 'src/soft_lottie.dart';

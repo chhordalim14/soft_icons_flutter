@@ -116,6 +116,55 @@ class DownloadAll extends StatelessWidget {
 String _slug(String text) =>
     text.toLowerCase().replaceAll(RegExp('[^a-z0-9]+'), '-');
 
+/// Loads a Lottie file, with the violet replaced when a color is chosen.
+Future<Uint8List> lottieFile(SoftLottieInfo picture, Color? color) async {
+  final text = await rootBundle.loadString(picture.key, cache: false);
+  if (color == null) return utf8.encode(text);
+  final shades = SoftLottie.shades(color);
+  void visit(Object? node) {
+    if (node is List) node.forEach(visit);
+    if (node is! Map) return;
+    final colors = shades[node['nm']];
+    if (colors != null && node['c'] is Map) {
+      node['c']['k'] = [..._rgb(colors.single), 1];
+    } else if (colors != null && node['g'] is Map) {
+      node['g']['k']['k'] = [
+        for (final (i, c) in colors.indexed) ...[i, ..._rgb(c)],
+      ];
+    }
+    node.values.forEach(visit);
+  }
+
+  final file = jsonDecode(text);
+  visit(file);
+  return utf8.encode(jsonEncode(file));
+}
+
+List<double> _rgb(Color c) => [
+      for (final v in [c.r, c.g, c.b]) (v * 1000).round() / 1000,
+    ];
+
+/// Saves animated pictures: one as a Lottie file, more as a zip.
+Future<void> saveLotties(List<SoftLottieInfo> pictures, Color? color) async {
+  if (pictures.length == 1) {
+    final file = await lottieFile(pictures.single, color);
+    final save = saveFile;
+    if (save == null) {
+      await Clipboard.setData(ClipboardData(text: utf8.decode(file)));
+    } else {
+      save('${pictures.single.name}.json', file, 'application/json');
+    }
+    return;
+  }
+  saveFile!(
+      'soft-lottie.zip',
+      zipFiles({
+        for (final p in pictures)
+          'soft-lottie/${p.name}.json': await lottieFile(p, color),
+      }),
+      'application/zip');
+}
+
 /// Shows a loader while it works and a check mark when the file is ready.
 class DownloadButton extends StatefulWidget {
   const DownloadButton({

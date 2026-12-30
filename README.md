@@ -100,6 +100,49 @@ SoftAnimatedIcon(
 
 Icons stay still when `MediaQuery.disableAnimations` is on (the reduced motion setting on phones).
 
+## Lottie Pictures
+
+`SoftLottie` plays 25 colorful animated pictures. They are standard Lottie files in `assets/lottie/`, so they also work on websites, in native apps and in design tools that open Lottie.
+
+```dart
+// Plays forever
+SoftLottie(SoftLotties.rocketLaunch, width: 280)
+
+// Plays once, stays on the finished picture, then calls back
+SoftLottie(SoftLotties.success, width: 240, repeat: 1, onFinished: goHome)
+
+// Your brand color instead of violet
+SoftLottie(SoftLotties.giftOpen, width: 280, color: Color(0xFF2F7BFF))
+```
+
+| Group | Pictures |
+| --- | --- |
+| Account | `helloWave`, `secureLock` |
+| Empty | `offline`, `searching` |
+| Khmer | `angkorSunrise`, `lotusBloom`, `sampeah`, `tukTuk` |
+| Message | `chatPhone`, `notification` |
+| Money | `cardPayment`, `cashBack` |
+| Movie | `movieNight` |
+| Result | `rating`, `robotError`, `success` |
+| Shopping | `giftOpen`, `shoppingCart` |
+| Startup | `rocketLaunch` |
+| Travel | `deliveryVan`, `mapRoute` |
+| Work | `analytics`, `checklist`, `cloudUpload`, `workingLaptop` |
+
+| Option | Default | What it does |
+| --- | --- | --- |
+| `width`, `height` | the space it gets | Size; pictures are 4 wide by 3 high |
+| `color` | violet | Replaces the violet parts. Pictures where `hasColor` is false have none |
+| `playing` | `true` | `false` pauses |
+| `repeat` | endless | Number of rounds |
+| `speed` | `1` | `2` is twice as fast |
+| `onFinished` | none | Called after the last round |
+| `semanticLabel` | none | Text for screen readers |
+
+With reduced motion on, the finished picture is shown without moving. The files add about 1 MB to an app before compression. They are drawn for light backgrounds, so put them on a light card in dark mode.
+
+To change or add one, edit the scenes in `tool/lottie/` and run `node tool/build_lottie.mjs`.
+
 ## Available Styles
 
 All styles share the same codepoints, so `home` is the same character in every font.
@@ -192,6 +235,7 @@ Both `preview.html` and the example app (in a browser) save icons as files:
 - **SVG**: exact outlines on a 24x24 canvas. `preview.html` saves plain icons that use `currentColor`; the example app saves them with the gradient you see, or in plain black when **Black** is on. Duotone bodies use the category color.
 - **PNG**: 1024x1024 with a clear background.
 - **Moving SVG**: shown when a motion is picked. It animates in web pages; in Flutter, use `SoftAnimatedIcon`.
+- **Lottie file**: a `.json` file from the example app's Lottie page, in the color you picked.
 - **Download all**: one zip of SVGs in the current style, for all icons, one category, a search (`preview.html`) or your saved icons (example app).
 
 ## Adding Your Own Icons

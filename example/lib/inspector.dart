@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:soft_icons_flutter/soft_icons_flutter.dart';
 
 import 'app_state.dart';
@@ -20,12 +19,6 @@ class Inspector extends StatefulWidget {
 
 class _InspectorState extends State<Inspector> {
   double _size = 150;
-  String? _copied;
-
-  Future<void> _copy(String code) async {
-    await Clipboard.setData(ClipboardData(text: code));
-    if (mounted) setState(() => _copied = code);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -155,50 +148,7 @@ class _InspectorState extends State<Inspector> {
             ],
           ),
           const SizedBox(height: 12),
-          Pressable(
-            label: 'Copy $code',
-            onTap: () => _copy(code),
-            builder: (context, hot) => AnimatedContainer(
-              duration: motion(context, 140),
-              padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
-              decoration: BoxDecoration(
-                color: hot ? palette.raised : palette.page,
-                border: Border.all(color: palette.line),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Stack(
-                children: [
-                  // Lets long names wrap after a bracket or dot, not mid-word.
-                  SizedBox(
-                    width: double.infinity,
-                    child: Text(
-                        code.replaceAllMapped(
-                            RegExp(r'[(.]'), (m) => '${m[0]}\u200B'),
-                        style: type(12.5,
-                            color: palette.text, mono: true, height: 1.5)),
-                  ),
-                  // The first line is short, which leaves this corner free.
-                  Positioned(
-                    top: 0,
-                    right: 0,
-                    child: Row(
-                      children: [
-                        Icon(
-                            _copied == code
-                                ? SoftIconsBold.check
-                                : SoftIcons.copy,
-                            size: 17,
-                            color: palette.muted),
-                        const SizedBox(width: 5),
-                        Text(_copied == code ? 'Copied' : 'Copy',
-                            style: type(13, weight: 500, color: palette.muted)),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+          CodeBox(code),
           const SizedBox(height: 10),
           IconDownloads(name),
           _heading('Color', palette),

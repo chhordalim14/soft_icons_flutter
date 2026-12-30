@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:soft_icons_flutter/soft_icons_flutter.dart';
 
 import 'app_state.dart';
@@ -16,7 +17,11 @@ Duration motion(BuildContext context, int ms) =>
 /// Shows an icon in the inspector: beside the page, or as a sheet on phones.
 void openIcon(BuildContext context, String name) {
   AppScope.of(context).selected = name;
-  if (isWide(context)) return;
+  if (!isWide(context)) showSheet(context, const Inspector(sheet: true));
+}
+
+/// Details that slide up from the bottom on phones.
+void showSheet(BuildContext context, Widget child) {
   showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -26,7 +31,7 @@ void openIcon(BuildContext context, String name) {
     constraints: const BoxConstraints(maxWidth: 560),
     shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
-    builder: (_) => const Inspector(sheet: true),
+    builder: (_) => child,
   );
 }
 
@@ -196,6 +201,72 @@ class ActionButton extends StatelessWidget {
               const SizedBox(width: 9),
             ],
             Text(label, style: type(14.5, weight: 560, color: color)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Code that is copied when it is pressed.
+class CodeBox extends StatefulWidget {
+  const CodeBox(this.code, {super.key});
+
+  final String code;
+
+  @override
+  State<CodeBox> createState() => _CodeBoxState();
+}
+
+class _CodeBoxState extends State<CodeBox> {
+  String? _copied;
+
+  Future<void> _copy() async {
+    final code = widget.code;
+    await Clipboard.setData(ClipboardData(text: code));
+    if (mounted) setState(() => _copied = code);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = Palette.of(context);
+    final copied = _copied == widget.code;
+    return Pressable(
+      label: 'Copy ${widget.code}',
+      onTap: _copy,
+      builder: (context, hot) => AnimatedContainer(
+        duration: motion(context, 140),
+        padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+        decoration: BoxDecoration(
+          color: hot ? palette.raised : palette.page,
+          border: Border.all(color: palette.line),
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Stack(
+          children: [
+            // Lets long names wrap after a bracket or dot, not mid-word.
+            SizedBox(
+              width: double.infinity,
+              child: Text(
+                  widget.code.replaceAllMapped(
+                      RegExp(r'[(.]'), (m) => '${m[0]}\u200B'),
+                  style:
+                      type(12.5, color: palette.text, mono: true, height: 1.5)),
+            ),
+            // The first line is short, which leaves this corner free.
+            Positioned(
+              top: 0,
+              right: 0,
+              child: Row(
+                children: [
+                  Icon(copied ? SoftIconsBold.check : SoftIcons.copy,
+                      size: 17, color: palette.muted),
+                  const SizedBox(width: 5),
+                  Text(copied ? 'Copied' : 'Copy',
+                      style: type(13, weight: 500, color: palette.muted)),
+                ],
+              ),
+            ),
           ],
         ),
       ),

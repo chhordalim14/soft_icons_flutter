@@ -10,6 +10,7 @@ import 'downloads.dart';
 import 'explore_page.dart';
 import 'hero_art.dart';
 import 'inspector.dart';
+import 'lottie_page.dart';
 import 'motion_page.dart';
 import 'movie_page.dart';
 import 'styles_page.dart';
@@ -76,9 +77,13 @@ const _tabs = <(String, IconData, IconData)>[
   ('Icons', SoftIcons.grid, SoftIconsSolid.grid),
   ('Movie', SoftIcons.clapperboardOpen, SoftIconsSolid.clapperboardOpen),
   ('Motion', SoftIcons.magicWand, SoftIconsSolid.magicWand),
+  ('Lottie', SoftIcons.playCircle, SoftIconsSolid.playCircle),
   ('Styles', SoftIcons.palette, SoftIconsSolid.palette),
   ('Saved', SoftIcons.heart, SoftIconsSolid.heart),
 ];
+
+/// The page that shows animated pictures instead of icons.
+const lottieTab = 3;
 
 class DemoHomePage extends StatelessWidget {
   const DemoHomePage({super.key});
@@ -95,6 +100,7 @@ class DemoHomePage extends StatelessWidget {
           ExplorePage(),
           MoviePage(),
           MotionPage(),
+          LottiePage(),
           StylesPage(),
           SavedPage(),
         ].indexed)
@@ -175,7 +181,9 @@ class DemoHomePage extends StatelessWidget {
                                           borderRadius:
                                               BorderRadius.circular(26),
                                         ),
-                                        child: const Inspector(),
+                                        child: state.tab == lottieTab
+                                            ? const LottieInspector()
+                                            : const Inspector(),
                                       ),
                                     ],
                                   ),

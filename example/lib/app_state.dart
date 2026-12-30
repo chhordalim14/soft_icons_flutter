@@ -312,6 +312,8 @@ class AppState extends ChangeNotifier {
   String _selected = 'rocket';
   String _query = '';
   String? _category;
+  SoftLottieInfo _lottie = SoftLotties.angkorSunrise;
+  Color? _lottieColor;
   final Set<String> _saved = {};
 
   int get tab => _tab;
@@ -369,6 +371,14 @@ class AppState extends ChangeNotifier {
   /// The icon shown in the inspector.
   String get selected => _selected;
   set selected(String v) => _set(() => _selected = v);
+
+  /// The animated picture shown beside its page.
+  SoftLottieInfo get lottie => _lottie;
+  set lottie(SoftLottieInfo v) => _set(() => _lottie = v);
+
+  /// Replaces the violet in animated pictures, or null to keep it.
+  Color? get lottieColor => _lottieColor;
+  set lottieColor(Color? v) => _set(() => _lottieColor = v);
 
   bool get dark => _dark;
   set dark(bool v) => _set(() => _dark = v);
