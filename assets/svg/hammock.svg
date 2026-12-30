@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 2.6 2 C 2.89 5.6 3.36 8.39 3.4 12 C 3.44 15.61 3.02 18.4 2.8 22" stroke-width="1.85" data-scale="1" />
+  <path d="M 21.4 2 C 21.11 5.6 20.64 8.39 20.6 12 C 20.56 15.61 20.98 18.4 21.2 22" stroke-width="1.85" data-scale="1" />
+  <path d="M 5.8 8.8 C 6.74 10.31 7.1 11.79 8.4 13 C 9.44 13.97 10.58 14.6 12 14.6 C 13.42 14.6 14.56 13.97 15.6 13 C 16.9 11.79 17.26 10.31 18.2 8.8 C 18.13 10.89 18.69 12.63 18 14.6 C 17.46 16.14 16.34 17.06 15 18 C 14.08 18.64 13.12 18.8 12 18.8 C 10.88 18.8 9.92 18.64 9 18 C 7.66 17.06 6.54 16.14 6 14.6 C 5.31 12.63 5.87 10.89 5.8 8.8 Z" stroke-width="1.48" data-scale="0.8" />
+  <path d="M 3.2 6.4 L 5.8 8.8" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 20.8 6.4 L 18.2 8.8" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 7.4 13.4 C 9.06 14.48 10.02 16.4 12 16.4 C 13.98 16.4 14.94 14.48 16.6 13.4" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 9.4 14 L 9.4 17.6" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 12 14.8 L 12 18.4" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 14.6 14 L 14.6 17.6" stroke-width="0.96" data-scale="0.52" />
+</svg>

@@ -1,6 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { OUTLINE, REDRAWN, SOLIDS, solidBody } from './icons_extended.mjs';
+import { PRO_PLUS_OUTLINE, PRO_PLUS_SOLIDS } from './icons_pro_plus.mjs';
+import { MOVIE_OUTLINE } from './icons_movie.mjs';
+import { KHMER_OUTLINE } from './icons_khmer.mjs';
+import { REAL } from './icons_real.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -179,7 +184,7 @@ const ICONS = [
   // ===================== 10. Books & Reading =====================
   ['books', 'book', s(`<path d="M 5.4 6.8 Q 5.4 4.1 8.1 4.1 L 16.1 4.1 Q 18.6 4.1 18.6 6.6 L 18.6 15.8 L 8.1 15.8 Q 5.4 15.8 5.4 18.0 Z" />\n  <path d="M 18.6 15.8 L 18.6 17.6 Q 18.6 19.9 16.3 19.9 L 7.8 19.9 Q 5.4 19.9 5.4 17.9" />\n  <line x1="9.6" y1="8.4" x2="14.6" y2="8.4" />`)],
   ['books', 'book_open', s(`<path d="M 12.0 7.1 C 10.6 5.6 8.6 4.9 6.0 4.9 Q 4.0 4.9 4.0 6.9 L 4.0 16.0 Q 4.0 17.9 6.0 17.9 C 8.6 17.9 10.6 18.5 12.0 19.8" />\n  <path d="M 12.0 7.1 C 13.4 5.6 15.4 4.9 18.0 4.9 Q 20.0 4.9 20.0 6.9 L 20.0 16.0 Q 20.0 17.9 18.0 17.9 C 15.4 17.9 13.4 18.5 12.0 19.8" />\n  <line x1="12.0" y1="7.1" x2="12.0" y2="19.6" />`)],
-  ['books', 'library', s(`<rect x="4.8" y="4.2" width="14.4" height="4.0" rx="1.8" />\n  <rect x="4.8" y="10.0" width="14.4" height="4.0" rx="1.8" />\n  <rect x="4.8" y="15.8" width="14.4" height="4.0" rx="1.8" />`)],
+  ['books', 'library', s(`<rect x="4.8" y="4.0" width="14.4" height="3.3" rx="1.6" />\n  <rect x="4.8" y="10.35" width="14.4" height="3.3" rx="1.6" />\n  <rect x="4.8" y="16.7" width="14.4" height="3.3" rx="1.6" />`)],
   ['books', 'bookshelf', s(`<line x1="3.8" y1="19.6" x2="20.2" y2="19.6" />\n  <rect x="4.8" y="6.8" width="3.8" height="12.6" rx="1.2" />\n  <rect x="9.8" y="4.2" width="3.8" height="15.2" rx="1.2" />\n  <line x1="11.7" y1="8.0" x2="11.7" y2="8.1" />\n  <path d="M 15.0 6.8 Q 14.7 5.5 16.0 5.2 L 16.8 5.0 Q 18.1 4.7 18.4 6.0 L 20.0 17.8 Q 20.2 19.1 18.9 19.4 L 18.1 19.55 Q 16.8 19.8 16.5 18.5 Z" />`)],
   ['books', 'notebook', s(`<rect x="6.8" y="4.0" width="12.8" height="16.0" rx="2.8" />\n  <line x1="4.4" y1="8.0" x2="6.8" y2="8.0" />\n  <line x1="4.4" y1="12.0" x2="6.8" y2="12.0" />\n  <line x1="4.4" y1="16.0" x2="6.8" y2="16.0" />\n  <line x1="11.0" y1="9.2" x2="15.8" y2="9.2" />\n  <line x1="11.0" y1="13.2" x2="14.4" y2="13.2" />`)],
   ['books', 'quote', s(`<path d="M 9.6 12.6 Q 9.6 17.0 5.6 18.6" />\n  <rect x="4.4" y="6.2" width="5.2" height="6.2" rx="2.3" />\n  <path d="M 19.6 12.6 Q 19.6 17.0 15.6 18.6" />\n  <rect x="14.4" y="6.2" width="5.2" height="6.2" rx="2.3" />`)],
@@ -215,10 +220,59 @@ const ICONS = [
   ['solid', 'bookmark_solid', f(`<path d="M 5.2 6.8 Q 5.2 3.0 9.0 3.0 L 15.0 3.0 Q 18.8 3.0 18.8 6.8 L 18.8 18.65 C 18.8 20.5 16.9 21.4 15.45 20.3 L 12.95 18.45 Q 12.0 17.75 11.05 18.45 L 8.55 20.3 C 7.1 21.4 5.2 20.5 5.2 18.65 Z" />`)],
   ['solid', 'bell_solid', f(`<path d="M 12 3.0 C 8.0 3.0 5.6 5.65 5.6 9.55 L 5.6 12.15 C 5.6 13.1 5.2 14.0 4.5 14.7 C 3.45 15.75 4.2 17.65 5.75 17.65 L 18.25 17.65 C 19.8 17.65 20.55 15.75 19.5 14.7 C 18.8 14.0 18.4 13.1 18.4 12.15 L 18.4 9.55 C 18.4 5.65 16.0 3.0 12 3.0 Z" />\n  <path d="M 9.4 19.0 C 10.05 20.25 10.95 20.9 12 20.9 C 13.05 20.9 13.95 20.25 14.6 19.0 Z" />`)],
   ['solid', 'chat_solid', f(`<path d="M 12 3.35 C 17.05 3.35 20.85 6.65 20.85 11.15 C 20.85 15.65 17.05 18.95 12 18.95 C 10.85 18.95 9.75 18.75 8.75 18.4 C 7.5 19.6 5.8 20.5 4.1 20.6 C 4.7 19.25 5.1 17.9 5.15 16.55 C 3.85 15.1 3.15 13.2 3.15 11.15 C 3.15 6.65 6.95 3.35 12 3.35 Z" />`)],
-  ['solid', 'location_solid', f(`<path d="M 12 2.9 C 7.75 2.9 4.4 6.1 4.4 10.25 C 4.4 15.2 9.4 19.5 11.2 20.8 Q 12 21.35 12.8 20.8 C 14.6 19.5 19.6 15.2 19.6 10.25 C 19.6 6.1 16.25 2.9 12 2.9 Z M 12 7.5 A 2.65 2.65 0 1 0 12 12.8 A 2.65 2.65 0 1 0 12 7.5 Z" />`)],
+  ['solid', 'location_solid', f(`<path fill-rule="evenodd" d="M 12 2.9 C 7.75 2.9 4.4 6.1 4.4 10.25 C 4.4 15.2 9.4 19.5 11.2 20.8 Q 12 21.35 12.8 20.8 C 14.6 19.5 19.6 15.2 19.6 10.25 C 19.6 6.1 16.25 2.9 12 2.9 Z M 12 7.5 A 2.65 2.65 0 1 0 12 12.8 A 2.65 2.65 0 1 0 12 7.5 Z" />`)],
   ['solid', 'shield_solid', f(`<path d="M 10.8 3.55 Q 12 3.0 13.2 3.55 L 17.95 5.4 Q 19.8 6.1 19.8 8.15 L 19.8 11.5 C 19.8 15.85 16.85 18.95 13.05 20.55 Q 12 21.0 10.95 20.55 C 7.15 18.95 4.2 15.85 4.2 11.5 L 4.2 8.15 Q 4.2 6.1 6.05 5.4 Z" />`)],
   ['solid', 'grid_solid', f(`<rect x="3.5" y="3.5" width="7.4" height="7.4" rx="2.4" />\n  <rect x="13.1" y="3.5" width="7.4" height="7.4" rx="2.4" />\n  <rect x="3.5" y="13.1" width="7.4" height="7.4" rx="2.4" />\n  <rect x="13.1" y="13.1" width="7.4" height="7.4" rx="2.4" />`)],
 ];
+
+// Icon order defines codepoints, so new icons are only ever appended.
+const bodyOf = (svg) => svg.replace(/^<svg[^>]*>\s*|\s*<\/svg>\s*$/g, '');
+const pretty = (body) => body.replace(/></g, '>\n  <');
+for (const icon of ICONS) {
+  if (REDRAWN[icon[1]]) icon[2] = s(pretty(REDRAWN[icon[1]]));
+}
+for (const [category, name, body] of OUTLINE) ICONS.push([category, name, s(pretty(body))]);
+
+const byName = new Map(ICONS.map(([, name, svg]) => [name, svg]));
+if (byName.size !== ICONS.length) throw new Error('Duplicate icon name');
+for (const [name, opts] of SOLIDS) {
+  if (!byName.has(name)) throw new Error(`Solid "${name}" has no outline icon`);
+  if (byName.has(`${name}_solid`)) throw new Error(`Duplicate solid "${name}"`);
+  ICONS.push(['solid', `${name}_solid`, s(pretty(solidBody(bodyOf(byName.get(name)), opts)))]);
+}
+
+// Append-only Pro+ expansion so all previously shipped codepoints remain stable.
+for (const [category, name, body] of PRO_PLUS_OUTLINE) {
+  if (byName.has(name)) throw new Error(`Duplicate Pro+ icon "${name}"`);
+  const svg = s(pretty(body));
+  ICONS.push([category, name, svg]);
+  byName.set(name, svg);
+}
+for (const [name, opts] of PRO_PLUS_SOLIDS) {
+  if (!byName.has(name)) throw new Error(`Pro+ solid "${name}" has no outline icon`);
+  if (byName.has(`${name}_solid`)) throw new Error(`Duplicate Pro+ solid "${name}"`);
+  const svg = s(pretty(solidBody(bodyOf(byName.get(name)), opts)));
+  ICONS.push(['solid', `${name}_solid`, svg]);
+  byName.set(`${name}_solid`, svg);
+}
+
+// Later sets, appended in the order they shipped.
+for (const [category, name, body] of [...MOVIE_OUTLINE, ...KHMER_OUTLINE]) {
+  if (byName.has(name)) throw new Error(`Duplicate icon "${name}"`);
+  const svg = s(pretty(body));
+  ICONS.push([category, name, svg]);
+  byName.set(name, svg);
+}
+
+// Detailed redrawings replace the simple artwork; names and codepoints stay the same.
+// Their *_solid twins carry the same drawing and are filled in by build_icons.mjs.
+for (const name of Object.keys(REAL)) if (!byName.has(name)) throw new Error(`Redrawn icon "${name}" does not exist`);
+for (const icon of ICONS) {
+  const base = icon[1].replace(/_solid$/, '');
+  if (!REAL[base]) continue;
+  const svg = s(pretty(REAL[base]));
+  icon[2] = icon[1] === base ? svg : svg.replace('<svg ', `<svg data-solid-of="${base}" `);
+}
 
 fs.mkdirSync(SVG_DIR, { recursive: true });
 const categories = {};

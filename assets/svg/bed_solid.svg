@@ -1,0 +1,11 @@
+<svg data-solid-of="bed" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 3.2 12 C 3.2 9.34 2.69 7.21 3.2 4.6 C 3.38 3.7 4.35 3.45 5 2.8 L 19 2.8 C 19.65 3.45 20.62 3.7 20.8 4.6 C 21.31 7.21 20.8 9.34 20.8 12" stroke-width="1.48" data-scale="0.8" />
+  <path d="M 5.4 12 C 5.4 10.92 5 10 5.4 9 C 5.65 8.37 6.34 8.14 7 8 C 8.06 7.77 8.95 7.76 10 8 C 10.6 8.14 11.2 8.42 11.4 9 C 11.76 10.02 11.4 10.92 11.4 12 L 5.4 12 Z" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 12.6 12 C 12.6 10.92 12.24 10.02 12.6 9 C 12.8 8.42 13.4 8.14 14 8 C 15.05 7.76 15.94 7.77 17 8 C 17.66 8.14 18.35 8.37 18.6 9 C 19 10 18.6 10.92 18.6 12 L 12.6 12 Z" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 1.8 12.2 L 22.2 12.2 L 23 18.8 L 1 18.8 L 1.8 12.2 Z" stroke-width="1.48" data-scale="0.8" />
+  <path d="M 1.8 14.6 C 3.67 14.96 5.09 15.6 7 15.6 C 8.84 15.6 10.16 14.6 12 14.6 C 13.84 14.6 15.16 15.6 17 15.6 C 18.98 15.6 20.46 14.96 22.4 14.6" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 8 16.6 L 7.4 18.4" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 15.4 16.8 L 16 18.4" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 2.8 19 L 2.8 21.8" stroke-width="1.48" data-scale="0.8" />
+  <path d="M 21.2 19 L 21.2 21.8" stroke-width="1.48" data-scale="0.8" />
+</svg>

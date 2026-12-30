@@ -18,3 +18,10 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  fonts:
+    - family: Geist
+      fonts:
+        - asset: fonts/Geist.ttf
+    - family: GeistMono
+      fonts:
+        - asset: fonts/GeistMono.ttf

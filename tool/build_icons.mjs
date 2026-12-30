@@ -1,18 +1,18 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { Worker, isMainThread, parentPort } from 'node:worker_threads';
+import { generatePreviewHtml } from './preview_template.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const SVG_DIR = path.join(ROOT, 'assets', 'svg');
 const SVG_OUTLINED_DIR = path.join(ROOT, 'assets', 'svg_outlined');
 const FONT_DIR = path.join(ROOT, 'fonts');
-const FONT_PATH = path.join(FONT_DIR, 'soft_icons.ttf');
-const DART_OUT_PATH = path.join(ROOT, 'lib', 'src', 'soft_icons_data.dart');
 const CAT_PATH = path.join(ROOT, 'assets', 'categories.json');
 const PREVIEW_HTML_PATH = path.join(ROOT, 'preview.html');
 
-const FONT_FAMILY = 'SoftIcons';
 const VIEWBOX_SIZE = 24;
 const UPEM = 1024;
 const ASCENT = 896;
@@ -135,6 +135,60 @@ function sampleArc(x1, y1, rx, ry, xAxisRotDeg, largeArcFlag, sweepFlag, x2, y2,
     });
   }
   return pts;
+}
+
+/**
+ * Rewrites rounded corners in path data. `keep` is how much of each corner
+ * radius survives: 1 leaves the path alone, 0 makes every corner a true point.
+ * Only curves that round off a straight edge count as corners; real curves
+ * (a smile, a wave, a circle) are never touched.
+ */
+function tightenCorners(d, keep) {
+  const segs = [];
+  let cx = 0, cy = 0, sx = 0, sy = 0;
+  for (const m of d.matchAll(/([MLQCAZHVST])([^MLQCAZHVST]*)/g)) {
+    const n = (m[2].match(/[-+]?(?:\d+\.?\d*|\.\d+)/g) ?? []).map(Number);
+    const size = { M: 2, L: 2, Q: 4, C: 6, A: 7, Z: 0 }[m[1]];
+    if (size === undefined) return d; // shorthand commands are not used by our artwork
+    for (let i = 0; i < Math.max(1, size ? n.length / size : 1); i++) {
+      const v = n.slice(i * size, (i + 1) * size);
+      const end = size ? { x: v[size - 2], y: v[size - 1] } : { x: sx, y: sy };
+      segs.push({ cmd: m[1] === 'M' && i > 0 ? 'L' : m[1], v, from: { x: cx, y: cy }, end });
+      if (m[1] === 'M' && i === 0) { sx = end.x; sy = end.y; }
+      cx = end.x; cy = end.y;
+    }
+  }
+  const straight = (seg) => seg && (seg.cmd === 'L' || seg.cmd === 'Z') && Math.hypot(seg.end.x - seg.from.x, seg.end.y - seg.from.y) > 0.05;
+  const aligned = (a, b, c, e) => {
+    const u = Math.atan2(b.y - a.y, b.x - a.x), w = Math.atan2(e.y - c.y, e.x - c.x);
+    return Math.abs(Math.atan2(Math.sin(u - w), Math.cos(u - w))) < 0.2;
+  };
+  const out = segs.map((seg, i) => {
+    if (seg.cmd !== 'Q') return `${seg.cmd} ${seg.v.join(' ')}`;
+    const ctrl = { x: seg.v[0], y: seg.v[1] };
+    const legA = Math.hypot(ctrl.x - seg.from.x, ctrl.y - seg.from.y);
+    const legB = Math.hypot(seg.end.x - ctrl.x, seg.end.y - ctrl.y);
+    // Neighbours wrap around closed subpaths.
+    let first = i;
+    while (first > 0 && segs[first].cmd !== 'M') first--;
+    let last = i;
+    while (last + 1 < segs.length && segs[last + 1].cmd !== 'M') last++;
+    const closed = segs[last].cmd === 'Z';
+    const zero = (q) => q.cmd === 'Z' && !straight(q);
+    let prev = segs[i - 1];
+    if (prev?.cmd === 'M' && closed) prev = zero(segs[last]) ? segs[last - 1] : segs[last];
+    let next = segs[i + 1];
+    if (next && zero(next)) next = segs[first + 1];
+    const touches =
+      (straight(prev) && aligned(prev.from, prev.end, seg.from, ctrl)) ||
+      (straight(next) && aligned(next.from, next.end, ctrl, seg.end));
+    if (!touches || Math.max(legA, legB) > 4.3 || Math.min(legA, legB) < 0.05) return `Q ${seg.v.join(' ')}`;
+    const mix = (p) => `${ctrl.x + (p.x - ctrl.x) * keep} ${ctrl.y + (p.y - ctrl.y) * keep}`;
+    return keep === 0
+      ? `L ${ctrl.x} ${ctrl.y} L ${seg.end.x} ${seg.end.y}`
+      : `L ${mix(seg.from)} Q ${ctrl.x} ${ctrl.y} ${mix(seg.end)} L ${seg.end.x} ${seg.end.y}`;
+  });
+  return out.join(' ');
 }
 
 function pathToSubpaths(d) {
@@ -313,6 +367,13 @@ function rectToSubpath(x, y, w, h, rx = 0, ry = 0) {
   return pathToSubpaths(d)[0];
 }
 
+/** Rect radius for a style; true pills (a toggle, a mic) always stay pills. */
+function cornerRadius(attrs, keep = 1) {
+  const rx = parseFloat(attrs.rx || 0);
+  const half = Math.min(parseFloat(attrs.width || 0), parseFloat(attrs.height || 0)) / 2;
+  return rx >= half * 0.92 ? rx : rx * keep;
+}
+
 function parseSvgElements(svgText, opts = {}) {
   const rootMatch = svgText.match(/<svg\b([^>]*)>/i);
   const rootAttrs = rootMatch ? parseAttrs(rootMatch[1]) : {};
@@ -326,26 +387,46 @@ function parseSvgElements(svgText, opts = {}) {
       ? Math.max(0.58, strokeOverride / (baseStrokeWidth || 1.85))
       : 1;
 
+  // <mask> children painted black become cut-outs for the <g mask="url(#id)"> they
+  // are applied to (white children are just the mask's backdrop).
+  const masks = {};
+  let maskDef = null;
+  let groupMask = null;
+
   const elements = [];
-  const tagRe = /<(path|circle|ellipse|rect|line|polyline|polygon)\b([^>]*)\/?>/gi;
+  const tagRe = /<(\/?)(path|circle|ellipse|rect|line|polyline|polygon|mask|g)\b([^>]*)\/?>/gi;
   let m;
   while ((m = tagRe.exec(svgText)) !== null) {
-    const tag = m[1].toLowerCase();
-    const attrs = parseAttrs(m[2]);
+    const closing = m[1] === '/';
+    const tag = m[2].toLowerCase();
+    const attrs = parseAttrs(m[3]);
+    if (tag === 'mask') {
+      maskDef = closing ? null : (masks[attrs.id] = []);
+      continue;
+    }
+    if (tag === 'g') {
+      groupMask = closing ? null : attrs.mask?.match(/#([\w-]+)/)?.[1] ?? null;
+      continue;
+    }
+    if (maskDef && (attrs.fill === 'white' || attrs.stroke === 'white')) continue;
     const stroke = attrs['stroke'] ?? defaultStroke;
     const fill = attrs['fill'] ?? defaultFill;
     const rawStrokeWidth = parseFloat(attrs['stroke-width'] ?? baseStrokeWidth);
+    // Detailed artwork marks its finer lines with data-scale, so they stay finer in every weight.
+    const scale = parseFloat(attrs['data-scale'] ?? 1);
     const strokeWidth =
       isOutlineRoot && strokeOverride !== null && stroke !== 'none'
-        ? strokeOverride
+        ? maskDef
+          ? rawStrokeWidth - (baseStrokeWidth - strokeOverride) // keep the visible gap constant
+          : strokeOverride * scale
         : rawStrokeWidth;
 
     let subpaths = [];
     if (tag === 'path' && attrs.d) {
-      subpaths = pathToSubpaths(attrs.d);
+      subpaths = pathToSubpaths(opts.corner === undefined ? attrs.d : tightenCorners(attrs.d, opts.corner));
     } else if (tag === 'circle') {
       let r = parseFloat(attrs.r || 0);
-      const isTinyDot = fill !== 'none' && stroke === 'none' && r <= 1.6;
+      const isTinyDot = !maskDef && fill !== 'none' && stroke === 'none' && r <= 1.6;
       if (isTinyDot && dotScale !== 1) r *= dotScale;
       subpaths = [circleToSubpath(parseFloat(attrs.cx || 0), parseFloat(attrs.cy || 0), r)];
     } else if (tag === 'ellipse') {
@@ -357,8 +438,8 @@ function parseSvgElements(svgText, opts = {}) {
           parseFloat(attrs.y || 0),
           parseFloat(attrs.width || 0),
           parseFloat(attrs.height || 0),
-          parseFloat(attrs.rx || 0),
-          parseFloat(attrs.ry || 0)
+          cornerRadius(attrs, opts.corner),
+          cornerRadius(attrs, opts.corner)
         ),
       ];
     } else if (tag === 'line') {
@@ -378,13 +459,13 @@ function parseSvgElements(svgText, opts = {}) {
       subpaths = [{ pts, closed: tag === 'polygon' }];
     }
 
-    elements.push({ subpaths, stroke, fill, strokeWidth });
+    (maskDef ?? elements).push({ tag, subpaths, stroke, fill, strokeWidth, scale, mask: groupMask });
   }
-  return elements;
+  return { elements, masks };
 }
 
 // ---------------------------------------------------------------------------
-// 2. Geometry Helpers: Stroke Expansion (Round Caps + Round Joins) & Winding
+// 2. Geometry: Stroke Expansion (round caps + round joins) & Boolean Union
 // ---------------------------------------------------------------------------
 
 function dedupe(pts, closed = false, eps = 1e-4) {
@@ -394,7 +475,7 @@ function dedupe(pts, closed = false, eps = 1e-4) {
       out.push(p);
     }
   }
-  if (closed && out.length > 1 && Math.hypot(out[0].x - out[out.length - 1].x, out[0].y - out[out.length - 1].y) <= eps) {
+  while (closed && out.length > 1 && Math.hypot(out[0].x - out[out.length - 1].x, out[0].y - out[out.length - 1].y) <= eps) {
     out.pop();
   }
   return out;
@@ -410,291 +491,685 @@ function signedArea(pts) {
   return a / 2;
 }
 
-function pointInPoly(pt, poly) {
-  let inside = false;
-  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    const xi = poly[i].x, yi = poly[i].y;
-    const xj = poly[j].x, yj = poly[j].y;
-    const intersect = (yi > pt.y) !== (yj > pt.y) && pt.x < ((xj - xi) * (pt.y - yi)) / (yj - yi + 1e-12) + xi;
-    if (intersect) inside = !inside;
-  }
-  return inside;
-}
-
-function normalize(vx, vy) {
-  const len = Math.hypot(vx, vy) || 1;
-  return { x: vx / len, y: vy / len };
-}
-
-function arcPoints(cx, cy, r, startAngle, endAngle, steps = 10) {
+/** Points of an arc around `p` from angle a0, turning by `delta` (inclusive). */
+function arcAround(p, r, a0, delta, maxStep = 0.16) {
+  const steps = Math.max(1, Math.ceil(Math.abs(delta) / maxStep));
   const pts = [];
-  for (let i = 0; i <= steps; i++) {
-    const a = startAngle + ((endAngle - startAngle) * i) / steps;
-    pts.push({ x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) });
+  for (let s = 0; s <= steps; s++) {
+    const a = a0 + (delta * s) / steps;
+    pts.push({ x: p.x + Math.cos(a) * r, y: p.y + Math.sin(a) * r });
   }
   return pts;
 }
 
-function offsetAngleDelta(a0, a1) {
-  let d = a1 - a0;
-  while (d > Math.PI) d -= 2 * Math.PI;
-  while (d < -Math.PI) d += 2 * Math.PI;
-  return d;
-}
-
 /**
- * Computes left/right parallel offset points along a polyline with smooth round
- * joins on convex corners and clamped miter joins on concave corners.
+ * Walks one side of a polyline at distance `hw` (always the side of the normal
+ * (dy, -dx), i.e. visually LEFT of travel). Outer corners get a round join;
+ * inner corners pivot through the centre point. That makes the outline exactly
+ * the sum of same-winding segment quads + join wedges, so the non-zero rule
+ * always yields the true stroke, however tight the bend is.
  */
-function buildOffsetSide(pts, closed, hw, sideSign) {
-  // sideSign = +1 -> right normal (-dy, dx) in y-down
-  // sideSign = -1 -> left normal (dy, -dx) in y-down
+function offsetSide(pts, closed, hw, joinStyle = 'round') {
   const n = pts.length;
-  const segNormal = (i) => {
+  const segCount = closed ? n : n - 1;
+  const normals = [];
+  for (let i = 0; i < segCount; i++) {
     const a = pts[i];
     const b = pts[(i + 1) % n];
-    const t = normalize(b.x - a.x, b.y - a.y);
-    return { x: -t.y * sideSign, y: t.x * sideSign };
-  };
+    const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+    normals.push({ x: (b.y - a.y) / len, y: -(b.x - a.x) / len });
+  }
+  const at = (p, nrm) => ({ x: p.x + nrm.x * hw, y: p.y + nrm.y * hw });
 
   const out = [];
-  const count = closed ? n : n;
-  for (let i = 0; i < count; i++) {
-    const p = pts[i];
-    if (!closed && i === 0) {
-      const nr = segNormal(0);
-      out.push({ x: p.x + nr.x * hw, y: p.y + nr.y * hw });
-      continue;
-    }
-    if (!closed && i === n - 1) {
-      const nl = segNormal(n - 2);
-      out.push({ x: p.x + nl.x * hw, y: p.y + nl.y * hw });
-      continue;
-    }
-
-    const n0 = segNormal((i - 1 + n) % n);
-    const n1 = segNormal(i);
-    const cross = n0.x * n1.y - n0.y * n1.x;
-    const dot = Math.max(-1, Math.min(1, n0.x * n1.x + n0.y * n1.y));
-    const ang = Math.acos(dot);
-
-    if (ang < 0.04) {
-      const m = normalize(n0.x + n1.x, n0.y + n1.y);
-      out.push({ x: p.x + m.x * hw, y: p.y + m.y * hw });
-    } else if (cross * sideSign > 0) {
-      // Convex side -> smooth round join arc
-      const a0 = Math.atan2(n0.y, n0.x);
-      const a1 = Math.atan2(n1.y, n1.x);
-      const delta = offsetAngleDelta(a0, a1);
-      const steps = Math.max(2, Math.ceil(Math.abs(delta) / 0.25));
-      for (let s = 0; s <= steps; s++) {
-        const a = a0 + (delta * s) / steps;
-        out.push({ x: p.x + Math.cos(a) * hw, y: p.y + Math.sin(a) * hw });
+  for (let i = 0; i < n; i++) {
+    if (!closed && i === 0) { out.push(at(pts[0], normals[0])); continue; }
+    if (!closed && i === n - 1) { out.push(at(pts[i], normals[n - 2])); continue; }
+    const n0 = normals[(i - 1 + segCount) % segCount];
+    const n1 = normals[i];
+    const turn = Math.atan2(n0.x * n1.y - n0.y * n1.x, n0.x * n1.x + n0.y * n1.y);
+    if (Math.abs(turn) < 0.04) {
+      const m = Math.hypot(n0.x + n1.x, n0.y + n1.y);
+      out.push(at(pts[i], { x: (n0.x + n1.x) / m, y: (n0.y + n1.y) / m }));
+    } else if (turn > 0) {
+      if (joinStyle === 'miter') {
+        const ratio = 1 / Math.max(Math.cos(turn / 2), 1e-3);
+        const m = Math.hypot(n0.x + n1.x, n0.y + n1.y) || 1;
+        if (ratio <= 2.4) out.push(at(pts[i], { x: ((n0.x + n1.x) / m) * ratio, y: ((n0.y + n1.y) / m) * ratio }));
+        else out.push(at(pts[i], n0), at(pts[i], n1)); // needle tips are bevelled
+      } else {
+        out.push(...arcAround(pts[i], hw, Math.atan2(n0.y, n0.x), turn));
       }
     } else {
-      // Concave side -> safe miter bisector
-      const bx = n0.x + n1.x;
-      const by = n0.y + n1.y;
-      const blen = Math.hypot(bx, by);
-      if (blen < 1e-4) {
-        out.push({ x: p.x + n0.x * hw, y: p.y + n0.y * hw });
-      } else {
-        const ux = bx / blen;
-        const uy = by / blen;
-        const proj = ux * n0.x + uy * n0.y;
-        const miterLen = Math.min(hw / Math.max(proj, 0.35), hw * 1.45);
-        out.push({ x: p.x + ux * miterLen, y: p.y + uy * miterLen });
-      }
+      out.push(at(pts[i], n0), pts[i], at(pts[i], n1));
     }
   }
   return out;
 }
 
-/**
- * Simple self-intersection cleanup for tight concave bends on closed rings.
- */
-function pruneShortBacktracks(pts) {
-  let out = dedupe(pts, true, 0.01);
-  if (out.length < 4) return out;
-  // Smooth tiny zigzags caused by sharp concave corners
-  let changed = true;
-  let guard = 0;
-  while (changed && guard++ < 6 && out.length >= 4) {
-    changed = false;
-    const next = [];
-    const n = out.length;
-    for (let i = 0; i < n; i++) {
-      const prev = out[(i - 1 + n) % n];
-      const curr = out[i];
-      const nxt = out[(i + 1) % n];
-      const v1 = normalize(curr.x - prev.x, curr.y - prev.y);
-      const v2 = normalize(nxt.x - curr.x, nxt.y - curr.y);
-      if (v1.x * v2.x + v1.y * v2.y < -0.82) {
-        changed = true;
-        continue;
-      }
-      next.push(curr);
-    }
-    out = dedupe(next, true, 0.01);
-  }
-  return out;
-}
-
-function expandStroke(subpath, strokeWidth) {
+/** Expands a stroked subpath into rings meant for the non-zero fill rule. */
+function expandStroke(subpath, strokeWidth, styleOpts = {}) {
+  const capStyle = styleOpts.capStyle ?? 'round';
+  const joinStyle = styleOpts.joinStyle ?? 'round';
   const hw = strokeWidth / 2;
   const pts = dedupe(subpath.pts, subpath.closed);
   if (pts.length === 0) return [];
   if (pts.length === 1) {
-    // Dot
-    return [circleToSubpath(pts[0].x, pts[0].y, hw, 24).pts];
+    if (capStyle === 'square') {
+      const p = pts[0];
+      return [[
+        { x: p.x - hw, y: p.y - hw },
+        { x: p.x + hw, y: p.y - hw },
+        { x: p.x + hw, y: p.y + hw },
+        { x: p.x - hw, y: p.y + hw },
+      ]];
+    }
+    return [arcAround(pts[0], hw, 0, Math.PI * 2).slice(0, -1)];
   }
 
+  const back = pts.slice().reverse();
   if (subpath.closed && pts.length >= 3) {
-    // Ensure centerline is CCW in math (negative signedArea in y-down = outer normal is sideSign +1)
-    let area = signedArea(pts);
-    const oriented = area < 0 ? pts.slice().reverse() : pts;
-    // With area > 0 in y-down: segNormal(+1) points OUTWARD, segNormal(-1) points INWARD
-    const outer = pruneShortBacktracks(buildOffsetSide(oriented, true, hw, +1));
-    const inner = pruneShortBacktracks(buildOffsetSide(oriented, true, hw, -1));
-    // Return as two SVG contours: outer (CW in y-down) + inner (opposite winding)
-    // TTF exporter enforces exact TrueType winding per outer/hole contour.
-    return [
-      { pts: outer, role: 'outer' },
-      { pts: inner.reverse(), role: 'hole' },
-    ];
+    return [offsetSide(pts, true, hw, joinStyle), offsetSide(back, true, hw, joinStyle)];
   }
 
-  // Open stroke with round caps
-  const sideR = buildOffsetSide(pts, false, hw, +1);
-  const sideL = buildOffsetSide(pts, false, hw, -1);
-
-  const endP = pts[pts.length - 1];
-  const endDir = normalize(endP.x - pts[pts.length - 2].x, endP.y - pts[pts.length - 2].y);
-  const endRightA = Math.atan2(endDir.x, -endDir.y); // normal (+1) = (-dy, dx)
-  const endLeftA = Math.atan2(-endDir.x, endDir.y);
-  const endCap = arcPoints(endP.x, endP.y, hw, endRightA, endRightA + offsetAngleDelta(endRightA, endLeftA), 12);
-  // Make sure cap goes around the FRONT (dot with endDir > 0)
-  const midEnd = endCap[Math.floor(endCap.length / 2)];
-  const endCapFixed =
-    (midEnd.x - endP.x) * endDir.x + (midEnd.y - endP.y) * endDir.y >= 0
-      ? endCap
-      : arcPoints(
-          endP.x,
-          endP.y,
-          hw,
-          endRightA,
-          endRightA + (offsetAngleDelta(endRightA, endLeftA) >= 0 ? offsetAngleDelta(endRightA, endLeftA) - 2 * Math.PI : offsetAngleDelta(endRightA, endLeftA) + 2 * Math.PI),
-          12
-        );
-
-  const startP = pts[0];
-  const startDir = normalize(pts[1].x - startP.x, pts[1].y - startP.y);
-  const startLeftA = Math.atan2(startDir.y, -startDir.x); // wait: normal (-1) = (dy, -dx)
-  const startRightA = Math.atan2(startDir.x, -startDir.y); // normal (+1) = (-dy, dx)
-  let sLeftA = Math.atan2(-startDir.x, startDir.y);
-  let sDelta = offsetAngleDelta(sLeftA, startRightA);
-  let startCap = arcPoints(startP.x, startP.y, hw, sLeftA, sLeftA + sDelta, 12);
-  const midStart = startCap[Math.floor(startCap.length / 2)];
-  if ((midStart.x - startP.x) * -startDir.x + (midStart.y - startP.y) * -startDir.y < 0) {
-    sDelta = sDelta >= 0 ? sDelta - 2 * Math.PI : sDelta + 2 * Math.PI;
-    startCap = arcPoints(startP.x, startP.y, hw, sLeftA, sLeftA + sDelta, 12);
-  }
-
-  const combined = dedupe([
-    ...sideR,
-    ...endCapFixed.slice(1, -1),
-    ...sideL.reverse(),
-    ...startCap.slice(1, -1),
-  ], true, 0.005);
-
-  return [{ pts: combined, role: 'outer' }];
+  const cap = (from, to) => {
+    if (capStyle === 'square') {
+      const dx = to.x - from.x;
+      const dy = to.y - from.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const tx = (dx / len) * hw;
+      const ty = (dy / len) * hw;
+      const nx = -ty;
+      const ny = tx;
+      return [{ x: to.x - nx + tx, y: to.y - ny + ty }, { x: to.x + nx + tx, y: to.y + ny + ty }];
+    }
+    return arcAround(to, hw, Math.atan2(-(to.x - from.x), to.y - from.y), Math.PI).slice(1, -1);
+  };
+  return [[
+    ...offsetSide(pts, false, hw, joinStyle),
+    ...cap(pts[pts.length - 2], pts[pts.length - 1]),
+    ...offsetSide(back, false, hw, joinStyle),
+    ...cap(pts[1], pts[0]),
+  ]];
 }
 
-function classifyContoursForFill(rawPolys) {
-  const polys = rawPolys
-    .map((p) => dedupe(p, true, 0.005))
-    .filter((p) => p.length >= 3 && Math.abs(signedArea(p)) > 0.01);
+/** Deterministic PRNG (Mulberry32) seeded from a string. */
+function hashSeed(str) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return () => {
+    h = (h + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(h ^ (h >>> 15), 1 | h);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
 
-  return polys.map((poly, idx) => {
-    const sample = poly[0];
-    let depth = 0;
-    for (let j = 0; j < polys.length; j++) {
-      if (j === idx) continue;
-      if (Math.abs(signedArea(polys[j])) > Math.abs(signedArea(poly)) && pointInPoly(sample, polys[j])) {
-        depth++;
+/** Smooth hand-drawn drift: one slow wave field per icon, so joints stay joined. */
+function sketchField(seedText, amp) {
+  const rand = hashSeed(seedText);
+  const waves = Array.from({ length: 4 }, () => {
+    const dir = rand() * Math.PI * 2;
+    const freq = (Math.PI * 2) / (7.5 + rand() * 6);
+    return { kx: Math.cos(dir) * freq, ky: Math.sin(dir) * freq, px: rand() * 6.28, py: rand() * 6.28 };
+  });
+  return (p) => {
+    let dx = 0;
+    let dy = 0;
+    for (const w of waves) {
+      const a = p.x * w.kx + p.y * w.ky;
+      dx += Math.sin(a + w.px);
+      dy += Math.sin(a + w.py);
+    }
+    return { x: p.x + (dx * amp) / 2, y: p.y + (dy * amp) / 2 };
+  };
+}
+
+/** Splits long segments so a bend can be applied along them. */
+function subdivide(sp, maxLen) {
+  const pts = [];
+  const n = sp.pts.length;
+  for (let i = 0; i < (sp.closed ? n : n - 1); i++) {
+    const a = sp.pts[i];
+    const b = sp.pts[(i + 1) % n];
+    const steps = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / maxLen));
+    for (let s = 0; s < steps; s++) pts.push({ x: a.x + ((b.x - a.x) * s) / steps, y: a.y + ((b.y - a.y) * s) / steps });
+  }
+  if (!sp.closed) pts.push(sp.pts[n - 1]);
+  return { pts, closed: sp.closed };
+}
+
+/** Draws centre lines as connected one-pixel paths on an N x N grid. */
+function svgToPixelContours(svgText, gridSize) {
+  const cellSize = VIEWBOX_SIZE / gridSize;
+  const grid = Array.from({ length: gridSize }, () => new Uint8Array(gridSize));
+  const { elements, masks } = parseSvgElements(svgText);
+  const set = (layer, col, row) => {
+    if (row >= 0 && row < gridSize && col >= 0 && col < gridSize) layer[row][col] = 1;
+  };
+  const plot = (el) => {
+    const layer = Array.from({ length: gridSize }, () => new Uint8Array(gridSize));
+    if (isPainted(el.fill)) {
+      let hit = false;
+      const { w, h } = boundsOf(el.subpaths[0].pts);
+      const isDot = Math.max(w, h) < 3.4; // a dot is exactly one pixel
+      for (let row = 0; row < gridSize && !isDot; row++) {
+        for (let col = 0; col < gridSize; col++) {
+          const at = { x: (col + 0.5) * cellSize, y: (row + 0.5) * cellSize };
+          let inside = false;
+          for (const sp of el.subpaths) if (pointInPolygon(at, sp.pts)) inside = !inside;
+          if (inside) { layer[row][col] = 1; hit = true; }
+        }
+      }
+      if (!hit) {
+        const pts = el.subpaths[0].pts;
+        const mean = (k) => pts.reduce((sum, p) => sum + p[k], 0) / pts.length;
+        set(layer, Math.floor(mean('x') / cellSize), Math.floor(mean('y') / cellSize));
       }
     }
-    return { pts: poly, role: depth % 2 === 0 ? 'outer' : 'hole' };
-  });
+    if (isPainted(el.stroke)) {
+      for (const sp of el.subpaths) {
+        const cells = [];
+        const dense = subdivide(sp, 0.12);
+        for (const p of sp.closed ? [...dense.pts, dense.pts[0]] : dense.pts) {
+          const c = { col: Math.floor(p.x / cellSize + 1e-6), row: Math.floor(p.y / cellSize + 1e-6) };
+          const last = cells[cells.length - 1];
+          if (last && last.col === c.col && last.row === c.row) continue;
+          // Fill the elbow of diagonal steps so slanted lines look as heavy as straight ones.
+          if (last && last.col !== c.col && last.row !== c.row) cells.push({ col: c.col, row: last.row });
+          cells.push(c);
+        }
+        for (const c of cells) set(layer, c.col, c.row);
+      }
+    }
+    return layer;
+  };
+  const cutRegions = new Map(Object.entries(masks).map(([id, els]) => [id, els.flatMap((el) => elementRegions(el))]));
+  for (const regions of cutRegions.values()) regions.forEach(indexRegion);
+  for (const el of elements) {
+    const layer = plot(el);
+    const cuts = cutRegions.get(el.mask) ?? [];
+    for (let row = 0; row < gridSize; row++) {
+      for (let col = 0; col < gridSize; col++) {
+        if (!layer[row][col]) continue;
+        const x = ((col + 0.5) / gridSize) * UPEM;
+        const y = ASCENT - ((row + 0.5) / gridSize) * UPEM;
+        if (!cuts.some((c) => regionContains(c, x, y))) grid[row][col] = 1;
+      }
+    }
+  }
+  return traceGrid(grid);
 }
 
-function simplifyContour(pts, tol = 0.018) {
-  // Remove nearly collinear points to keep TTF crisp and compact
-  const n = pts.length;
-  if (n <= 4) return pts;
-  const out = [];
-  for (let i = 0; i < n; i++) {
-    const prev = out.length > 0 ? out[out.length - 1] : pts[n - 1];
-    const curr = pts[i];
-    const nxt = pts[(i + 1) % n];
-    const dx = nxt.x - prev.x;
-    const dy = nxt.y - prev.y;
-    const len = Math.hypot(dx, dy);
-    if (len < 1e-4) continue;
-    const dist = Math.abs(dy * curr.x - dx * curr.y + nxt.x * prev.y - nxt.y * prev.x) / len;
-    if (dist > tol) out.push(curr);
+/** Traces filled grid cells into square contours. */
+function traceGrid(grid) {
+  const gridSize = grid.length;
+  const cell = UPEM / gridSize;
+  // Emit boundary edges around filled pixels (CW outer, CCW hole in font coords)
+  const dirEdges = new Map(); // "x,y" -> list of [nx, ny]
+  const addEdge = (x1, y1, x2, y2) => {
+    const k = `${x1},${y1}`;
+    if (!dirEdges.has(k)) dirEdges.set(k, []);
+    dirEdges.get(k).push([x2, y2]);
+  };
+  const filled = (r, c) => r >= 0 && r < gridSize && c >= 0 && c < gridSize && grid[r][c] === 1;
+  for (let r = 0; r < gridSize; r++) {
+    for (let c = 0; c < gridSize; c++) {
+      if (!grid[r][c]) continue;
+      if (!filled(r - 1, c)) addEdge(c, r, c + 1, r);       // top -> right
+      if (!filled(r, c + 1)) addEdge(c + 1, r, c + 1, r + 1); // right -> down
+      if (!filled(r + 1, c)) addEdge(c + 1, r + 1, c, r + 1); // bottom -> left
+      if (!filled(r, c - 1)) addEdge(c, r + 1, c, r);       // left -> up
+    }
   }
-  return out.length >= 3 ? out : pts;
+  const out = [];
+  for (const [startKey, list] of dirEdges) {
+    while (list.length > 0) {
+      const [sx, sy] = startKey.split(',').map(Number);
+      let [cx, cy] = [sx, sy];
+      const [nx0, ny0] = list.pop();
+      const raw = [{ x: sx, y: sy }];
+      let prevDx = nx0 - sx;
+      let prevDy = ny0 - sy;
+      cx = nx0;
+      cy = ny0;
+      let guard = 0;
+      while ((cx !== sx || cy !== sy) && guard++ < 2000) {
+        const nextList = dirEdges.get(`${cx},${cy}`);
+        if (!nextList || nextList.length === 0) break;
+        // Prefer straight continuation or right turn to keep loops simple
+        let pickIdx = 0;
+        if (nextList.length > 1) {
+          const found = nextList.findIndex(([tx, ty]) => (tx - cx) === prevDx && (ty - cy) === prevDy);
+          if (found !== -1) pickIdx = found;
+        }
+        const [tx, ty] = nextList.splice(pickIdx, 1)[0];
+        const dx = tx - cx;
+        const dy = ty - cy;
+        if (dx !== prevDx || dy !== prevDy) raw.push({ x: cx, y: cy });
+        prevDx = dx;
+        prevDy = dy;
+        cx = tx;
+        cy = ty;
+      }
+      if (raw.length >= 4) {
+        const pts = raw.map((p) => ({
+          x: Math.round(p.x * cell),
+          y: Math.round(ASCENT - p.y * cell),
+        }));
+        if (Math.abs(signedArea(pts)) > 16) out.push({ pts });
+      }
+    }
+  }
+  return out;
+}
+
+
+const SNAP = 32; // vertices are welded on a 1/32 font-unit grid
+
+function ringsToRegion(rings, rule) {
+  const edges = [];
+  for (const ring of rings) {
+    const q = ring.map((p) => ({
+      x: Math.round((p.x / VIEWBOX_SIZE) * UPEM * SNAP) / SNAP,
+      y: Math.round((ASCENT - (p.y / VIEWBOX_SIZE) * UPEM) * SNAP) / SNAP,
+    }));
+    for (let i = 0; i < q.length; i++) {
+      const a = q[i];
+      const b = q[(i + 1) % q.length];
+      if (a.x !== b.x || a.y !== b.y) edges.push({ a, b });
+    }
+  }
+  return { edges, rule };
+}
+
+const BAND = 8; // font units per row of the edge lookup below
+
+/** Groups a region's edges by the rows they span, so point tests stay cheap. */
+function indexRegion(region) {
+  region.bands = new Map();
+  for (const edge of region.edges) {
+    const lo = Math.floor(Math.min(edge.a.y, edge.b.y) / BAND);
+    const hi = Math.floor(Math.max(edge.a.y, edge.b.y) / BAND);
+    for (let row = lo; row <= hi; row++) {
+      if (!region.bands.has(row)) region.bands.set(row, []);
+      region.bands.get(row).push(edge);
+    }
+  }
+}
+
+function regionContains(region, x, y) {
+  let w = 0;
+  for (const { a, b } of region.bands.get(Math.floor(y / BAND)) ?? []) {
+    if (a.y > y === b.y > y) continue;
+    if (a.x + ((y - a.y) / (b.y - a.y)) * (b.x - a.x) > x) w += b.y > a.y ? 1 : -1;
+  }
+  return region.rule === 'evenodd' ? w % 2 !== 0 : w !== 0;
+}
+
+/** Splits edges where they cross or touch, welded to the grid. Returns true if any edge changed. */
+function splitEdges(regions) {
+  const edges = [];
+  regions.forEach((r) => {
+    for (const { a, b, settled } of r.edges) {
+      edges.push({
+        a, b, r, settled, t: [1],
+        x0: Math.min(a.x, b.x), x1: Math.max(a.x, b.x),
+        y0: Math.min(a.y, b.y), y1: Math.max(a.y, b.y),
+      });
+    }
+    r.edges = [];
+  });
+  edges.sort((p, q) => p.x0 - q.x0);
+
+  const touch = (e, p) => {
+    const dx = e.b.x - e.a.x;
+    const dy = e.b.y - e.a.y;
+    const t = ((p.x - e.a.x) * dx + (p.y - e.a.y) * dy) / (dx * dx + dy * dy);
+    if (t <= 0 || t >= 1) return;
+    if (Math.hypot(e.a.x + t * dx - p.x, e.a.y + t * dy - p.y) < 0.7 / SNAP) e.t.push(t);
+  };
+  for (let i = 0; i < edges.length; i++) {
+    const e = edges[i];
+    for (let j = i + 1; j < edges.length && edges[j].x0 <= e.x1 + 0.05; j++) {
+      const f = edges[j];
+      // Two edges the previous pass left alone cannot affect each other now.
+      if ((e.settled && f.settled) || f.y0 > e.y1 + 0.05 || f.y1 < e.y0 - 0.05) continue;
+      touch(e, f.a); touch(e, f.b); touch(f, e.a); touch(f, e.b);
+      const rx = e.b.x - e.a.x, ry = e.b.y - e.a.y;
+      const sx = f.b.x - f.a.x, sy = f.b.y - f.a.y;
+      const den = rx * sy - ry * sx;
+      if (Math.abs(den) < 1e-9) continue;
+      const qx = f.a.x - e.a.x, qy = f.a.y - e.a.y;
+      const t = (qx * sy - qy * sx) / den;
+      const u = (qx * ry - qy * rx) / den;
+      if (t > 0 && t < 1 && u >= 0 && u <= 1) e.t.push(t);
+      if (u > 0 && u < 1 && t >= 0 && t <= 1) f.t.push(u);
+    }
+  }
+
+  const snap = (v) => Math.round(v * SNAP) / SNAP;
+  let changed = false;
+  for (const e of edges) {
+    e.t.sort((p, q) => p - q);
+    let prev = e.a;
+    for (const t of e.t) {
+      const next = t === 1 ? e.b : {
+        x: snap(e.a.x + t * (e.b.x - e.a.x)),
+        y: snap(e.a.y + t * (e.b.y - e.a.y)),
+      };
+      if (next.x === prev.x && next.y === prev.y) continue;
+      const settled = prev === e.a && next === e.b;
+      if (!settled) changed = true;
+      e.r.edges.push({ a: prev, b: next, settled });
+      prev = next;
+    }
+  }
+  return changed;
+}
+
+/**
+ * Merges all shapes (minus their masks) into clean, non-overlapping contours:
+ * split every edge at every crossing, keep the pieces that separate ink from
+ * no-ink, then stitch them with ink on the right (TrueType: outer = CW).
+ */
+function mergeShapes(shapes, label) {
+  const regions = [...new Set(shapes.flatMap((s) => [s.region, ...s.cuts]))];
+  // Welding can nudge an edge across a neighbour, so settle with extra passes.
+  for (let pass = 0; pass < 6 && splitEdges(regions); pass++);
+  regions.forEach(indexRegion);
+
+  const isInk = (x, y) =>
+    shapes.some((s) => regionContains(s.region, x, y) && !s.cuts.some((c) => regionContains(c, x, y)));
+
+  // Welded points as one number each: far cheaper to look up than strings.
+  const key = (p) => (Math.round(p.x * SNAP) + 131072) * 262144 + Math.round(p.y * SNAP) + 131072;
+  const kept = [];
+  const tested = new Map();
+  for (const { a, b } of regions.flatMap((r) => r.edges)) {
+    const ka = key(a), kb = key(b);
+    const lo = Math.min(ka, kb), hi = Math.max(ka, kb);
+    if (!tested.has(lo)) tested.set(lo, new Set());
+    if (tested.get(lo).has(hi)) continue;
+    tested.get(lo).add(hi);
+    const len = Math.hypot(b.x - a.x, b.y - a.y);
+    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    const nx = ((b.y - a.y) / len) * 1e-3, ny = (-(b.x - a.x) / len) * 1e-3;
+    const right = isInk(mx + nx, my + ny);
+    const left = isInk(mx - nx, my - ny);
+    if (right && !left) kept.push({ from: ka, to: kb, a, b });
+    if (left && !right) kept.push({ from: kb, to: ka, a: b, b: a });
+  }
+
+  const outgoing = new Map();
+  const balance = new Map();
+  for (const s of kept) {
+    if (!outgoing.has(s.from)) outgoing.set(s.from, []);
+    outgoing.get(s.from).push(s);
+    balance.set(s.from, (balance.get(s.from) ?? 0) + 1);
+    balance.set(s.to, (balance.get(s.to) ?? 0) - 1);
+  }
+  // Start at loose ends (if any) so a rounding gap costs one chord, not a ring.
+  const starts = [...kept].sort((p, q) => (balance.get(q.from) > 0) - (balance.get(p.from) > 0));
+  const contours = [];
+  for (const start of starts) {
+    if (start.used) continue;
+    const ring = [];
+    let s = start;
+    let last = null;
+    while (s) {
+      s.used = true;
+      ring.push(s.a);
+      last = s;
+      const back = Math.atan2(s.a.y - s.b.y, s.a.x - s.b.x);
+      // Where contours touch, take the sharpest right turn so they stay separate.
+      const sweep = (o) => {
+        const d = Math.atan2(o.b.y - o.a.y, o.b.x - o.a.x) - back;
+        return d <= 1e-9 ? d + Math.PI * 2 : d;
+      };
+      s = (outgoing.get(s.to) ?? []).filter((o) => !o.used).sort((p, q) => sweep(p) - sweep(q))[0];
+    }
+    if (last.to !== start.from) {
+      ring.push(last.b);
+      const gap = Math.hypot(last.b.x - start.a.x, last.b.y - start.a.y);
+      if (gap > 1) console.warn(`  ! ${label}: contour left open by ${gap.toFixed(2)} units`);
+    }
+    contours.push(ring);
+  }
+  return contours;
+}
+
+/** Drops points closer than `tol` to the line through their kept neighbours. */
+function simplifyContour(pts, tol) {
+  const far = (lo, hi) => {
+    const a = pts[lo], b = pts[hi % pts.length];
+    const len = Math.hypot(b.x - a.x, b.y - a.y);
+    let best = -1, bestD = tol;
+    for (let i = lo + 1; i < hi; i++) {
+      const p = pts[i];
+      const d = len < 1e-6
+        ? Math.hypot(p.x - a.x, p.y - a.y)
+        : Math.abs((b.y - a.y) * (p.x - a.x) - (b.x - a.x) * (p.y - a.y)) / len;
+      if (d > bestD) { bestD = d; best = i; }
+    }
+    return best === -1 ? [] : [...far(lo, best), best, ...far(best, hi)];
+  };
+  let mid = 0, md = 0;
+  pts.forEach((p, i) => {
+    const d = Math.hypot(p.x - pts[0].x, p.y - pts[0].y);
+    if (d > md) { md = d; mid = i; }
+  });
+  if (!mid) return pts;
+  return [0, ...far(0, mid), mid, ...far(mid, pts.length)].map((i) => pts[i]);
+}
+
+const isPainted = (c) => Boolean(c) && c !== 'none' && c !== 'transparent';
+
+function pointInPolygon(pt, poly) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const a = poly[i];
+    const b = poly[j];
+    if (a.y > pt.y !== b.y > pt.y && pt.x < ((b.x - a.x) * (pt.y - a.y)) / (b.y - a.y) + a.x) inside = !inside;
+  }
+  return inside;
+}
+
+const boundsOf = (pts) => ({
+  w: Math.max(...pts.map((p) => p.x)) - Math.min(...pts.map((p) => p.x)),
+  h: Math.max(...pts.map((p) => p.y)) - Math.min(...pts.map((p) => p.y)),
+});
+
+/** Fill and stroke outlines of one parsed element, as mergeable regions. */
+function elementRegions(el, style = {}, width = el.strokeWidth) {
+  const regions = [];
+  const bend = (sp) => (style.bend ? { pts: subdivide(sp, 0.9).pts.map(style.bend), closed: sp.closed } : sp);
+  const move = (sp) => (style.shift ? { pts: sp.pts.map((p) => ({ x: p.x + style.shift.x, y: p.y + style.shift.y })), closed: sp.closed } : sp);
+  if (isPainted(el.fill)) regions.push(ringsToRegion(el.subpaths.map((s) => move(bend(s)).pts), 'evenodd'));
+  if (isPainted(el.stroke) && width > 0) {
+    for (const sp of el.subpaths) regions.push(ringsToRegion(expandStroke(move(bend(sp)), width, style), 'nonzero'));
+  }
+  return regions;
+}
+
+function finishContours(shapes, opts) {
+  const contours = [];
+  for (const ring of mergeShapes(shapes, opts.label ?? 'icon')) {
+    const pts = dedupe(
+      simplifyContour(ring, 0.45).map((p) => ({ x: Math.round(p.x), y: Math.round(p.y) })),
+      true
+    );
+    // Slivers under ~6x6 font units are invisible rounding leftovers.
+    if (pts.length >= 3 && Math.abs(signedArea(pts)) > 36) contours.push({ pts });
+  }
+  return contours;
 }
 
 function svgToGlyphContours(svgText, opts = {}) {
-  const elements = parseSvgElements(svgText, opts);
-  const contours = [];
-  for (const el of elements) {
-    const hasFill = el.fill && el.fill !== 'none' && el.fill !== 'transparent';
-    const hasStroke = el.stroke && el.stroke !== 'none' && el.stroke !== 'transparent' && el.strokeWidth > 0;
-    if (hasFill) {
-      const filled = classifyContoursForFill(el.subpaths.map((s) => s.pts));
-      for (const c of filled) contours.push(c);
-    }
-    if (hasStroke) {
-      for (const sp of el.subpaths) {
-        for (const c of expandStroke(sp, el.strokeWidth)) {
-          if (c.pts && c.pts.length >= 3) contours.push(c);
-        }
-      }
-    }
+  const { elements, masks } = parseSvgElements(svgText, opts);
+  const cutRegions = new Map(Object.entries(masks).map(([id, els]) => [id, els.flatMap((el) => elementRegions(el))]));
+  // Heavy weights thin their small details, or counters would clog up.
+  const widthOf = (el) => {
+    if (!opts.detailWidth || !isPainted(el.stroke)) return el.strokeWidth;
+    const { w, h } = boundsOf(el.subpaths.flatMap((s) => s.pts));
+    return Math.max(w, h) <= 6.6 ? opts.detailWidth * el.scale : el.strokeWidth;
+  };
+  const style = { capStyle: opts.capStyle, joinStyle: opts.joinStyle };
+  if (opts.sketchAmp) style.bend = sketchField(opts.seed ?? '', opts.sketchAmp);
+
+  const passes = [{ style, scale: 1 }];
+  if (opts.press) passes.push({ style: { ...style, shift: opts.press }, scale: 1 });
+  if (opts.secondLine) {
+    // A lighter second pencil pass that wanders off the first one.
+    passes.push({ style: { ...style, bend: sketchField(`${opts.seed}2`, opts.sketchAmp * 1.7) }, scale: opts.secondLine });
   }
+  const shapes = passes.flatMap(({ style: st, scale }) =>
+    elements.flatMap((el) =>
+      elementRegions(el, st, widthOf(el) * scale).map((region) => ({ region, cuts: cutRegions.get(el.mask) ?? [] }))
+    )
+  );
+  return finishContours(shapes, opts);
+}
 
-  // Convert to TrueType coordinates (y-up, UPEM=1024) and enforce CW outer / CCW hole
-  const ttContours = [];
-  for (const c of contours) {
-    const simp = simplifyContour(c.pts, 0.014);
-    let ttPts = simp.map((p) => ({
-      x: Math.round((p.x / VIEWBOX_SIZE) * UPEM),
-      y: Math.round(ASCENT - (p.y / VIEWBOX_SIZE) * UPEM),
-    }));
-    // Remove consecutive duplicate integer points
-    const cleaned = [];
-    for (const p of ttPts) {
-      if (cleaned.length === 0 || p.x !== cleaned[cleaned.length - 1].x || p.y !== cleaned[cleaned.length - 1].y) {
-        cleaned.push(p);
-      }
-    }
-    if (cleaned.length > 1 && cleaned[0].x === cleaned[cleaned.length - 1].x && cleaned[0].y === cleaned[cleaned.length - 1].y) {
-      cleaned.pop();
-    }
-    if (cleaned.length < 3) continue;
+/**
+ * Open paths that still enclose a body (a page, a cup, a cloud with an arrow
+ * through it). Solid and Duotone fill these as if they were closed.
+ */
+const FILL_OPEN = new Set([
+  'trash', 'flag', 'book', 'book_open', 'audiobook', 'book_audio', 'cloud_upload', 'cloud_download', 'takeaway_cup', 'cake', 'ice_cream',
+  'ship', 'fuel', 'cactus', 'butterfly', 'door', 'presentation', 'flask', 'test_tube', 'beaker', 'podium', 'hotel', 'bed', 'sunrise', 'sunset',
+  'brain', 'coffee', 'burger', 'printer', 'cast', 'heart_pulse', 'folder_open', 'archive', 'graduation_cap', 'store', 'gift', 'box', 'sofa',
+  'lamp', 'mushroom', 'potted_plant', 'chats', 'images', 'inbox', 'mask', 'dog', 'beer', 'clapperboard', 'popcorn', 'cinema_seat', 'truck',
+  'thumbs_up', 'thumbs_down', 'hat', 'hard_hat', 'helicopter', 'bridge', 'fuel_ev', 'cap', 'sunrise_clock', 'hand_open', 'tshirt', 'airplay',
+  'hand_point_up', 'hand_point_down', 'hand_point_left', 'hand_point_right', 'hand_wave', 'hourglass', 'speech_bubbles', 'gauge',
+  'backpack', 'picture_in_picture', 'flower', 'glove', 'truck_fast', 'scarf', 'hand_fist',
+]);
 
-    // TrueType (y-up): outer = CW (negative signed area), hole = CCW (positive signed area)
-    const area = signedArea(cleaned);
-    if (Math.abs(area) < 4) continue;
-    if (c.role === 'outer' && area > 0) cleaned.reverse();
-    if (c.role === 'hole' && area < 0) cleaned.reverse();
+/** Icons made of rings and rods: Solid thickens these instead of filling them. */
+const KEEP_LINES = new Set([
+  'search', 'zoom_in', 'zoom_out', 'search_sparkle', 'scissors', 'bicycle', 'motorcycle', 'cycling', 'key', 'glasses', 'wheelchair',
+  'at_sign', 'incognito', 'git_branch', 'git_merge', 'git_commit', 'git_pull_request', 'webhook', 'atom', 'anchor', 'steering_wheel',
+  'infinity', 'orbit', 'ring', 'scooter', 'route', 'fan', 'peace_symbol', 'link', 'compass_draft', 'braille', 'stethoscope',
+  'fishing', 'ban', 'bold', 'fan',
+]);
 
-    ttContours.push({ pts: cleaned, role: c.role });
+/** Hand-placed seams for solids whose halves would otherwise fuse; they replace the automatic gaps. */
+const SOLID_SEAMS = {
+  western: 'M 6.6 12.3 L 17.4 12.3',
+  flower: 'M 15.2 12 A 3.2 3.2 0 0 1 8.8 12 A 3.2 3.2 0 0 1 15.2 12 Z',
+  brain: 'M 12 2 L 12 22', butterfly: 'M 12 2 L 12 22', book_open: 'M 12 2 L 12 22',
+  audiobook: 'M 8.4 17.9 L 22 17.9', book_audio: 'M 8.4 17.9 L 22 17.9', podium: 'M 8.8 13.6 L 8.8 22 M 15.2 16.4 L 15.2 22',
+};
+
+/** Skip-seconds icons: a ring around digits, which must stay readable at any weight. */
+const isSeek = (name) => /^(back|forward)_\d+$/.test(name);
+
+/** Solids whose arrow crosses the body: it gets a clear outline so it stays visible. */
+const LIFTED = new Set(['cloud_upload', 'cloud_download']);
+
+/** Detailed drawings close their own shapes, so the tables above do not apply to them. */
+const isDetailed = (svgText) => svgText.includes('data-scale');
+
+/** Splits an icon into filled bodies, details inside them, and loose strokes. */
+function analyseLayers(name, svgText) {
+  const { elements, masks } = parseSvgElements(svgText);
+  const detailed = isDetailed(svgText);
+  const cutRegions = new Map(Object.entries(masks).map(([id, els]) => [id, els.flatMap((el) => elementRegions(el))]));
+  const masked = elements.some((el) => el.mask);
+  const holes = [...cutRegions.values()].flat();
+  holes.forEach(indexRegion);
+  const items = elements.flatMap((el) =>
+    (isPainted(el.fill) ? [el.subpaths] : el.subpaths.map((sp) => [sp])).map((subpaths) => {
+      const pts = subpaths.flatMap((s) => s.pts);
+      const area = Math.abs(signedArea(subpaths[0].pts));
+      const stroked = isPainted(el.stroke);
+      const xs = pts.map((p) => p.x);
+      const ys = pts.map((p) => p.y);
+      const centre = [((Math.min(...xs) + Math.max(...xs)) / 48) * UPEM, ASCENT - ((Math.min(...ys) + Math.max(...ys)) / 48) * UPEM];
+      return {
+        el: { ...el, subpaths }, part: el, pts, area,
+        // Badges and slashes sit in the gap cut out of a masked body, on top of it.
+        overlay: masked && !el.mask && (name.endsWith('_off') || holes.some((c) => regionContains(c, ...centre))),
+        body: stroked && area > 3 && (subpaths[0].closed || (!detailed && FILL_OPEN.has(name) && area > 20 && area > 0.5 * boundsOf(pts).w * boundsOf(pts).h)),
+        cuts: cutRegions.get(el.mask) ?? [],
+      };
+    })
+  );
+  // Measured along the whole line, so a divider that ends on the border still counts as inside.
+  const along = new Map(items.map((i) => [i, i.el.subpaths.flatMap((sp) => subdivide(sp, 0.4).pts)]));
+  const share = (a, b) => along.get(a).filter((p) => pointInPolygon(p, b.el.subpaths[0].pts)).length / along.get(a).length;
+  const bodies = items.filter((i) => i.body);
+  const outer = bodies.filter((b) => !bodies.some((o) => o !== b && o.overlay === b.overlay && o.area > b.area && share(b, o) > 0.9));
+  const rest = items.filter((i) => !outer.includes(i));
+  const inner = rest.filter((i) => outer.some((o) => o.overlay === i.overlay && share(i, o) > 0.55));
+  return { items, outer, inner, share, loose: rest.filter((i) => !inner.includes(i)) };
+}
+
+const filledRegion = (item) => ringsToRegion([item.el.subpaths[0].pts], 'nonzero');
+
+/** Solid: bodies become silhouettes, inner details are knocked out of them. */
+function svgToSolidContours(name, svgText, opts = {}) {
+  const { outer, inner, loose, share } = analyseLayers(name, svgText);
+  const seams = isDetailed(svgText) ? undefined : SOLID_SEAMS[name];
+  if (isSeek(name)) return svgToGlyphContours(svgText, { ...opts, strokeWidthOverride: 2.4, detailWidth: 1.5 });
+  if (outer.length === 0 || KEEP_LINES.has(name)) {
+    return svgToGlyphContours(svgText, { ...opts, strokeWidthOverride: 2.7, detailWidth: 1.9 });
   }
-  return ttContours;
+  const details = inner.map((i) => ({ overlay: i.overlay, regions: elementRegions(i.el, {}, 1.6 * Math.max(0.68, i.el.scale)) }));
+  const knockouts = [];
+  if (seams) {
+    knockouts.push(...pathToSubpaths(seams).map((sp) => ringsToRegion(expandStroke(sp, 1.4), 'nonzero')));
+  }
+  if (LIFTED.has(name)) knockouts.push(...loose.flatMap((i) => elementRegions(i.el, {}, 5)));
+  // A badge is only cut by its own details, not by lines of the body behind it.
+  const detailsOn = (o) => details.filter((d) => d.overlay === o.overlay).flatMap((d) => d.regions);
+  const shapes = outer.flatMap((o, k) => {
+    // Where bodies overlap, the front one keeps a clear gap around itself.
+    const gaps = seams ? [] : outer.slice(k + 1).filter((f) => {
+      const overlap = Math.max(share(f, o), share(o, f));
+      return f.overlay === o.overlay && overlap > 0.08 && overlap < 0.9;
+    }).flatMap((f) => [filledRegion(f), ...elementRegions({ ...f.el, stroke: 'black' }, {}, 4.2 * Math.max(0.68, f.el.scale))]);
+    return [filledRegion(o), ...elementRegions(o.el)].map((region) => ({ region, cuts: [...o.cuts, ...detailsOn(o), ...knockouts, ...gaps] }));
+  });
+  for (const i of loose) {
+    for (const region of elementRegions(i.el, {}, 2.1 * i.el.scale)) shapes.push({ region, cuts: i.cuts });
+  }
+  return finishContours(shapes, opts);
+}
+
+/** Duotone: a translucent body layer under a full-strength line layer. */
+function svgToDuotoneLayers(name, svgText, opts = {}) {
+  const { items, outer, inner } = analyseLayers(name, svgText);
+  const paint = (list) =>
+    finishContours(list.flatMap((i) => elementRegions(i.el).map((region) => ({ region, cuts: i.cuts }))), opts);
+  if (outer.length > 0 && !isSeek(name)) {
+    // Larger inner shapes (a lens, a gear hub) stay clear for extra contrast.
+    const windows = inner.filter((i) => i.body && i.area > 9).map(filledRegion);
+    const secondary = finishContours(
+      outer.map((o) => ({ region: filledRegion(o), cuts: [...o.cuts, ...windows] })), opts
+    );
+    if (secondary.length > 0) return { primary: paint(items), secondary };
+  }
+  // Pure line icons: fade part of the drawing instead (an arrow's shaft, every other row).
+  const parts = [...new Set(items.map((i) => i.part))];
+  const sizeOf = (part) => {
+    const { w, h } = boundsOf(items.filter((i) => i.part === part).flatMap((i) => i.pts));
+    return Math.hypot(w, h);
+  };
+  const longest = parts.reduce((a, part) => (sizeOf(part) > sizeOf(a) ? part : a));
+  const isLine = (part) => items.find((i) => i.part === part).el.tag === 'line';
+  const mixed = parts.some(isLine) && !parts.every(isLine);
+  const isFaded = (part) => {
+    if (name.endsWith('_off')) return part !== parts[parts.length - 1] && !items.find((i) => i.part === part).overlay;
+    if (isSeek(name) || parts.length === 2) return part === longest;
+    return mixed ? isLine(part) : parts.indexOf(part) % 2 === 1;
+  };
+  const faded = items.filter((i) => isFaded(i.part));
+  const strong = items.filter((i) => !faded.includes(i));
+  return { primary: paint(strong), secondary: paint(faded.length ? faded : strong) };
 }
 
 function contoursToOutlinedSvg(ttContours) {
@@ -1147,6 +1622,7 @@ function generateDart(icons, { className, fontFamily, description, includeShared
     '/// ```dart',
     `/// Icon(${className}.home, size: 24, color: Colors.black)`,
     '/// ```',
+    '@staticIconProvider',
     `class ${className} {`,
     `  ${className}._();`,
     '',
@@ -1189,421 +1665,209 @@ function generateDart(icons, { className, fontFamily, description, includeShared
   return lines.join('\n');
 }
 
-function generatePreviewHtml(stylesData) {
-  const regular = stylesData[0];
-  const icons = regular.icons;
-  const navNames = ['home', 'cart', 'orders', 'profile'];
-  const navLabels = { home: 'Home', cart: 'Cart', orders: 'Orders', profile: 'Profile' };
-  const cats = ['all', ...new Set(icons.map((x) => x.category))];
-
-  const fontFaces = stylesData
-    .map(
-      (st) => `@font-face {
-      font-family: '${st.fontFamily}';
-      src: url('data:font/ttf;base64,${st.ttfBase64}') format('truetype');
-      font-weight: normal;
-      font-style: normal;
-    }`
-    )
-    .join('\n    ');
-
-  const styleBtnsHtml = stylesData
-    .map(
-      (st, i) =>
-        `<button class="weight-btn${i === 0 ? ' active' : ''}" data-family="${st.fontFamily}" data-class="${st.className}" data-key="${st.key}">${st.label}</button>`
-    )
-    .join('\n      ');
-
-  const navItemsHtml = navNames
-    .map((n, i) => {
-      const ic = icons.find((x) => x.name === n);
-      if (!ic) return '';
-      const active = i === 0 ? ' active' : '';
-      return `<div class="nav-item${active}" data-nav="${n}">
-        <span class="sf">${String.fromCodePoint(ic.codepoint)}</span>
-        <span class="nav-label">${navLabels[n]}</span>
-      </div>`;
-    })
-    .join('\n      ');
-
-  const chipsHtml = cats
-    .map((c, i) => `<button class="chip${i === 0 ? ' active' : ''}" data-cat="${c}">${c}</button>`)
-    .join('\n      ');
-
-  const gridHtml = icons
-    .map((ic) => {
-      const hex = ic.codepoint.toString(16).toUpperCase();
-      return `<button class="card" data-name="${ic.name}" data-dart="${ic.dartName}" data-cat="${ic.category}" data-solid="${ic.isSolid ? '1' : '0'}">
-        <div class="glyph-row">
-          <span class="sf glyph-lg">${String.fromCodePoint(ic.codepoint)}</span>
-          <span class="sf glyph-sm">${String.fromCodePoint(ic.codepoint)}</span>
-        </div>
-        <div class="name">${ic.name}</div>
-        <div class="code">U+${hex}</div>
-      </button>`;
-    })
-    .join('\n    ');
-
-  return `<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <title>SoftIcons Flutter Catalog (Regular / Light / Thin)</title>
-  <style>
-    ${fontFaces}
-    :root { --active-font: 'SoftIcons'; --icon-size: 32px; }
-    .sf {
-      font-family: var(--active-font);
-      font-weight: normal;
-      font-style: normal;
-      line-height: 1;
-      display: inline-block;
-      -webkit-font-smoothing: antialiased;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 36px 24px 80px;
-      background: #e9e9eb;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      color: #1c1c1e;
-    }
-    .wrap { max-width: 1080px; margin: 0 auto; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 20px; }
-    h1 { font-size: 24px; margin: 0 0 4px; }
-    .sub { color: #6c6c70; font-size: 14px; margin: 0; }
-    .weights {
-      display: inline-flex;
-      background: #dcdce0;
-      padding: 4px;
-      border-radius: 999px;
-      gap: 4px;
-    }
-    .weight-btn {
-      border: none;
-      background: transparent;
-      color: #48484a;
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .weight-btn.active { background: #181818; color: #fff; }
-    .nav-bar {
-      background: #fff;
-      border-radius: 36px;
-      padding: 24px 40px;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      box-shadow: 0 8px 28px rgba(0,0,0,0.06);
-      margin-bottom: 26px;
-    }
-    .nav-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      color: #8e8e93;
-      cursor: pointer;
-    }
-    .nav-item.active { color: #181818; }
-    .nav-item .sf { font-size: 30px; }
-    .nav-label { font-size: 14px; font-weight: 500; }
-    .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 16px; }
-    input[type="search"] {
-      flex: 1;
-      min-width: 220px;
-      padding: 12px 16px;
-      border-radius: 16px;
-      border: 1px solid #d1d1d6;
-      background: #fff;
-      font-size: 14px;
-      outline: none;
-    }
-    .size-wrap { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #48484a; background: #fff; padding: 9px 14px; border-radius: 16px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-    .chip {
-      border: none;
-      background: #fff;
-      color: #48484a;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      text-transform: capitalize;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-    }
-    .chip.active { background: #181818; color: #fff; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
-      gap: 12px;
-    }
-    .card {
-      border: none;
-      background: #fff;
-      border-radius: 20px;
-      padding: 18px 10px 14px;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
-    .card.hidden { display: none; }
-    .glyph-row {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-      color: #181818;
-    }
-    .glyph-lg { font-size: var(--icon-size); }
-    .glyph-sm { font-size: 18px; color: #8e8e93; }
-    .name { font-size: 11.5px; font-weight: 600; color: #1c1c1e; word-break: break-word; }
-    .code { font-size: 10px; color: #8e8e93; margin-top: 3px; font-family: monospace; }
-    #toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: #181818;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      transition: transform 0.18s ease;
-      pointer-events: none;
-    }
-    #toast.show { transform: translateX(-50%) translateY(0); }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <header>
-      <div>
-        <h1>SoftIcons Catalog</h1>
-        <p class="sub"><span id="count">${icons.length}</span> icons • active class: <code id="clsLabel">SoftIcons</code> • click any card to copy</p>
-      </div>
-      <div class="weights">
-        ${styleBtnsHtml}
-      </div>
-    </header>
-    <div class="nav-bar">
-      ${navItemsHtml}
-    </div>
-    <div class="controls">
-      <input id="search" type="search" placeholder="Search icons (e.g. cart, arrow, heart, lock, solid)..." />
-      <label class="size-wrap">Size <input id="size" type="range" min="18" max="56" value="32" /> <span id="sizeVal">32px</span></label>
-    </div>
-    <div class="chips">
-      ${chipsHtml}
-    </div>
-    <div class="grid" id="grid">
-      ${gridHtml}
-    </div>
-  </div>
-  <div id="toast">Copied</div>
-  <script>
-    const search = document.getElementById('search');
-    const size = document.getElementById('size');
-    const sizeVal = document.getElementById('sizeVal');
-    const count = document.getElementById('count');
-    const clsLabel = document.getElementById('clsLabel');
-    const toast = document.getElementById('toast');
-    const cards = [...document.querySelectorAll('.card')];
-    const chips = [...document.querySelectorAll('.chip')];
-    const weightBtns = [...document.querySelectorAll('.weight-btn')];
-    let activeCat = 'all';
-    let activeKey = 'regular';
-    let activeClass = 'SoftIcons';
-    let toastTimer;
-
-    function filter() {
-      const q = search.value.trim().toLowerCase();
-      let shown = 0;
-      for (const c of cards) {
-        const isSolid = c.dataset.solid === '1';
-        const hideForWeight = activeKey !== 'regular' && isSolid;
-        const matchCat = activeCat === 'all' || c.dataset.cat === activeCat;
-        const matchQ = !q || c.dataset.name.includes(q) || c.dataset.cat.includes(q);
-        const show = !hideForWeight && matchCat && matchQ;
-        c.classList.toggle('hidden', !show);
-        if (show) shown++;
-      }
-      count.textContent = shown;
-    }
-
-    for (const btn of weightBtns) {
-      btn.addEventListener('click', () => {
-        weightBtns.forEach((x) => x.classList.remove('active'));
-        btn.classList.add('active');
-        document.documentElement.style.setProperty('--active-font', "'" + btn.dataset.family + "'");
-        activeKey = btn.dataset.key;
-        activeClass = btn.dataset.class;
-        clsLabel.textContent = activeClass;
-        filter();
-      });
-    }
-
-    search.addEventListener('input', filter);
-    size.addEventListener('input', () => {
-      document.documentElement.style.setProperty('--icon-size', size.value + 'px');
-      sizeVal.textContent = size.value + 'px';
-    });
-    for (const ch of chips) {
-      ch.addEventListener('click', () => {
-        chips.forEach((x) => x.classList.remove('active'));
-        ch.classList.add('active');
-        activeCat = ch.dataset.cat;
-        filter();
-      });
-    }
-    for (const nav of document.querySelectorAll('.nav-item')) {
-      nav.addEventListener('click', () => {
-        document.querySelectorAll('.nav-item').forEach((x) => x.classList.remove('active'));
-        nav.classList.add('active');
-      });
-    }
-    for (const c of cards) {
-      c.addEventListener('click', () => {
-        const text = activeClass + '.' + c.dataset.dart;
-        navigator.clipboard?.writeText(text);
-        toast.textContent = 'Copied ' + text;
-        toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove('show'), 1400);
-      });
-    }
-  </script>
-</body>
-</html>
-`;
+function generateDuotoneDart(icons, style) {
+  const cats = [...new Set(icons.map((ic) => ic.category))];
+  const lines = [
+    '// GENERATED CODE - DO NOT MODIFY BY HAND.',
+    '// Regenerate with: node tool/build_icons.mjs',
+    '',
+    "import 'package:flutter/widgets.dart';",
+    "import 'soft_duotone_icon.dart';",
+    '',
+    `/// ${style.description}`,
+    '///',
+    '/// ```dart',
+    `/// SoftDuotoneIcon(${style.className}.home, size: 24, primaryColor: Colors.black)`,
+    '/// ```',
+    '@staticIconProvider',
+    `class ${style.className} {`,
+    `  ${style.className}._();`,
+    '',
+    `  static const String fontFamily = '${style.className}';`,
+    `  static const String primaryFontFamily = '${primaryFamily(style)}';`,
+    "  static const String fontPackage = 'soft_icons_flutter';",
+    '',
+  ];
+  for (const ic of icons) {
+    const hex = ic.codepoint.toString(16).padStart(4, '0');
+    lines.push(
+      `  /// \`${ic.name}\` icon (${ic.category}, U+${hex.toUpperCase()}).`,
+      `  static const SoftDuotoneIconData ${ic.dartName} = SoftDuotoneIconData(`,
+      `    primary: IconData(0x${hex}, fontFamily: primaryFontFamily, fontPackage: fontPackage),`,
+      `    secondary: IconData(0x${hex}, fontFamily: fontFamily, fontPackage: fontPackage),`,
+      '  );',
+      ''
+    );
+  }
+  lines.push('  /// All available icons in display order.', '  static const List<SoftDuotoneIconInfo> all = <SoftDuotoneIconInfo>[');
+  for (const ic of icons) {
+    lines.push(`    SoftDuotoneIconInfo(name: '${ic.name}', category: '${ic.category}', icon: ${ic.dartName}),`);
+  }
+  lines.push(
+    '  ];',
+    '',
+    '  /// Available icon categories.',
+    `  static const List<String> categories = <String>[${cats.map((c) => `'${c}'`).join(', ')}];`,
+    '',
+    '  /// Lookup an icon by its SVG file name.',
+    '  static const Map<String, SoftDuotoneIconData> byName = <String, SoftDuotoneIconData>{'
+  );
+  for (const ic of icons) lines.push(`    '${ic.name}': ${ic.dartName},`);
+  lines.push('  };', '}', '');
+  return lines.join('\n');
 }
 
 // ---------------------------------------------------------------------------
 // 5. Main Build Pipeline
 // ---------------------------------------------------------------------------
 
-function main() {
-  fs.mkdirSync(SVG_OUTLINED_DIR, { recursive: true });
-  fs.mkdirSync(FONT_DIR, { recursive: true });
-  fs.mkdirSync(path.dirname(DART_OUT_PATH), { recursive: true });
+const STYLES = [
+  { key: 'regular', label: 'Regular', className: 'SoftIcons', file: 'soft_icons', glyph: {}, includeSolid: true, description: 'Soft, rounded outline icons — Regular weight (1.85px) plus Solid variants.' },
+  { key: 'solid', label: 'Solid', className: 'SoftIconsSolid', file: 'soft_icons_solid', description: 'Filled silhouettes with knocked-out details — the bold, classic icon look.' },
+  { key: 'light', label: 'Light', className: 'SoftIconsLight', file: 'soft_icons_light', glyph: { strokeWidthOverride: 1.35 }, description: 'Soft, rounded outline icons — Light weight (1.35px).' },
+  { key: 'thin', label: 'Thin', className: 'SoftIconsThin', file: 'soft_icons_thin', glyph: { strokeWidthOverride: 0.9 }, description: 'Soft, rounded outline icons — Thin hairline weight (0.90px).' },
+  { key: 'bold', label: 'Bold', className: 'SoftIconsBold', file: 'soft_icons_bold', glyph: { strokeWidthOverride: 2.4, detailWidth: 1.95 }, description: 'Plump, rounded outline icons — Bold weight (2.40px, lighter small details).' },
+  { key: 'sharp', label: 'Sharp', className: 'SoftIconsSharp', file: 'soft_icons_sharp', glyph: { strokeWidthOverride: 1.85, corner: 0, capStyle: 'square', joinStyle: 'miter' }, description: 'Crisp outline icons with true square corners and flat ends (1.85px).' },
+  { key: 'slab', label: 'Slab', className: 'SoftIconsSlab', file: 'soft_icons_slab', glyph: { strokeWidthOverride: 1.4, corner: 0.3, capStyle: 'square', joinStyle: 'miter' }, description: 'Airy outline icons with tight corners and flat ends (1.40px).' },
+  { key: 'slab_press', label: 'Slab Press', className: 'SoftIconsSlabPress', file: 'soft_icons_slab_press', glyph: { strokeWidthOverride: 1.15, corner: 0.3, capStyle: 'square', joinStyle: 'miter', press: { x: 0, y: 0.75 } }, description: 'Letterpress Slab icons: fine sides over a heavy pressed base.' },
+  { key: 'pixel', label: 'Pixel', className: 'SoftIconsPixel', file: 'soft_icons_pixel', pixelGrid: 19, description: 'Retro pixel-art icons drawn with one-pixel lines on a 19x19 grid.' },
+  { key: 'sketch', label: 'Sketch', className: 'SoftIconsSketch', file: 'soft_icons_sketch', glyph: { strokeWidthOverride: 1.3, sketchAmp: 0.24, secondLine: 0.55 }, description: 'Hand-drawn pencil icons with a loose second line.' },
+  { key: 'duotone', label: 'Duotone', className: 'SoftIconsDuotone', file: 'soft_icons_duotone', duotone: true, description: 'Two-tone icons: a crisp line layer over a translucent body. Draw them with [SoftDuotoneIcon].' },
+];
 
-  let catMeta = { order: [], categories: {} };
-  if (fs.existsSync(CAT_PATH)) {
-    catMeta = JSON.parse(fs.readFileSync(CAT_PATH, 'utf8'));
-  }
-  const preferredOrder = catMeta.order?.length
-    ? catMeta.order
-    : ['home', 'cart', 'orders', 'profile'];
-
-  const files = fs
+function loadIconList() {
+  const meta = fs.existsSync(CAT_PATH) ? JSON.parse(fs.readFileSync(CAT_PATH, 'utf8')) : { order: [], categories: {} };
+  const rank = new Map(meta.order.map((name, i) => [name, i]));
+  const names = fs
     .readdirSync(SVG_DIR)
     .filter((f) => f.endsWith('.svg'))
-    .sort((a, b) => {
-      const na = path.basename(a, '.svg');
-      const nb = path.basename(b, '.svg');
-      const ia = preferredOrder.indexOf(na);
-      const ib = preferredOrder.indexOf(nb);
-      if (ia !== -1 && ib !== -1) return ia - ib;
-      if (ia !== -1) return -1;
-      if (ib !== -1) return 1;
-      return na.localeCompare(nb);
-    });
+    .map((f) => path.basename(f, '.svg'))
+    .sort((a, b) => (rank.get(a) ?? Infinity) - (rank.get(b) ?? Infinity) || a.localeCompare(b));
+  if (names.length === 0) throw new Error(`No SVG files found in ${SVG_DIR}`);
+  // Codepoints are shared by every style, so switching style never changes them.
+  return names.map((name, i) => ({
+    name,
+    category: meta.categories?.[name] ?? (name.endsWith('_solid') ? 'solid' : 'custom'),
+    dartName: toCamelCase(name),
+    codepoint: START_CODEPOINT + i,
+    isSolid: name.endsWith('_solid'),
+  }));
+}
 
-  if (files.length === 0) {
-    throw new Error(`No SVG files found in ${SVG_DIR}`);
+const iconsFor = (style, icons) => icons.filter((ic) => style.includeSolid || !ic.isSolid);
+const primaryFamily = (style) => `${style.className}Primary`;
+
+/** Turns the named icons into glyph contours for one style. */
+function drawIcons(style, names, curatedSolids) {
+  const plain = (svg, opts) => {
+    const base = svg.match(/data-solid-of="(\w+)"/)?.[1];
+    return base ? svgToSolidContours(base, svg, { label: opts.label }) : svgToGlyphContours(svg, opts);
+  };
+  const readSvg = (name) => fs.readFileSync(path.join(SVG_DIR, `${name}.svg`), 'utf8');
+  return names.map((name) => {
+    const opts = { label: `${name} (${style.key})`, seed: name };
+    let contours;
+    let primary;
+    if (style.key === 'solid') {
+      // Hand-tuned solids win; everything else is derived from its outline.
+      contours = curatedSolids.has(`${name}_solid`)
+        ? plain(readSvg(`${name}_solid`), opts)
+        : svgToSolidContours(name, readSvg(name), opts);
+    } else if (style.duotone) {
+      ({ primary, secondary: contours } = svgToDuotoneLayers(name, readSvg(name), opts));
+    } else if (style.pixelGrid) {
+      contours = svgToPixelContours(readSvg(name), style.pixelGrid);
+    } else {
+      contours = plain(readSvg(name), { ...style.glyph, ...opts });
+    }
+    if (contours.length === 0 || primary?.length === 0) throw new Error(`Icon "${name}" (${style.key}) is empty`);
+    return { contours, primary };
+  });
+}
+
+/** Writes the font(s) and Dart file of one style from its drawn icons. */
+function writeStyle(style, icons) {
+  if (style.key === 'regular') {
+    for (const ic of icons) {
+      fs.writeFileSync(path.join(SVG_OUTLINED_DIR, `${ic.name}.svg`), contoursToOutlinedSvg(ic.contours), 'utf8');
+    }
   }
-
-  const STYLES = [
-    {
-      key: 'regular',
-      label: 'Regular',
-      fontFamily: 'SoftIcons',
-      className: 'SoftIcons',
-      fontFile: 'soft_icons.ttf',
-      dartFile: 'soft_icons_data.dart',
-      strokeWidthOverride: null,
-      includeSolid: true,
-      includeSharedTypes: true,
-      description: 'Soft, rounded monoline icons — Regular weight (1.85px) plus Solid variants.',
-    },
-    {
-      key: 'light',
-      label: 'Light',
-      fontFamily: 'SoftIconsLight',
-      className: 'SoftIconsLight',
-      fontFile: 'soft_icons_light.ttf',
-      dartFile: 'soft_icons_light_data.dart',
-      strokeWidthOverride: 1.35,
-      includeSolid: false,
-      includeSharedTypes: false,
-      description: 'Soft, rounded monoline icons — Light weight (1.35px).',
-    },
-    {
-      key: 'thin',
-      label: 'Thin',
-      fontFamily: 'SoftIconsThin',
-      className: 'SoftIconsThin',
-      fontFile: 'soft_icons_thin.ttf',
-      dartFile: 'soft_icons_thin_data.dart',
-      strokeWidthOverride: 0.90,
-      includeSolid: false,
-      includeSharedTypes: false,
-      description: 'Soft, rounded monoline icons — Thin hairline weight (0.90px).',
-    },
-  ];
-
-  // Assign stable codepoints across ALL styles so switching fontFamily keeps codepoints aligned
-  const codepointByName = new Map(files.map((f, idx) => [path.basename(f, '.svg'), START_CODEPOINT + idx]));
-
-  const stylesData = [];
-  for (const st of STYLES) {
-    const selectedFiles = st.includeSolid
-      ? files
-      : files.filter((f) => !path.basename(f, '.svg').endsWith('_solid'));
-
-    const icons = selectedFiles.map((file) => {
-      const name = path.basename(file, '.svg');
-      const svgText = fs.readFileSync(path.join(SVG_DIR, file), 'utf8');
-      const contours = svgToGlyphContours(svgText, {
-        strokeWidthOverride: st.strokeWidthOverride,
-      });
-      if (contours.length === 0) {
-        throw new Error(`Icon "${file}" (${st.key}) produced 0 contours!`);
-      }
-      if (st.key === 'regular') {
-        fs.writeFileSync(path.join(SVG_OUTLINED_DIR, file), contoursToOutlinedSvg(contours), 'utf8');
-      }
-      return {
-        name,
-        category: catMeta.categories?.[name] ?? (name.endsWith('_solid') ? 'solid' : 'custom'),
-        dartName: toCamelCase(name),
-        codepoint: codepointByName.get(name),
-        isSolid: name.endsWith('_solid'),
-        contours,
-      };
-    });
-
-    const ttfBuf = buildTTF(st.fontFamily, icons);
-    fs.writeFileSync(path.join(FONT_DIR, st.fontFile), ttfBuf);
-    fs.writeFileSync(
-      path.join(ROOT, 'lib', 'src', st.dartFile),
-      generateDart(icons, st),
-      'utf8'
-    );
-    stylesData.push({ ...st, icons, ttfBase64: ttfBuf.toString('base64') });
-    console.log(
-      `Built ${st.label.padEnd(7)}: ${icons.length} icons -> fonts/${st.fontFile} (${ttfBuf.length} bytes), lib/src/${st.dartFile}`
-    );
+  const ttf = buildTTF(style.className, icons);
+  fs.writeFileSync(path.join(FONT_DIR, `${style.file}.ttf`), ttf);
+  if (style.duotone) {
+    const top = buildTTF(primaryFamily(style), icons.map((ic) => ({ ...ic, contours: ic.primary })));
+    fs.writeFileSync(path.join(FONT_DIR, `${style.file}_primary.ttf`), top);
   }
+  const dart = style.duotone
+    ? generateDuotoneDart(icons, style)
+    : generateDart(icons, { ...style, fontFamily: style.className, includeSharedTypes: style.key === 'regular' });
+  fs.writeFileSync(path.join(ROOT, 'lib', 'src', `${style.file}_data.dart`), dart, 'utf8');
+  return `Built ${style.label.padEnd(10)}: ${icons.length} icons -> fonts/${style.file}.ttf (${ttf.length} bytes)`;
+}
 
-  fs.writeFileSync(PREVIEW_HTML_PATH, generatePreviewHtml(stylesData), 'utf8');
+function writePreview(allIcons) {
+  const font = (file) => fs.readFileSync(path.join(FONT_DIR, `${file}.ttf`)).toString('base64');
+  const stylesData = STYLES.map((style) => ({
+    ...style,
+    fontFamily: style.className,
+    icons: iconsFor(style, allIcons),
+    ttfBase64: font(style.file),
+  }));
+  const duotone = STYLES.find((style) => style.duotone);
+  const layers = [{ fontFamily: primaryFamily(duotone), ttfBase64: font(`${duotone.file}_primary`) }];
+  fs.writeFileSync(PREVIEW_HTML_PATH, generatePreviewHtml(stylesData, layers), 'utf8');
   console.log(`Updated preview: ${path.relative(ROOT, PREVIEW_HTML_PATH)}`);
 }
 
-main();
+/** Usage: build_icons.mjs [--preview-only] [style ...]  (no styles = all of them) */
+async function main() {
+  fs.mkdirSync(SVG_OUTLINED_DIR, { recursive: true });
+  fs.mkdirSync(FONT_DIR, { recursive: true });
+  fs.mkdirSync(path.join(ROOT, 'lib', 'src'), { recursive: true });
+
+  const args = process.argv.slice(2);
+  const wanted = args.filter((a) => !a.startsWith('--'));
+  const unknown = wanted.filter((key) => !STYLES.some((style) => style.key === key));
+  if (unknown.length) throw new Error(`Unknown style: ${unknown.join(', ')}`);
+
+  const allIcons = loadIconList();
+  if (!args.includes('--preview-only')) {
+    const jobs = STYLES.filter((style) => !wanted.length || wanted.includes(style.key))
+      .map((style) => ({ style, icons: iconsFor(style, allIcons), drawn: [] }));
+    // Small batches keep every worker busy until the end.
+    const queue = jobs.flatMap((job) => {
+      const batches = [];
+      for (let from = 0; from < job.icons.length; from += 60) batches.push({ job, from });
+      job.pending = batches.length;
+      return batches;
+    });
+    // Leave some cores free so the machine stays responsive.
+    const lanes = Math.min(queue.length, Math.max(1, Math.floor(os.cpus().length * 0.6)));
+    const runLane = async () => {
+      const worker = new Worker(new URL(import.meta.url));
+      for (let batch = queue.shift(); batch; batch = queue.shift()) {
+        const { job, from } = batch;
+        const drawn = await new Promise((resolve, reject) => {
+          worker.once('message', resolve);
+          worker.once('error', reject);
+          worker.postMessage({ key: job.style.key, names: job.icons.slice(from, from + 60).map((ic) => ic.name) });
+        });
+        worker.removeAllListeners('error');
+        drawn.forEach((glyph, k) => { job.drawn[from + k] = { ...job.icons[from + k], ...glyph }; });
+        if (--job.pending === 0) console.log(writeStyle(job.style, job.drawn));
+      }
+      await worker.terminate();
+    };
+    await Promise.all(Array.from({ length: lanes }, runLane));
+  }
+  writePreview(allIcons);
+}
+
+if (isMainThread) {
+  await main();
+} else {
+  const curatedSolids = new Set(loadIconList().filter((ic) => ic.isSolid).map((ic) => ic.name));
+  parentPort.on('message', ({ key, names }) => {
+    parentPort.postMessage(drawIcons(STYLES.find((style) => style.key === key), names, curatedSolids));
+  });
+}

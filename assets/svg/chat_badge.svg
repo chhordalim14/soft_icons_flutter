@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+  <mask id="cut12" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+  <rect width="24" height="24" fill="white" stroke="none" />
+  <circle cx="17.4" cy="6.4" r="4.5" fill="black" stroke="none" />
+  </mask>
+  <g mask="url(#cut12)">
+  <path d="M 12 4.15 C 16.55 4.15 20.0 7.15 20.0 11.2 C 20.0 15.25 16.55 18.25 12 18.25 C 10.85 18.25 9.8 18.05 8.85 17.7 C 7.75 18.75 6.25 19.65 4.65 19.75 C 5.15 18.55 5.55 17.35 5.6 16.1 C 4.55 14.8 4.0 13.05 4.0 11.2 C 4.0 7.15 7.45 4.15 12 4.15 Z" />
+  </g>
+  <circle cx="17.4" cy="6.4" r="2.7" fill="currentColor" stroke="none" />
+</svg>

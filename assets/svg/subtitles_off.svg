@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+  <mask id="ppcut1019" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+  <rect width="24" height="24" fill="white" stroke="none" />
+  <line x1="3.6" y1="1.97" x2="22.03" y2="20.4" fill="none" stroke="black" stroke-width="2.4" />
+  </mask>
+  <g mask="url(#ppcut1019)">
+  <rect x="3.8" y="5" width="16.4" height="14" rx="3" />
+  <line x1="7.2" y1="12.6" x2="12.2" y2="12.6" />
+  <line x1="15" y1="12.6" x2="16.8" y2="12.6" />
+  <line x1="7.2" y1="15.8" x2="16.8" y2="15.8" />
+  </g>
+  <line x1="4.4" y1="4.4" x2="19.6" y2="19.6" />
+</svg>

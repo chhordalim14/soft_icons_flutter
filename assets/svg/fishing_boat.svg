@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 1.2 12.8 C 2.93 13.81 4.08 15.03 6 15.6 C 8.08 16.21 9.84 16.04 12 16 C 14.17 15.96 15.99 16.22 18 15.4 C 20.04 14.57 21.07 12.97 22.8 11.6 C 21.79 14.05 22.15 16.85 20 18.4 C 17.65 20.1 14.9 19.36 12 19.4 C 9.25 19.44 6.75 20.03 4.4 18.6 C 2.37 17.36 2.35 14.89 1.2 12.8 Z" stroke-width="1.48" data-scale="0.8" />
+  <path d="M 9.4 4.6 L 12.4 1.8 L 15.4 4.6 L 9.4 4.6 Z" fill="currentColor" stroke-width="0.5" data-scale="0.27" />
+  <circle cx="12.4" cy="5.4" r="1.15" fill="currentColor" stroke="none" />
+  <path d="M 10.6 7.4 C 11.58 6.56 13.22 6.56 14.2 7.4 C 15.2 8.26 14.8 9.69 14.8 11 C 14.8 12.38 14.42 13.43 14.2 14.8 L 10.4 14.8 C 10.26 13.43 9.96 12.38 10 11 C 10.04 9.69 9.6 8.26 10.6 7.4 Z" fill="currentColor" stroke-width="0.5" data-scale="0.27" />
+  <path d="M 13.8 8.4 L 17.4 10.2" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 18.4 3.2 L 16.6 20.6" stroke-width="1.48" data-scale="0.8" />
+  <path d="M 2 22 C 2.94 21.64 3.6 20.96 4.6 21 C 5.7 21.04 6.3 22.2 7.4 22.2 C 8.56 22.2 9.24 21 10.4 21 C 11.56 21 12.24 22.2 13.4 22.2 C 14.56 22.2 15.24 21 16.4 21 C 17.56 21 18.24 22.16 19.4 22.2 C 20.4 22.24 21.06 21.56 22 21.2" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 4.4 14.6 C 4.62 13.45 4.3 12.34 5 11.4 C 5.55 10.67 6.51 10.39 7.4 10.6 C 8.29 10.81 8.55 11.75 9.2 12.4" stroke-width="0.96" data-scale="0.52" />
+</svg>

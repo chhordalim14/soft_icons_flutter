@@ -1,0 +1,11 @@
+<svg data-solid-of="gamepad" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 7.4 5.2 C 8.24 5.17 8.57 6.26 9.4 6.4 C 11.25 6.71 12.75 6.71 14.6 6.4 C 15.43 6.26 15.76 5.17 16.6 5.2 C 17.92 5.25 19.17 5.57 20 6.6 C 21.42 8.36 21.86 10.21 22.4 12.4 C 22.88 14.36 23.31 16.05 22.8 18 C 22.51 19.09 21.52 19.91 20.4 20 C 19.24 20.09 18.5 19.13 17.6 18.4 C 16.53 17.53 15.94 16.61 15 15.6 L 9 15.6 C 8.06 16.61 7.47 17.53 6.4 18.4 C 5.5 19.13 4.76 20.09 3.6 20 C 2.48 19.91 1.49 19.09 1.2 18 C 0.69 16.05 1.12 14.36 1.6 12.4 C 2.14 10.21 2.58 8.36 4 6.6 C 4.83 5.57 6.08 5.25 7.4 5.2 Z" stroke-width="1.48" data-scale="0.8" />
+  <path d="M 6.6 8.4 L 6.6 12.4" stroke-width="1.48" data-scale="0.8" />
+  <path d="M 4.6 10.4 L 8.6 10.4" stroke-width="1.48" data-scale="0.8" />
+  <circle cx="17.4" cy="8.4" r="0.9" fill="currentColor" stroke="none" />
+  <circle cx="19.4" cy="10.4" r="0.9" fill="currentColor" stroke="none" />
+  <circle cx="15.4" cy="10.4" r="0.9" fill="currentColor" stroke="none" />
+  <circle cx="17.4" cy="12.4" r="0.9" fill="currentColor" stroke="none" />
+  <path d="M 10.8 9.4 L 13.2 9.4" stroke-width="0.96" data-scale="0.52" />
+  <circle cx="12" cy="12.2" r="0.8" fill="currentColor" stroke="none" />
+</svg>

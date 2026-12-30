@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 12 1.8 C 12.64 1.68 13.15 1.86 13.8 1.9 C 13.8 3.09 13.16 4.2 13.8 5.2 C 14.44 6.2 15.72 6.1 16.8 6.6 C 17.02 7.61 16.55 8.82 17.4 9.4 C 18.72 10.3 20.22 9.78 21.8 10 C 21.94 11.58 22.63 12.87 22.2 14.4 C 21.57 16.64 20.79 18.52 19 20 C 17.18 21.51 15.17 22.13 12.8 22.2 C 10.27 22.28 8.1 21.82 6 20.4 C 3.93 19 2.6 17.2 1.9 14.8 C 1.22 12.44 1.48 10.27 2.4 8 C 3.26 5.87 4.67 4.45 6.6 3.2 C 8.29 2.11 10.02 2.16 12 1.8 Z" stroke-width="1.48" data-scale="0.8" />
+  <circle cx="8.4" cy="8.4" r="1.2" fill="currentColor" stroke="none" />
+  <circle cx="12.4" cy="11.4" r="1.3" fill="currentColor" stroke="none" />
+  <circle cx="7" cy="14" r="1.1" fill="currentColor" stroke="none" />
+  <circle cx="16.4" cy="14.4" r="1.2" fill="currentColor" stroke="none" />
+  <circle cx="11.6" cy="17.4" r="1.2" fill="currentColor" stroke="none" />
+  <circle cx="11.6" cy="5.8" r="0.6" fill="currentColor" stroke="none" />
+  <path d="M 9 11.6 L 10 12.6" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 14.6 17.6 L 15.8 18.2" stroke-width="0.96" data-scale="0.52" />
+  <circle cx="18.4" cy="4.4" r="0.8" fill="currentColor" stroke="none" />
+  <circle cx="20.8" cy="6.8" r="0.6" fill="currentColor" stroke="none" />
+</svg>

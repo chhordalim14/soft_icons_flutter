@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 7.6 1.8 L 16.4 1.8 C 16.62 3.31 16.64 4.52 17 6 C 17.72 8.92 18.76 11.06 19.4 14 C 19.99 16.7 20.04 18.86 20.4 21.6 L 3.6 21.6 C 3.96 18.86 4.01 16.7 4.6 14 C 5.24 11.06 6.28 8.92 7 6 C 7.36 4.52 7.38 3.31 7.6 1.8 Z" stroke-width="1.48" data-scale="0.8" />
+  <path d="M 7.4 4.6 L 16.6 4.6" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 12.4 4.8 C 11.9 7.39 11.16 9.36 11 12 C 10.8 15.38 11.26 18.02 11.4 21.4" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 14 4.8 C 13.93 7.39 13.68 9.41 13.8 12 C 13.96 15.4 14.44 18.02 14.8 21.4" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 4.6 18.6 L 6 17.2 L 7.4 18.6 L 8.8 17.2 L 10.2 18.6" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 15.6 18.6 L 17 17.2 L 18.4 18.6 L 19.6 17.4" stroke-width="0.96" data-scale="0.52" />
+  <circle cx="8.2" cy="9.4" r="0.6" fill="currentColor" stroke="none" />
+  <circle cx="7" cy="13.2" r="0.6" fill="currentColor" stroke="none" />
+  <circle cx="16.6" cy="9.4" r="0.6" fill="currentColor" stroke="none" />
+  <circle cx="17.6" cy="13.2" r="0.6" fill="currentColor" stroke="none" />
+</svg>

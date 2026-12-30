@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+  <mask id="ppcut1009" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+  <rect width="24" height="24" fill="white" stroke="none" />
+  <line x1="3.6" y1="1.97" x2="22.03" y2="20.4" fill="none" stroke="black" stroke-width="2.4" />
+  </mask>
+  <g mask="url(#ppcut1009)">
+  <path d="M 6.1 4.4 L 8.35 4.4 Q 9.45 4.4 9.75 5.45 L 10.35 7.55 Q 10.6 8.45 9.9 9.15 L 8.8 10.25 Q 9.6 12.0 10.95 13.35 Q 12.3 14.7 14.05 15.5 L 15.15 14.4 Q 15.85 13.7 16.75 13.95 L 18.85 14.55 Q 19.9 14.85 19.9 15.95 L 19.9 18.2 Q 19.9 20.1 18.0 20.1 C 10.65 20.1 4.2 13.65 4.2 6.3 Q 4.2 4.4 6.1 4.4 Z" />
+  </g>
+  <line x1="4.4" y1="4.4" x2="19.6" y2="19.6" />
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 3.8 15.4 L 14.6 4.6 L 19 9 L 8.2 19.8 L 3.8 15.4 Z" stroke-width="1.48" data-scale="0.8" />
+  <path d="M 3.8 15.4 C 4.88 15.54 6.03 15.03 6.8 15.8 C 7.88 16.88 7.7 18.36 8.2 19.8 C 7.05 20.02 6.14 20.65 5 20.4 C 4 20.18 3.04 19.6 2.8 18.6 C 2.52 17.43 3.44 16.55 3.8 15.4 Z" stroke-width="1.48" data-scale="0.8" />
+  <path d="M 7.4 11.8 L 11.8 16.2" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 14.8 4.6 C 15.23 3.81 15.24 2.89 16 2.4 C 17.05 1.71 18.18 1.89 19.4 1.6" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 16.8 6.6 C 17.45 5.95 17.75 5.14 18.6 4.8 C 19.67 4.37 20.65 4.67 21.8 4.6" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 19 8.8 C 19.58 8.51 19.96 8.04 20.6 8 C 21.35 7.96 21.88 8.38 22.6 8.6" stroke-width="0.96" data-scale="0.52" />
+  <circle cx="12.6" cy="9.2" r="0.7" fill="currentColor" stroke="none" />
+  <circle cx="14.6" cy="10.8" r="0.7" fill="currentColor" stroke="none" />
+  <circle cx="14.8" cy="7.8" r="0.7" fill="currentColor" stroke="none" />
+  <path d="M 12.6 19.8 C 13.46 19.44 14.06 18.76 15 18.8 C 15.97 18.84 16.43 20 17.4 20 C 18.43 20 19.06 19.23 20 18.8" stroke-width="0.96" data-scale="0.52" />
+</svg>

@@ -1,6 +1,6 @@
 name: soft_icons_flutter
-description: Soft, rounded monoline Flutter icon font package (Font Awesome-style API) in Regular, Light, Thin, and Solid styles.
-version: 0.2.0
+description: Soft, rounded monoline Flutter icon font package (Font Awesome-style API) with 800+ icons across 11 styles — Regular, Solid, Light, Thin, Bold, Sharp, Slab, Slab Press, Pixel, Sketch, and Duotone.
+version: 0.10.0
 
 environment:
   sdk: ^3.5.0
@@ -19,9 +19,36 @@ flutter:
     - family: SoftIcons
       fonts:
         - asset: fonts/soft_icons.ttf
+    - family: SoftIconsSolid
+      fonts:
+        - asset: fonts/soft_icons_solid.ttf
     - family: SoftIconsLight
       fonts:
         - asset: fonts/soft_icons_light.ttf
     - family: SoftIconsThin
       fonts:
         - asset: fonts/soft_icons_thin.ttf
+    - family: SoftIconsBold
+      fonts:
+        - asset: fonts/soft_icons_bold.ttf
+    - family: SoftIconsSharp
+      fonts:
+        - asset: fonts/soft_icons_sharp.ttf
+    - family: SoftIconsSlab
+      fonts:
+        - asset: fonts/soft_icons_slab.ttf
+    - family: SoftIconsSlabPress
+      fonts:
+        - asset: fonts/soft_icons_slab_press.ttf
+    - family: SoftIconsPixel
+      fonts:
+        - asset: fonts/soft_icons_pixel.ttf
+    - family: SoftIconsSketch
+      fonts:
+        - asset: fonts/soft_icons_sketch.ttf
+    - family: SoftIconsDuotone
+      fonts:
+        - asset: fonts/soft_icons_duotone.ttf
+    - family: SoftIconsDuotonePrimary
+      fonts:
+        - asset: fonts/soft_icons_duotone_primary.ttf

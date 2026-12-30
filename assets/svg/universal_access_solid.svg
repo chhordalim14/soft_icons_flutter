@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+  <mask id="cut91" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+  <rect width="24" height="24" fill="white" stroke="none" />
+  <circle cx="12" cy="7.9" r="1.25" fill="black" stroke="none" />
+  <line x1="7.6" y1="10.7" x2="16.4" y2="10.7" fill="none" stroke="black" stroke-width="1.7" />
+  <line x1="12" y1="10.7" x2="12" y2="13.8" fill="none" stroke="black" stroke-width="1.7" />
+  <line x1="12" y1="13.8" x2="9.6" y2="16.8" fill="none" stroke="black" stroke-width="1.7" />
+  <line x1="12" y1="13.8" x2="14.4" y2="16.8" fill="none" stroke="black" stroke-width="1.7" />
+  </mask>
+  <g mask="url(#cut91)">
+  <circle cx="12" cy="12" r="7.9" fill="currentColor" />
+  </g>
+</svg>

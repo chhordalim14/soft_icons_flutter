@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 5.6 4.6 C 6.82 4.1 7.69 3.42 9 3.2 C 10.78 2.9 12.22 2.9 14 3.2 C 15.73 3.49 16.94 4.22 18.6 4.8 C 19.39 5.74 20.47 6.22 20.8 7.4 C 21.31 9.2 21.3 10.8 20.8 12.6 C 20.46 13.84 19.39 14.39 18.6 15.4 C 16.94 15.98 15.73 16.71 14 17 C 12.22 17.3 10.78 17.3 9 17 C 7.69 16.78 6.82 16.1 5.6 15.6 C 4.74 14.66 3.55 14.22 3.2 13 C 2.63 10.99 2.63 9.21 3.2 7.2 C 3.55 5.98 4.74 5.54 5.6 4.6 Z" stroke-width="1.48" data-scale="0.8" />
+  <path d="M 5.6 4.8 C 6.39 5.74 7.47 6.22 7.8 7.4 C 8.32 9.27 8.32 10.93 7.8 12.8 C 7.47 13.98 6.39 14.46 5.6 15.4" stroke-width="0.96" data-scale="0.52" />
+  <ellipse cx="5.4" cy="10.1" rx="0.9" ry="2.2" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 18 5 C 17.5 5.94 16.79 6.55 16.6 7.6 C 16.27 9.37 16.27 10.83 16.6 12.6 C 16.79 13.65 17.5 14.26 18 15.2" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 8 6.4 L 16.8 7.8" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 8.2 9.8 L 16.4 8.2" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 8.2 9.8 L 16.4 11.6" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 8 13.4 L 16.6 12" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 10.6 3.2 C 11.03 2.62 11.08 1.6 11.8 1.6 C 12.61 1.6 12.82 2.62 13.4 3.2" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 8.4 17.2 L 6.8 21.6" stroke-width="1.48" data-scale="0.8" />
+  <path d="M 15.6 17.2 L 17.2 21.6" stroke-width="1.48" data-scale="0.8" />
+  <path d="M 7.6 19.8 L 16.4 19.8" stroke-width="0.96" data-scale="0.52" />
+</svg>

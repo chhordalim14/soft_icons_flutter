@@ -1,7 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-  <line x1="3.8" y1="19.6" x2="20.2" y2="19.6" />
-  <rect x="4.8" y="6.8" width="3.8" height="12.6" rx="1.2" />
-  <rect x="9.8" y="4.2" width="3.8" height="15.2" rx="1.2" />
-  <line x1="11.7" y1="8.0" x2="11.7" y2="8.1" />
-  <path d="M 15.0 6.8 Q 14.7 5.5 16.0 5.2 L 16.8 5.0 Q 18.1 4.7 18.4 6.0 L 20.0 17.8 Q 20.2 19.1 18.9 19.4 L 18.1 19.55 Q 16.8 19.8 16.5 18.5 Z" />
+  <path d="M 0.9 21.8 L 23.1 21.8" stroke-width="1.48" data-scale="0.8" />
+  <rect x="1.6" y="4.6" width="3.8" height="17" rx="0.5" stroke-width="1.48" data-scale="0.8" />
+  <rect x="7.7" y="1.8" width="4.4" height="19.8" rx="0.5" stroke-width="1.48" data-scale="0.8" />
+  <path d="M 14.6 6.6 L 18.4 5.4 L 22.6 20 L 18.8 21.4 L 14.6 6.6 Z" stroke-width="1.48" data-scale="0.8" />
+  <path d="M 1.8 8 L 5.2 8" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 1.8 17.6 L 5.2 17.6" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 7.9 5.4 L 11.9 5.4" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 7.9 8 L 11.9 8" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 15.8 10.2 L 19.4 9" stroke-width="0.96" data-scale="0.52" />
+  <path d="M 17.9 17.6 L 21.5 16.4" stroke-width="0.96" data-scale="0.52" />
+  <circle cx="9.9" cy="17.6" r="0.7" fill="currentColor" stroke="none" />
 </svg>

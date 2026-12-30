@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="7" y="1" width="10" height="17.6" rx="2.8" stroke-width="1.48" data-scale="0.8" />
+  <circle cx="12" cy="4.8" r="1.8" stroke-width="0.96" data-scale="0.52" />
+  <circle cx="12" cy="9.8" r="1.8" stroke-width="0.96" data-scale="0.52" />
+  <circle cx="12" cy="14.8" r="2" fill="currentColor" stroke="none" />
+  <path d="M 17.2 3.4 C 18.35 3.54 20.4 2.64 20.4 3.8 C 20.4 5.33 18.35 5.59 17.2 6.6" stroke-width="1.48" data-scale="0.8" />
+  <path d="M 6.8 3.4 C 5.65 3.54 3.6 2.64 3.6 3.8 C 3.6 5.33 5.65 5.59 6.8 6.6" stroke-width="1.48" data-scale="0.8" />
+  <path d="M 17.2 8.4 C 18.35 8.54 20.4 7.64 20.4 8.8 C 20.4 10.33 18.35 10.59 17.2 11.6" stroke-width="1.48" data-scale="0.8" />
+  <path d="M 6.8 8.4 C 5.65 8.54 3.6 7.64 3.6 8.8 C 3.6 10.33 5.65 10.59 6.8 11.6" stroke-width="1.48" data-scale="0.8" />
+  <path d="M 17.2 13.4 C 18.35 13.54 20.4 12.64 20.4 13.8 C 20.4 15.33 18.35 15.59 17.2 16.6" stroke-width="1.48" data-scale="0.8" />
+  <path d="M 6.8 13.4 C 5.65 13.54 3.6 12.64 3.6 13.8 C 3.6 15.33 5.65 15.59 6.8 16.6" stroke-width="1.48" data-scale="0.8" />
+  <path d="M 12 18.8 L 12 23" stroke-width="2.22" data-scale="1.2" />
+</svg>
