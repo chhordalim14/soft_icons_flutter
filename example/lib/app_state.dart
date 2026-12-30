@@ -314,6 +314,8 @@ class AppState extends ChangeNotifier {
   String? _category;
   SoftLottieInfo _lottie = SoftLotties.angkorSunrise;
   Color? _lottieColor;
+  SoftSplashAnimation _splash = SoftSplashAnimation.cinema;
+  Color _splashColor = const Color(0xFF6C5CE7);
   final Set<String> _saved = {};
 
   int get tab => _tab;
@@ -379,6 +381,13 @@ class AppState extends ChangeNotifier {
   /// Replaces the violet in animated pictures, or null to keep it.
   Color? get lottieColor => _lottieColor;
   set lottieColor(Color? v) => _set(() => _lottieColor = v);
+
+  /// The splash screen shown beside its page.
+  SoftSplashAnimation get splash => _splash;
+  set splash(SoftSplashAnimation v) => _set(() => _splash = v);
+
+  Color get splashColor => _splashColor;
+  set splashColor(Color v) => _set(() => _splashColor = v);
 
   bool get dark => _dark;
   set dark(bool v) => _set(() => _dark = v);

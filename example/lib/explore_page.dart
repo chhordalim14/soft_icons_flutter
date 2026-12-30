@@ -198,7 +198,7 @@ class _Hero extends StatelessWidget {
               label: 'Browse styles',
               icon: SoftIcons.layers,
               primary: false,
-              onTap: () => state.tab = 4,
+              onTap: () => state.tab = 5,
             ),
           ],
         ),

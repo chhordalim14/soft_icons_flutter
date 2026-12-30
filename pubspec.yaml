@@ -1,6 +1,6 @@
 name: soft_icons_flutter
-description: Soft, rounded monoline Flutter icon font package (Font Awesome-style API) with 1,000 icons across 13 styles — Regular, Solid, Light, Thin, Bold, Sharp, Slab, Slab Press, Pixel, Sketch, Clean, Tile, and Duotone, plus 25 animated Lottie pictures.
-version: 0.12.0
+description: Soft, rounded monoline Flutter icon font package (Font Awesome-style API) with 1,000 icons across 13 styles — Regular, Solid, Light, Thin, Bold, Sharp, Slab, Slab Press, Pixel, Sketch, Clean, Tile, and Duotone, plus 25 animated Lottie pictures and 8 splash screens.
+version: 0.13.0
 
 environment:
   sdk: ^3.5.0

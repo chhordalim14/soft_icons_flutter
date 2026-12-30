@@ -143,6 +143,48 @@ With reduced motion on, the finished picture is shown without moving. The files 
 
 To change or add one, edit the scenes in `tool/lottie/` and run `node tool/build_lottie.mjs`.
 
+## Splash Screens
+
+`SoftSplash` shows your logo and app name with an animation, then opens into your app. Use it as `home`:
+
+```dart
+MaterialApp(
+  home: SoftSplash(
+    animation: SoftSplashAnimation.cinema,
+    logo: Image.asset('assets/logo.png'), // or Icon(SoftIconsSolid.rocket)
+    title: 'My App',
+    color: Color(0xFF6C5CE7),
+    child: HomePage(),
+  ),
+)
+```
+
+| Animation | What happens | Seconds |
+| --- | --- | --- |
+| `pop` | Rings and confetti; a circle opens the app | 2.9 |
+| `wave` | Waves fill the screen, then drain | 3.3 |
+| `orbit` | Icons circle around and become your logo | 3.9 |
+| `launch` | The logo takes off into the stars | 3.5 |
+| `cinema` | Film countdown, spotlights, then the curtain opens | 4.8 |
+| `angkor` | The sun rises behind Angkor Wat | 3.9 |
+| `lotus` | A lotus opens around the logo | 3.7 |
+| `minimal` | One thin ring on a plain background | 2.4 |
+
+| Option | Default | What it does |
+| --- | --- | --- |
+| `title`, `subtitle` | none | Text under the logo, in any language |
+| `titleStyle` | your app's look | Font of the text |
+| `color` | violet | Brand color; the other colors are made from it. `angkor` keeps its sunrise |
+| `background` | white | Background of `minimal` |
+| `logoBox` | `true` | White rounded square behind the logo. Turn it off if the logo has its own shape |
+| `until` | none | A `Future` to wait for, such as loading settings. `child` is built after it |
+| `speed` | `1` | `1.5` is one and a half times as fast |
+| `onFinished` | none | Called when the app is fully visible |
+
+Create the `until` future once, in `main` or `initState`, not in `build`. With reduced motion on, the splash is a short still picture.
+
+**The launch screen before Flutter starts.** Android and iOS show their own plain screen for a moment first. Give it the color from `SoftSplash.firstColor(animation, color: ...)`, for example with the `flutter_native_splash` package, so there is no white flash. The Splash page of the example app shows this color.
+
 ## Available Styles
 
 All styles share the same codepoints, so `home` is the same character in every font.

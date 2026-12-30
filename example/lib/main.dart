@@ -13,6 +13,7 @@ import 'inspector.dart';
 import 'lottie_page.dart';
 import 'motion_page.dart';
 import 'movie_page.dart';
+import 'splash_page.dart';
 import 'styles_page.dart';
 import 'widgets.dart';
 
@@ -66,7 +67,15 @@ class _SoftIconsDemoAppState extends State<SoftIconsDemoApp> {
           scrollBehavior: const MaterialScrollBehavior()
               .copyWith(dragDevices: PointerDeviceKind.values.toSet()),
           theme: _theme(_state.dark),
-          home: const DemoHomePage(),
+          home: SoftSplash(
+            animation: SoftSplashAnimation.orbit,
+            color: accents[1].$2,
+            logo: const Icon(SoftIconsSolid.rocket),
+            title: 'SoftIcons',
+            subtitle: 'Icons that move',
+            titleStyle: const TextStyle(fontFamily: 'Geist'),
+            child: const DemoHomePage(),
+          ),
         ),
       ),
     );
@@ -78,12 +87,16 @@ const _tabs = <(String, IconData, IconData)>[
   ('Movie', SoftIcons.clapperboardOpen, SoftIconsSolid.clapperboardOpen),
   ('Motion', SoftIcons.magicWand, SoftIconsSolid.magicWand),
   ('Lottie', SoftIcons.playCircle, SoftIconsSolid.playCircle),
+  ('Splash', SoftIcons.sparkles, SoftIconsSolid.sparkles),
   ('Styles', SoftIcons.palette, SoftIconsSolid.palette),
   ('Saved', SoftIcons.heart, SoftIconsSolid.heart),
 ];
 
 /// The page that shows animated pictures instead of icons.
 const lottieTab = 3;
+
+/// The page that shows splash screens.
+const splashTab = 4;
 
 class DemoHomePage extends StatelessWidget {
   const DemoHomePage({super.key});
@@ -101,6 +114,7 @@ class DemoHomePage extends StatelessWidget {
           MoviePage(),
           MotionPage(),
           LottiePage(),
+          SplashPage(),
           StylesPage(),
           SavedPage(),
         ].indexed)
@@ -181,9 +195,11 @@ class DemoHomePage extends StatelessWidget {
                                           borderRadius:
                                               BorderRadius.circular(26),
                                         ),
-                                        child: state.tab == lottieTab
-                                            ? const LottieInspector()
-                                            : const Inspector(),
+                                        child: switch (state.tab) {
+                                          lottieTab => const LottieInspector(),
+                                          splashTab => const SplashInspector(),
+                                          _ => const Inspector(),
+                                        },
                                       ),
                                     ],
                                   ),
@@ -305,7 +321,7 @@ class _Dock extends StatelessWidget {
     final state = AppScope.of(context);
     final palette = Palette.of(context);
     final width = MediaQuery.sizeOf(context).width;
-    final roomy = width >= 640;
+    final roomy = width >= 800;
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(30),

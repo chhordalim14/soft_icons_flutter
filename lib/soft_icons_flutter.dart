@@ -18,3 +18,4 @@ export 'src/soft_animated_icon.dart';
 export 'src/soft_color_icon.dart';
 export 'src/soft_lotties_data.dart';
 export 'src/soft_lottie.dart';
+export 'src/soft_splash.dart';
